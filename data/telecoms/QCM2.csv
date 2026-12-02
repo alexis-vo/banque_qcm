@@ -1,0 +1,81 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+La puissance reçue par une antenne à ouverture dépend uniquement de,"1. son aire effective, mesurée en mètres carrés
+2. son aire effective, mesurée en longueurs d'ondes carrés
+3. sa plus grande dimensions latérale
+4. la fréquence de travail","son aire effective, mesurée en longueurs d'ondes carrés",,,Multiple choice,,
+Les antennes intégrées dans les téléphones portables,"1. doivent être électriquement petites
+2. doivent assurer une directivité proche de un pour toutes les directions
+3. ont une directivité supérieure à celle d'un dipôle élémentaire, pour augmenter l'efficacité de transmission
+4. doivent assurer une directivité proche de dix pour toutes les directions",doivent assurer une directivité proche de un pour toutes les directions,,,Multiple choice,,
+"La directivité d'un réseaux de $N$ sources isotropes, chacune à une distance $d$","1. a un angle à -3 dB uniquement dans la coupe verticale, de largeur inversement proportionnel à $N$
+2. a un angle à -3 dB uniquement dans la coupe verticale, de largeur inversement proportionnel à $N d/\lambda$
+3. est constante
+4. aucune réponse n'est correcte","a un angle à -3 dB uniquement dans la coupe verticale, de largeur inversement proportionnel à $N d/\lambda$",,,Multiple choice,,
+"Une antenne filaire linéaire de longueur $l$ le long de l'axe $z$, excitée par un courant constant","1. est isotrope pour $l \approx 0$
+2. présente un rayonnement maximal sur le plan $xy$, pour toute valeur de $l$
+3. ne peut pas être directive, car omni-directionnelle
+4. peut être utilisée pour créer des faisceaux Hertziens","présente un rayonnement maximal sur le plan $xy$, pour toute valeur de $l$",,,Multiple choice,,
+"Le facteur de réseau d'un ensemble de $N$ antennes identiques centrées aux positions $\mathbf{r}_i$, chacune avec un diagramme de rayonnement $\mathbf{F}_o$ :","1. dépend des positions $\mathbf{r}_i$ et de la fréquence de travail
+2. donne lieu à une directivité maximale $D \approx N$
+3. dépend des caractéristiques propres des antennes
+4. est affecté par la polarisation des antennes",dépend des positions $\mathbf{r}_i$ et de la fréquence de travail,,,Multiple choice,,
+Les antennes paraboliques,"1. ont une directivité qui augmente linéairement avec la fréquence
+2. ont une directivité maximale $D \approx (\pi d/\lambda)^2$, où $d$ est le diamètre
+3. permettent de générer des distributions de champ uniformes sur leur surface
+4. ont un gain indépendant de la fréquence","ont une directivité maximale $D \approx (\pi d/\lambda)^2$, où $d$ est le diamètre",,,Multiple choice,,
+Le rendement d'ouverture d'une antenne parabolique vaut,"1. 1
+2. entre 0.5 et 0.8
+3. moins de 0.5
+4. au moins 0.8",entre 0.5 et 0.8,,,Multiple choice,,
+D'après l'équation de Friis,"1. pour deux antennes identiques d'aire effective $A_e$, les hautes fréquences se propagent avec moins de pertes
+2. le gain ou directivité des antennes ne dépend pas de la fréquence
+3. il est possible d'obtenir des taux de transmission proches de un, à faible distance
+4. aucune réponse n'est correcte",aucune réponse n'est correcte,,,Multiple choice,,
+Une antenne à ouverture rectangulaire de largeur $a = 4\lambda$ et hauteur $b = 2\lambda$,"1. a un rayonnement similaire sur les coupes horizontale et verticale
+2. a une directivité maximale égale à 8
+3. a un gain égale à $32\pi$
+4. a un lobe principal deux fois plus large dans la coupe verticale par rapport à celle horizontale",a un lobe principal deux fois plus large dans la coupe verticale par rapport à celle horizontale,,,Multiple choice,,
+Un réseau d'antennes permet de,"1. réduire la puissance de transmission
+2. augmenter le rendement énergétique
+3. créer un rayonnement plus isotrope
+4. créer des diagrammes de rayonnement directifs à partir de sources simples",créer des diagrammes de rayonnement directifs à partir de sources simples,,,Multiple choice,,
+Soit une antenne de dimension maximale $D > \lambda$. La condition de champ lointain nécessite une distance $r$ source-observateur,"1. $r > \lambda$
+2. $kr \gg 1$
+3. $kr \gg \pi/8$
+4. $r > 2D^2/\lambda$",$r > 2D^2/\lambda$,,,Multiple choice,,
+La directivité d'une antenne mesure,"1. sa capacité à rayonner uniquement vers une seule direction
+2. l'orientation de l'antenne vers le récepteur
+3. le gain en puissance rayonnée
+4. la densité de puissance qu'elle rayonne par rapport à celle d'un émetteur isotrope",la densité de puissance qu'elle rayonne par rapport à celle d'un émetteur isotrope,,,Multiple choice,,
+La directivité d'un dipôle court orienté le long de l'axe $z$ est proportionnelle à,"1. $|\cos\phi|^2$
+2. $|\sin\theta|^2$
+3. $|\cos\theta|^2$
+4. $|\sin\theta|$",$|\sin\theta|^2$,,,Multiple choice,,
+Les réseaux d'antennes conçus selon les principes de diversité,"1. servent à rendre le réseau isotrope
+2. se basent sur l'idée qu'il est peu probable d'être victime de fading sevère à des positions différentes
+3. présentent une directivité maximale vers la direction de line-of-sight
+4. répartissent la puissance transmise vers des directions diverses, afin de maximiser la probabilité d'une transmission robuste",se basent sur l'idée qu'il est peu probable d'être victime de fading sevère à des positions différentes,,,Multiple choice,,
+Une propagation multi-trajet peut se rencontrer,"1. en espace libre
+2. dans les milieux au moins partiellement fermés par des surfaces refléchissantes
+3. dans le cas d'une propagation sur un sol conducteur
+4. uniquement en indoor",dans les milieux au moins partiellement fermés par des surfaces refléchissantes,,,Multiple choice,,
+Pour un facteur $K$ passant de zéro à l'infini,"1. la puissance reçue augmente linéairement avec $K$
+2. la probabilité de subir un fading important diminue
+3. la fraction de puissance reçue liée au trajet direct diminue
+4. la variabilité statistique du champ augmente",la probabilité de subir un fading important diminue,,,Multiple choice,,
+"Le fading de type Rayleigh, ou diffusion isotrope, implique","1. une contribution principalement suivant la direction de trajet direct (line-of-sight), perturbée par une contribution aléatoire moins importante
+2. un grand nombre d'ondes incidentes de toute direction
+3. une répartition de l'énergie constante dans l'espace
+4. deux ondes dont l'interférence peut générer des minima de champ plus importants que d'habitude",un grand nombre d'ondes incidentes de toute direction,,,Multiple choice,,
+On entend par fading,"1. une decroissance de puissance avec la distance plus rapide qu'en espace libre
+2. une variation intempestive de la puissance reçue
+3. l'interférence entre au moins deux ondes incidentes sur un récepteur
+4. l'atténuation accrue d'une onde traversant un bâtiment",une variation intempestive de la puissance reçue,,,Multiple choice,,
+La puissance reçue par une antenne sur un plan parfaitement conducteur comporte,"1. un grand nombre de minima, avec une plus forte probabilité à grande distance
+2. des minima plus espacés à grande distance
+3. une décroissance généralisée en $d^{-4}$
+4. une puissance $n > 2$ pour le terme de perte de propagation",des minima plus espacés à grande distance,,,Multiple choice,,
+Le phénomène du fading en cas de propagation multi-trajet est néfaste car,"1. le récepteur ne peut pas gérer plusieurs signaux utiles en même temps
+2. le rapport signal/bruit est systématiquement réduit indépendamment de la position du récepteur
+3. le module de réception risque de saturer en cas d'interférence constructive
+4. il devient impossible d'assurer avec certitude une couverture radio identique à toute position",il devient impossible d'assurer avec certitude une couverture radio identique à toute position,,,Multiple choice,,
