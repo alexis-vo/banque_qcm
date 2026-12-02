@@ -1,0 +1,101 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+On souhaite dimensionner un système de transmission dans un environnement sans obstacles (premier ellipsoïde de Fresnel largement dégagé). Quel modèle de propagation doit-on utiliser pour effectuer le bilan de liaison ?,"1. ""espace libre""
+2. ""sol plan""
+3. ""hata""","""espace libre""",Effectivement ; il faut cependant faire attention aux positions particulières pour lesquelles l'onde qui se réfléchi sur le sol parcourt une distance supplémentaire multiple de la longueur d'onde.,,Multiple choice,,
+On considère une transmission entre un émetteur et un récepteur espacés de 10km. Les antennes sont sur des pylônes à une hauteur de 10 m par rapport au sol. Le terrain est non vallonné (tous les points du sol entre l'émetteur et le récepteur sont à une altitude de 100 m par rapport au niveau de la mer). Le rayon max du premier ellipsoïde de Fresnel est égal à 10 m. Ce premier ellipsoïde de Fresnel est-il dégagé ?,"1. oui
+2. non",non,"Effectivement ; le ""non dégagement"" est lié à la rotondité de la terre. Slides page 13.",,Multiple choice,,
+"Le rayon terrestre est égal à 6371km. Quel est l'ordre de grandeur du rayon terrestre équivalent utilisé dans les modèles de propagation pour une troposphère dite ""standard"" ?","1. 3000 km
+2. 6000 km
+3. 10000 km
+4. 8000 km",8000 km,"Effectivement ; exactement 8473 km pour la troposphère dite ""standard"" ; slides page 15",,Multiple choice,,
+A quelle distance est l'horizon géométrique pour un terrain non vallonné dans le cas d'une antenne située sur un pylône de hauteur 10 m ?,"1. 20 km
+2. 10 km
+3. 100 km
+4. 5 km
+5. 1 km",10 km,"Effectivement ; ordre de grandeur à retenir : h=10m=>d=10km ; ensuite, la distance à l'horizon varie en racine carrée de h ; slides page 13",,Multiple choice,,
+"Dans les systèmes cellulaires, l'effet de masque dans le cas d’environnement complexe (ville par exemple) est modélisé par une loi de probabilité dite :","1. log-normale
+2. rayleigh
+3. binomiale
+4. uniforme",log-normale,Effectivement ; en environnement complexe (ville) l'affaiblissement de propagation en dB (log) à une distance donnée de l'émetteur peut se modéliser par une loi gaussienne (ou normale) ; slides page 21,,Multiple choice,,
+L'influence de la pluie sur le bilan de liaison se fait sentir à partir de :,"1. 5GHz
+2. 500 MHz
+3. 20GHz
+4. 1 GHz
+5. 100 GHz",5GHz,"Effectivement, d'après le modèle vu en cours (slides page 17 + TD), l'affaiblissement supplémentaire est inférieur à 0.01dB/km pour des fréquences inférieures à 1GHz et un taux de précipitation important (200mm/h) ; à 5GHz on commence à approcher le dB/km pour ce taux de précipitation.",,Multiple choice,,
+"L'affaiblissement de la puissance moyenne en fonction de la distance varie en $10 \cdot \gamma \cdot \log_{10}(d)$, le paramètre $\gamma$ variant d'un modèle à l'autre. Parmi les modèles existants on note $\gamma_{\min}$ ($\gamma_{\max}$) la plus petite (grande) valeur de $\gamma$. Donner le couple $(\gamma_{\min} ; \gamma_{\max})$ correspondant à l'ensemble des modèles vus en cours.","1. (1 ; 2)
+2. (2 ; 4)
+3. (1 ; 4)
+4. (1 ; 3.5)
+5. (2 ; 3.5)",(2 ; 4),"Effectivement, la plus petite puissance est 2 (modèle espace libre) et la plus grande est 4 (modèle sol plan). Slides 6&9.",,Multiple choice,,
+Quelle est la largeur d'un canal hertzien TNT en France ?,"1. 200 kHz
+2. 20 MHz
+3. 8 MHz
+4. 1 MHz",8 MHz,Effectivement.,,Multiple choice,,
+Quelle est l'ordre de grandeur de la puissance maximale d'émission des terminaux mobiles (2G/3G/4G) ?,"1. 30 mW
+2. 1 mW
+3. 1 W
+4. 30 W
+5. 10 W",1 W,Effectivement ; de 200 mW à 2 W suivant les normes (page 27).,,Multiple choice,,
+Dans quelles bandes de fréquence fonctionne le WIFI (il y a ici 2 réponses)?,"1. 1.8 GHZ
+2. 5 GHz
+3. 3.5 GHz
+4. 900 MHz
+5. 2.4 GHz","5 GHz
+2.4 GHz","Effectivement, il s'agit exactement de la bande 5.18-5.7 GHz
+Effectivement, il s'agit exactement de la bande 2.412-2.472 GHz",,Multiple select,,
+Quelle est l'ordre de grandeur de la puissance de l'émetteur d'Allaoui pour la radio AM ?,"1. 2 W
+2. 2000 kW
+3. 2 kW
+4. 200 MW",2000 kW,Effectivement.,,Multiple choice,,
+Quelle est l'ordre de grandeur de la PIRE maximale d'émission d'un système WIFI,"1. 20 mW
+2. 200 mW
+3. 20W
+4. 200W",200 mW,"Effectivement, environ 200 mW, voire 1W pour certaines utilisations.",,Multiple choice,,
+Vers quelle fréquence peut-on trouver en France un canal de télévision terrestre (TNT)?,"1. 1800 MHz
+2. 800 MHz
+3. 100 MHz
+4. 500 MHz",500 MHz,Effectivement ; 470MHz à 606MHz (bande IV).,,Multiple choice,,
+"Classer les 4 systèmes suivants par largeur de canal croissant :
+radio FM : FM
+Télévision Numérique Terrestre : TNT
+Système cellulaire 4G : LTE
+Système WIFI","1. TNT<FM<WIFI<LTE
+2. FM<TNT<LTE<WIFI
+3. FM<TNT<WIFI<LTE
+4. FM<LTE<WIFI<TNT",FM<TNT<LTE<WIFI,Effectivement. FM (200 kHz) < TNT (8 MHz) < LTE (de 1.4 MHz à 20 MHz) < WIFI (N*20 MHz),,Multiple choice,,
+On dispose d'une bande de fréquence B=10MHz autour d'une fréquence porteuse de 100MHz. Quel débit symbole maximal (en Msymb/s) peut-on espérer avec la chaîne de transmission vue en cours ?,"1. 0.1
+2. 40
+3. 100
+4. 10
+5. 4
+6. 1
+7. 2
+8. 20",10,Effectivement ; 1/Ts = B ; slides page 30,,Multiple choice,,
+"Le tableau ci-dessous donne les valeurs de SNR minimum pour obtenir la qualité (teb) souhaitée pour 3 modulations (MAQ4, MAQ16 et MAQ64).
+$$\begin{array}{|c|c|c|c|} \hline \text{modulation} & \text{MAQ4} & \text{MAQ16} & \text{MAQ64} \\ \hline \text{seuil SNR (dB)} & 7 & 14 & 20 \\ \hline \end{array}$$
+On souhaite un débit binaire utile de 12Mbit/s avec un code correcteur de rendement 1/2 et un rapport signal à bruit SNR=23dB. Quelle est la largeur de bande minimum nécessaire (en MHz) pour effectuer la transmission ?","1. 0.333
+2. 2
+3. 6
+4. 0.666
+5. 1
+6. 4
+7. 0.5",4,Effectivement ; B=Du/(mρ) ; slides page 38,,Multiple choice,,
+La réglementation impose à un système une PIRE maximale de 100mW. On dispose d'un amplificateur de 1mW. Quel est le gain maximum de l'antenne en dB ?,"1. 100
+2. 23
+3. 10
+4. 13
+5. 30
+6. 33
+7. 20",20,"$100\text{ mW} = 20\text{ dBm}$ et $1\text{ mW} = 0\text{ dBm}$, donc $G = 20 - 0 = 20\text{ dB}$.",,Multiple choice,,
+On dispose d'une liaison de débit binaire D pour une bande occupée B. On souhaite doubler ce débit binaire en multipliant la bande B par 2 sans changer le nombre d'état de la modulation. Afin de garder le même teb (taux d'erreur binaire) faut-il multiplier la puissance reçue par :,"1. 1
+2. 4
+3. 3
+4. 2",2,"La puissance de bruit $N = N_0 \cdot B$ est proportionnelle à la bande : doubler $B$ double le bruit, donc il faut doubler la puissance reçue pour conserver le même rapport signal sur bruit.",,Multiple choice,,
+On dispose d'une bande de fréquence B=1 MHz autour d'une fréquence porteuse de 100MHz. Quel débit binaire utile peut-on espérer avec une modulation MAQ16 et un code correcteur de rendement 3/4 ?,"1. 4
+2. 1
+3. 3
+4. 2",3,$D_u = B \cdot m \cdot \rho = 1\text{ MHz} \times 4 \times 3/4 = 3\text{ Mbit/s}$.,,Multiple choice,,
+La densité spectrale de puissance de bruit thermique est égale à -174 dBm/Hz. La puissance de bruit thermique dans une bande de 1kHz est égale à :,"1. -144 dBm
+2. -114 dBm
+3. -134 dBm
+4. -174000 dBm",-144 dBm,$N = -174 + 10\log_{10}(1000) = -174 + 30 = -144\text{ dBm}$.,,Multiple choice,,

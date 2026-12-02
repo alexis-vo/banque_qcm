@@ -17,6 +17,9 @@
     localStorage.setItem('qcm-theme', isDark ? 'dark' : 'light');
   }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aleo:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -104,10 +107,22 @@
 
 </div>
 
+<script>
+  // Délimiteurs de formules reconnus : \( ... \) et $ ... $ (en ligne), \[ ... \] et $$ ... $$ (centré).
+  // $ ... $ est le format des exports CSV de NotebookLM.
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)'], ['$', '$']],
+      displayMath: [['\\[', '\\]'], ['$$', '$$']]
+    }
+  };
+</script>
 <script
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
   async>
 </script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="questions.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

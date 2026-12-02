@@ -2,16 +2,8 @@
    Banque de QCM — styles
    ========================================================================== */
 
-/* Geist Sans / Geist Mono, served from the Fontsource CDN so no build step
-   or local font files are needed on this static site. */
-@font-face {
-  font-family: "Geist Sans";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url(https://cdn.jsdelivr.net/fontsource/fonts/geist:vf@latest/latin-wght-normal.woff2) format(woff2) tech(variations);
-}
-
+/* Titres : Aleo ; texte : Open Sans (brandbook CentraleSupélec, usage web). Chargées via Google Fonts dans index.html.
+   Geist Mono est conservée pour les chiffres (minuteur, score) et vient du CDN Fontsource. */
 @font-face {
   font-family: "Geist Mono";
   font-style: normal;
@@ -26,13 +18,15 @@
   --paper-alt: #efeae0;
   --ink: #1a1f2b;
   --ink-soft: #3a4150;
-  --muted: #6b7280;
-  --garnet: #9a3d3d;
-  --axis: #2f4858;
+  --muted: #5c6370;
+  --garnet: #b51227;      /* rouge CentraleSupélec */
+  --axis: #63003c;        /* prune CentraleSupélec */
+  --violet: #6f5688;      /* violet CentraleSupélec, assombri pour le texte */
+  --teal: #00706e;        /* turquoise CentraleSupélec, assombri pour le texte */
   --line: #d8d2c4;
 
   /* Hover : absent de globals.css (Tailwind le gère par utilitaires), approximé à la main. */
-  --garnet-hover: #7f3232;
+  --garnet-hover: #8f0e1f;
 
   --color-bg: var(--paper-alt);
   --color-surface: var(--paper);
@@ -42,14 +36,15 @@
   --color-primary: var(--garnet);
   --color-primary-hover: var(--garnet-hover);
   --color-primary-text: #ffffff;
-  --color-success: #2f6b4f;
-  --color-success-bg: #e8f0ea;
-  --color-error: #b3372c;
-  --color-error-bg: #f6e9e7;
+  --color-success: #00706e;
+  --color-success-bg: #e3f1ef;
+  --color-error: #b51227;
+  --color-error-bg: #f7e6e8;
   --radius: 10px;
   --shadow-sm: 0 1px 2px rgba(26, 31, 43, 0.08);
   --shadow-md: 0 4px 12px rgba(26, 31, 43, 0.1);
-  --font-base: "Geist Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-base: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Aleo", Georgia, "Times New Roman", serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --action-bar-height: 64px;
   color-scheme: light;
@@ -61,10 +56,12 @@
   --ink: #ececea;
   --ink-soft: #b8b8b4;
   --muted: #8a8a86;
-  --garnet: #d38686;
-  --axis: #6b8ba3;
+  --garnet: #f0707f;
+  --axis: #b9a3cc;
+  --violet: #b9a3cc;
+  --teal: #3ccbc8;
   --line: #2e2e32;
-  --garnet-hover: #c17373;
+  --garnet-hover: #f58b97;
 
   --color-bg: var(--paper-alt);
   --color-surface: var(--paper);
@@ -74,10 +71,10 @@
   --color-primary: var(--garnet);
   --color-primary-hover: var(--garnet-hover);
   --color-primary-text: #17171a;
-  --color-success: #6fbf96;
-  --color-success-bg: rgba(111, 191, 150, 0.12);
-  --color-error: #e08b7d;
-  --color-error-bg: rgba(224, 139, 125, 0.12);
+  --color-success: #3ccbc8;
+  --color-success-bg: rgba(60, 203, 200, 0.12);
+  --color-error: #f0707f;
+  --color-error-bg: rgba(240, 112, 127, 0.12);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
@@ -109,6 +106,12 @@ body {
   max-width: 780px;
   margin: 0 auto;
   padding: clamp(16px, 4vw, 40px) clamp(16px, 4vw, 24px) 48px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
 
 h1 {
@@ -332,6 +335,7 @@ h3 {
 }
 
 .question-title {
+  white-space: pre-line;
   font-weight: 600;
   margin-bottom: 14px;
   font-size: 1rem;
@@ -424,7 +428,6 @@ h3 {
 /* ---------- Résultats ---------- */
 
 #results-container h3 {
-  font-family: var(--font-mono);
   font-size: 1.2rem;
 }
 
@@ -580,4 +583,71 @@ h3 {
     font-size: 0.85rem;
     padding: 8px 12px;
   }
+}
+
+/* ---------- Réponses courtes, score partiel, auto-évaluation ---------- */
+
+.short-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.short-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.partial {
+  color: var(--color-text);
+  font-weight: 600;
+  margin: 12px 0 4px;
+}
+
+.multiline {
+  white-space: pre-line;
+}
+
+.keypoints {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.keypoints-title {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.keypoints label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.keypoints input {
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+}
+
+.keypoints-score {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
 }

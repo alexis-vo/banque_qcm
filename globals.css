@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer utilities {
+  .fade-in-hidden {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .fade-in-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-animate {
+    animation: fadeInUp 0.8s ease-out;
+  }
+}
+
+@layer base {
+  body {
+    background: radial-gradient(circle at top, #fafaf8 0%, #f2f1ee 100%);
+  }
+
+  .dark body {
+    background: radial-gradient(circle at top, #18181b 0%, #0a0a0b 100%);
+  }
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --paper: #f5f3ed;
+  --paper-alt: #efeae0;
+  --ink: #1a1f2b;
+  --ink-soft: #3a4150;
+  --muted: #5c6370;
+  --line: #d8d2c4;
+
+  /* Palette CentraleSupélec (brandbook 2025) */
+  --garnet: #b51227;   /* rouge : accent principal */
+  --axis: #63003c;     /* prune : accent secondaire */
+  --violet: #6f5688;   /* violet #967DAB assombri pour rester lisible en texte */
+  --teal: #00706e;     /* turquoise #00ACA9 assombri pour rester lisible en texte */
+  --gold: #f7a600;     /* jaune : touches décoratives, jamais en texte */
+}
+
+.dark {
+  --paper: #17171a;
+  --paper-alt: #1f1f23;
+  --ink: #ececea;
+  --ink-soft: #b8b8b4;
+  --muted: #8a8a86;
+  --line: #2e2e32;
+
+  /* Mêmes teintes, éclaircies pour le contraste sur fond sombre */
+  --garnet: #f0707f;
+  --axis: #b9a3cc;
+  --violet: #b9a3cc;
+  --teal: #3ccbc8;
+  --gold: #fbbc43;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-garnet: var(--garnet);
+  --color-line: var(--line);
+  --color-axis: var(--axis);
+  --color-violet: var(--violet);
+  --color-teal: var(--teal);
+  --color-gold: var(--gold);
+
+  --font-display: var(--font-playfair);
+}
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer utilities {
+  .fade-in-hidden {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .fade-in-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-animate {
+    animation: fadeInUp 0.8s ease-out;
+  }
+}
+
+@layer base {
+  body {
+    background: radial-gradient(circle at top, #fafaf8 0%, #f2f1ee 100%);
+  }
+
+  .dark body {
+    background: radial-gradient(circle at top, #18181b 0%, #0a0a0b 100%);
+  }
+}

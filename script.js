@@ -1,9 +1,6 @@
 // ---------- État global ----------
-let currentQuizData = null;      // { titre_chapitre, questions } : le tirage en cours
-let questionsPoolComplet = [];   // toutes les questions du chapitre chargé (avant tirage)
+let questionsPoolComplet = [];   // toutes les questions du quiz chargé (avant tirage)
 let titreChapitreActuel = '';
-let dossierActuel = null;        // pour pouvoir relancer sans repasser par le menu
-let fichierActuel = null;
 
 let config = {
   nb: 10,
@@ -13,11 +10,14 @@ let config = {
   dureeSecondesParQuestion: 60 // utilisé en mode immediat (minuteur par question)
 };
 
-let currentQIndex = 0;   // index de la question affichée en mode immediat
-let scoreCourant = 0;    // score accumulé en mode immediat
+let currentQuizData = null;      // { titre_chapitre, questions } : le tirage en cours
+let currentQIndex = 0;           // index de la question affichée en mode immediat
+let scores = [];                 // points par question (0 à 1), même ordre que currentQuizData.questions
 
 let timerId = null;
 let timeLeft = 0;
+
+// ---------- Utilitaires ----------
 
 // Échappe & < > pour que le LaTeX (ex: "d(x,y) < r") ne soit jamais interprété
 // comme du HTML. Sans ça, un "<" dans une formule tronque le reste du texte
@@ -29,112 +29,67 @@ function escapeHtml(str) {
     .replaceAll('>', '&gt;');
 }
 
-// ---------- Réponses simples ou multiples ----------
-// Format des JSON : "reponse_correcte": 2        -> une seule bonne réponse
-//                   "reponse_correcte": [0, 2]   -> plusieurs bonnes réponses
-
-function getCorrectes(q) {
-  return Array.isArray(q.reponse_correcte) ? q.reponse_correcte : [q.reponse_correcte];
+// 0.6666 -> "0,67"
+function formaterScore(valeur) {
+  return Number(valeur.toFixed(2)).toLocaleString('fr-FR');
 }
 
-function estMultiple(q) {
-  return getCorrectes(q).length > 1;
-}
-
-// HTML des options d'une question : cases à cocher si plusieurs bonnes réponses, radios sinon
-function optionsHtml(q, name) {
-  const multi = estMultiple(q);
-  const type = multi ? 'checkbox' : 'radio';
-  let html = '';
-  if (multi) {
-    html += `<p class="multi-hint">Plusieurs réponses possibles</p>`;
+function typeset(cible) {
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise(cible ? [cible] : undefined);
   }
-  html += `<div class="options">`;
-  q.options.forEach((opt, oIndex) => {
-    html += `<label><input type="${type}" name="${name}" value="${oIndex}"> <span>${escapeHtml(opt)}</span></label>`;
-  });
-  html += `</div>`;
-  return html;
 }
 
-// Indices cochés pour un groupe d'inputs
-function lireSelection(name) {
-  return [...document.querySelectorAll(`input[name="${name}"]:checked`)]
-    .map(input => parseInt(input.value));
-}
-
-// 'correct' seulement si l'ensemble coché est exactement l'ensemble des bonnes réponses
-function evaluerSelection(q, selection) {
-  if (selection.length === 0) return 'unanswered';
-  const correctes = getCorrectes(q);
-  const ok = selection.length === correctes.length && correctes.every(c => selection.includes(c));
-  return ok ? 'correct' : 'incorrect';
-}
-
-// HTML de la correction (verdict + bonnes réponses si question multiple + explication)
-function feedbackHtml(q, statut) {
-  let html = '';
-  if (statut === 'correct') {
-    html += `<p class="correct">Bonne réponse.</p>`;
-  } else if (statut === 'incorrect') {
-    html += `<p class="incorrect">Mauvaise réponse.</p>`;
-  } else {
-    html += `<p class="incorrect">Aucune réponse sélectionnée.</p>`;
+function melanger(tableau) {
+  const copie = [...tableau];
+  for (let i = copie.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copie[i], copie[j]] = [copie[j], copie[i]];
   }
-
-  if (estMultiple(q) && statut !== 'correct') {
-    const liste = getCorrectes(q)
-      .map(i => `<li>${escapeHtml(q.options[i])}</li>`)
-      .join('');
-    html += `<div class="rationale"><strong>Bonnes réponses :</strong><ul>${liste}</ul></div>`;
-  }
-
-  html += `<div class="rationale"><strong>Explication :</strong> ${escapeHtml(q.explication)}</div>`;
-  return html;
+  return copie;
 }
 
 // ---------- Menu principal ----------
 
 async function initMenu() {
+  const container = document.getElementById('menu-container');
   try {
     const response = await fetch('data/index.json');
     const data = await response.json();
-    const container = document.getElementById('menu-container');
-    let html = '';
+    container.innerHTML = '';
     data.matieres.forEach(mat => {
-      html += `<div class="matiere-card">`;
-      html += `<h3>${mat.nom}</h3>`;
+      const carte = document.createElement('div');
+      carte.className = 'matiere-card';
+
+      const titre = document.createElement('h3');
+      titre.textContent = mat.nom;
+      carte.appendChild(titre);
+
       mat.chapitres.forEach(chap => {
-        html += `<button class="chapitre-btn" onclick="chargerChapitre('${mat.dossier}', '${chap.fichier}')">${chap.titre}</button>`;
+        const bouton = document.createElement('button');
+        bouton.className = 'chapitre-btn';
+        bouton.textContent = chap.titre;
+        bouton.addEventListener('click', () => chargerChapitre(mat.dossier, chap.fichier, chap.titre));
+        carte.appendChild(bouton);
       });
-      html += `</div>`;
+
+      container.appendChild(carte);
     });
-    container.innerHTML = html;
   } catch (error) {
-    document.getElementById('menu-container').innerHTML = `<p class="incorrect">Erreur lors du chargement des cours. (Vérifiez que vous utilisez un serveur local).</p>`;
+    container.innerHTML = `<p class="incorrect">Erreur lors du chargement des cours. (Vérifiez que vous utilisez un serveur local).</p>`;
     console.error(error);
   }
 }
 
-// Charger un chapitre : on ne tire plus les questions ici, on affiche d'abord les réglages
-async function chargerChapitre(dossier, fichier) {
-  const cheminComplet = `data/${dossier}/${fichier}`;
+// Charger un quiz (CSV ou JSON) : on affiche ensuite l'écran de réglages
+async function chargerChapitre(dossier, fichier, titre) {
   try {
-    const response = await fetch(cheminComplet);
-    if (!response.ok) {
-      throw new Error(`Fichier introuvable (Erreur HTTP ${response.status})`);
-    }
-    const data = await response.json();
-
-    questionsPoolComplet = data.questions;
-    titreChapitreActuel = data.titre_chapitre;
-    dossierActuel = dossier;
-    fichierActuel = fichier;
-
+    questionsPoolComplet = await chargerQuestions(encodeURI(`data/${dossier}/${fichier}`));
+    titreChapitreActuel = titre;
     afficherOptions();
   } catch (error) {
-    console.error("Erreur interceptée :", error);
-    alert("Impossible de charger ce chapitre.");
+    console.error('Erreur interceptée :', error);
+    alert(`Impossible de charger ce quiz.\n${error.message}`);
   }
 }
 
@@ -150,7 +105,7 @@ function afficherOptions() {
   const maxDispo = Math.min(20, questionsPoolComplet.length);
   const nbInput = document.getElementById('nb-questions');
   nbInput.max = maxDispo;
-  if (parseInt(nbInput.value) > maxDispo) nbInput.value = maxDispo;
+  nbInput.value = maxDispo;
   document.getElementById('max-questions').innerText = maxDispo;
 
   mettreAJourVisibiliteReglages();
@@ -199,6 +154,19 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('input[name="mode-quiz"]').forEach(r => {
     r.addEventListener('change', mettreAJourVisibiliteReglages);
   });
+
+  // Auto-évaluation des réponses courtes : chaque point clé coché fait monter le score.
+  // Écouteur unique sur le conteneur, car son contenu est régénéré à chaque question.
+  document.getElementById('questions-container').addEventListener('change', (event) => {
+    if (!event.target.classList.contains('keypoint')) return;
+    const index = parseInt(event.target.dataset.q);
+    const cases = document.querySelectorAll(`.keypoint[data-q="${index}"]`);
+    const cochees = [...cases].filter(c => c.checked).length;
+    scores[index] = cochees / cases.length;
+    const affichage = document.getElementById(`kp-score-${index}`);
+    if (affichage) affichage.textContent = `Score de cette question : ${formaterScore(scores[index])} / 1`;
+    rafraichirScore();
+  });
 });
 
 // Lit les réglages choisis, tire les questions et lance le quiz
@@ -239,12 +207,9 @@ function changerOptions() {
 }
 
 function lancerQuizAvecConfigActuelle() {
-  let questionsSelectionnees;
-  if (config.mode === 'revision') {
-    questionsSelectionnees = [...questionsPoolComplet];
-  } else {
-    questionsSelectionnees = [...questionsPoolComplet].sort(() => Math.random() - 0.5).slice(0, config.nb);
-  }
+  const questionsSelectionnees = config.mode === 'revision'
+    ? [...questionsPoolComplet]
+    : melanger(questionsPoolComplet).slice(0, config.nb);
 
   currentQuizData = {
     titre_chapitre: titreChapitreActuel,
@@ -252,7 +217,7 @@ function lancerQuizAvecConfigActuelle() {
   };
 
   currentQIndex = 0;
-  scoreCourant = 0;
+  scores = new Array(questionsSelectionnees.length).fill(0);
 
   document.getElementById('options-section').style.display = 'none';
   document.getElementById('quiz-section').style.display = 'block';
@@ -270,6 +235,93 @@ function lancerQuizAvecConfigActuelle() {
   }
 }
 
+// ---------- Rendu d'une question (commun aux trois modes) ----------
+
+function titreQuestionHtml(libelle, q) {
+  return `<div class="question-title">${libelle} : ${escapeHtml(q.enonce)}</div>`;
+}
+
+// Zone de réponse : champ texte (short), cases à cocher (multiple) ou boutons radio (single)
+function reponseHtml(q, name) {
+  if (q.type === 'short') {
+    return `<textarea class="short-input" name="${name}" rows="3" placeholder="Votre réponse"></textarea>`;
+  }
+
+  const type = q.type === 'multiple' ? 'checkbox' : 'radio';
+  let html = q.type === 'multiple' ? `<p class="multi-hint">Plusieurs réponses possibles</p>` : '';
+  html += `<div class="options">`;
+  q.options.forEach((opt, oIndex) => {
+    html += `<label><input type="${type}" name="${name}" value="${oIndex}"> <span>${escapeHtml(opt)}</span></label>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+// Indices cochés pour un groupe d'inputs
+function lireSelection(name) {
+  return [...document.querySelectorAll(`input[name="${name}"]:checked`)]
+    .map(input => parseInt(input.value));
+}
+
+// Fige les champs de réponse une fois la question corrigée
+function verrouillerReponses() {
+  document.querySelectorAll('#questions-container [name^="question-"]').forEach(el => el.disabled = true);
+}
+
+// ---------- Correction d'une question ----------
+
+function explicationHtml(q) {
+  if (!q.explication) return '';
+  return `<div class="rationale"><strong>Explication :</strong> <span class="multiline">${escapeHtml(q.explication)}</span></div>`;
+}
+
+// Retourne { score, html } pour la question q (index = position dans le quiz)
+function evaluerQuestion(q, name, index) {
+  if (q.type === 'short') {
+    return evaluerCourte(q, document.querySelector(`[name="${name}"]`).value, index);
+  }
+
+  const selection = lireSelection(name);
+  const score = scoreChoix(q, selection);
+
+  let html;
+  if (selection.length === 0) {
+    html = `<p class="incorrect">Aucune réponse sélectionnée.</p>`;
+  } else if (score === 1) {
+    html = `<p class="correct">Bonne réponse.</p>`;
+  } else if (score === 0) {
+    html = `<p class="incorrect">Mauvaise réponse.</p>`;
+  } else {
+    html = `<p class="partial">Réponse partielle : ${formaterScore(score)} / 1.</p>`;
+  }
+
+  if (q.type === 'multiple' && score < 1) {
+    const liste = q.correctes.map(i => `<li>${escapeHtml(q.options[i])}</li>`).join('');
+    html += `<div class="rationale"><strong>Bonnes réponses :</strong><ul>${liste}</ul></div>`;
+  }
+
+  return { score, html: html + explicationHtml(q) };
+}
+
+// Réponse courte : validée automatiquement si elle correspond, sinon auto-évaluation
+// par points clés (le score monte de 1/n à chaque point coché).
+function evaluerCourte(q, saisie, index) {
+  if (autoCorrigerCourte(q, saisie)) {
+    return { score: 1, html: `<p class="correct">Bonne réponse.</p>` + explicationHtml(q) };
+  }
+
+  const points = q.pointsCles.length ? q.pointsCles : ['Ma réponse est correcte'];
+  let html = `<div class="rationale"><strong>Réponse attendue :</strong> <span class="multiline">${escapeHtml(q.modele)}</span></div>`;
+  html += `<div class="keypoints"><p class="keypoints-title">Auto-évaluation : cochez ce que contient votre réponse</p>`;
+  points.forEach(point => {
+    html += `<label><input type="checkbox" class="keypoint" data-q="${index}"> <span>${escapeHtml(point)}</span></label>`;
+  });
+  html += `<p class="keypoints-score" id="kp-score-${index}">Score de cette question : 0 / 1</p>`;
+  html += `</div>`;
+
+  return { score: 0, html: html + explicationHtml(q) };
+}
+
 // ---------- Mode classique (toutes les questions, correction à la fin) ----------
 
 function renderQuiz() {
@@ -277,8 +329,8 @@ function renderQuiz() {
   let html = '';
   currentQuizData.questions.forEach((q, qIndex) => {
     html += `<div class="question-card" id="q-card-${qIndex}">`;
-    html += `<div class="question-title">Question ${q.id} : ${escapeHtml(q.enonce)}</div>`;
-    html += optionsHtml(q, `question-${qIndex}`);
+    html += titreQuestionHtml(`Question ${qIndex + 1}`, q);
+    html += reponseHtml(q, `question-${qIndex}`);
     html += `<div id="feedback-${qIndex}"></div></div>`;
   });
   container.innerHTML = html;
@@ -289,9 +341,7 @@ function renderQuiz() {
   submitBtn.innerText = 'Valider mes réponses';
   submitBtn.onclick = () => validerQuiz();
 
-  if (window.MathJax) {
-    MathJax.typesetPromise([container]);
-  }
+  typeset(container);
 
   if (config.timed) {
     demarrerTimer(config.dureeMinutes * 60, () => validerQuiz(), 'timer-display');
@@ -302,19 +352,16 @@ function renderQuiz() {
 
 function validerQuiz() {
   arreterTimer();
-  let score = 0;
+  verrouillerReponses();
+
   currentQuizData.questions.forEach((q, qIndex) => {
-    const selection = lireSelection(`question-${qIndex}`);
-    const statut = evaluerSelection(q, selection);
-    if (statut === 'correct') score++;
-    document.getElementById(`feedback-${qIndex}`).innerHTML = feedbackHtml(q, statut);
+    const resultat = evaluerQuestion(q, `question-${qIndex}`, qIndex);
+    scores[qIndex] = resultat.score;
+    document.getElementById(`feedback-${qIndex}`).innerHTML = resultat.html;
   });
 
-  if (window.MathJax) {
-    MathJax.typesetPromise();
-  }
-
-  afficherResultatsFinal(score, currentQuizData.questions.length);
+  typeset();
+  afficherResultatsFinal();
 }
 
 // ---------- Mode immédiat (shot by shot) ----------
@@ -324,10 +371,9 @@ function renderQuestionUnique(index) {
   const container = document.getElementById('questions-container');
 
   let html = `<div class="question-card" id="q-card-0">`;
-  html += `<div class="question-title">Question ${index + 1} / ${currentQuizData.questions.length} : ${escapeHtml(q.enonce)}</div>`;
-  html += optionsHtml(q, 'question-0');
+  html += titreQuestionHtml(`Question ${index + 1} / ${currentQuizData.questions.length}`, q);
+  html += reponseHtml(q, 'question-0');
   html += `<div id="feedback-0"></div></div>`;
-
   container.innerHTML = html;
 
   // le bouton de validation de la question réutilise submit-btn pour rester dans la barre d'action fixe
@@ -336,9 +382,7 @@ function renderQuestionUnique(index) {
   submitBtn.innerText = 'Valider cette réponse';
   submitBtn.onclick = () => evaluerQuestionUnique(index);
 
-  if (window.MathJax) {
-    MathJax.typesetPromise([container]);
-  }
+  typeset(container);
 
   if (config.timed) {
     demarrerTimer(config.dureeSecondesParQuestion, () => evaluerQuestionUnique(index), 'timer-display');
@@ -349,24 +393,19 @@ function renderQuestionUnique(index) {
 
 function evaluerQuestionUnique(index) {
   arreterTimer();
+  verrouillerReponses();
+
   const q = currentQuizData.questions[index];
-  const statut = evaluerSelection(q, lireSelection('question-0'));
-  if (statut === 'correct') scoreCourant++;
+  const resultat = evaluerQuestion(q, 'question-0', index);
+  scores[index] = resultat.score;
+  document.getElementById('feedback-0').innerHTML = resultat.html;
 
-  document.getElementById('feedback-0').innerHTML = feedbackHtml(q, statut);
-
-  if (window.MathJax) {
-    MathJax.typesetPromise();
-  }
-
-  document.querySelectorAll('input[name="question-0"]').forEach(r => r.disabled = true);
+  typeset();
 
   const isLast = index === currentQuizData.questions.length - 1;
   const submitBtn = document.getElementById('submit-btn');
   submitBtn.innerText = isLast ? 'Voir les résultats' : 'Question suivante';
-  submitBtn.onclick = isLast
-    ? () => afficherResultatsFinal(scoreCourant, currentQuizData.questions.length)
-    : () => questionSuivante();
+  submitBtn.onclick = isLast ? () => afficherResultatsFinal() : () => questionSuivante();
 }
 
 function questionSuivante() {
@@ -379,25 +418,35 @@ function questionSuivante() {
 function renderRevision() {
   const container = document.getElementById('questions-container');
   let html = '';
-  currentQuizData.questions.forEach((q) => {
-    const correctes = getCorrectes(q);
-    const type = estMultiple(q) ? 'checkbox' : 'radio';
+
+  currentQuizData.questions.forEach((q, qIndex) => {
     html += `<div class="question-card revision-card">`;
-    html += `<div class="question-title">Question ${q.id} : ${escapeHtml(q.enonce)}</div>`;
-    if (estMultiple(q)) {
-      html += `<p class="multi-hint">Plusieurs réponses possibles</p>`;
+    html += titreQuestionHtml(`Question ${qIndex + 1}`, q);
+
+    if (q.type === 'short') {
+      html += `<div class="rationale"><strong>Réponse attendue :</strong> <span class="multiline">${escapeHtml(q.modele)}</span></div>`;
+      if (q.pointsCles.length) {
+        const liste = q.pointsCles.map(p => `<li>${escapeHtml(p)}</li>`).join('');
+        html += `<div class="rationale"><strong>Points clés :</strong><ul>${liste}</ul></div>`;
+      }
+    } else {
+      const type = q.type === 'multiple' ? 'checkbox' : 'radio';
+      if (q.type === 'multiple') {
+        html += `<p class="multi-hint">Plusieurs réponses possibles</p>`;
+      }
+      html += `<div class="options">`;
+      q.options.forEach((opt, oIndex) => {
+        const estCorrecte = q.correctes.includes(oIndex);
+        html += `<label class="${estCorrecte ? 'option-correcte' : ''}">
+          <input type="${type}" disabled ${estCorrecte ? 'checked' : ''}>
+          <span>${escapeHtml(opt)}</span>
+          ${estCorrecte ? '<span class="badge-correcte">Réponse correcte</span>' : ''}
+        </label>`;
+      });
+      html += `</div>`;
     }
-    html += `<div class="options">`;
-    q.options.forEach((opt, oIndex) => {
-      const estCorrecte = correctes.includes(oIndex);
-      html += `<label class="${estCorrecte ? 'option-correcte' : ''}">
-        <input type="${type}" disabled ${estCorrecte ? 'checked' : ''}>
-        <span>${escapeHtml(opt)}</span>
-        ${estCorrecte ? '<span class="badge-correcte">Réponse correcte</span>' : ''}
-      </label>`;
-    });
-    html += `</div>`;
-    html += `<div class="rationale"><strong>Explication :</strong> ${escapeHtml(q.explication)}</div>`;
+
+    html += explicationHtml(q);
     html += `</div>`;
   });
   container.innerHTML = html;
@@ -405,9 +454,7 @@ function renderRevision() {
   document.getElementById('submit-btn').style.display = 'none';
   document.getElementById('timer-display').style.display = 'none';
 
-  if (window.MathJax) {
-    MathJax.typesetPromise([container]);
-  }
+  typeset(container);
 
   const resultsDiv = document.getElementById('results-container');
   resultsDiv.style.display = 'block';
@@ -421,7 +468,19 @@ function renderRevision() {
 
 // ---------- Résultats & relance ----------
 
-function afficherResultatsFinal(scoreFinal, total) {
+function scoreTotal() {
+  return scores.reduce((somme, s) => somme + s, 0);
+}
+
+// Met à jour l'affichage du score (appelé aussi à chaque point clé coché)
+function rafraichirScore() {
+  const el = document.getElementById('score-final');
+  if (el) {
+    el.textContent = `Score final : ${formaterScore(scoreTotal())} / ${scores.length}`;
+  }
+}
+
+function afficherResultatsFinal() {
   arreterTimer();
   document.getElementById('timer-display').style.display = 'none';
   document.getElementById('submit-btn').style.display = 'none';
@@ -429,14 +488,15 @@ function afficherResultatsFinal(scoreFinal, total) {
   const resultsDiv = document.getElementById('results-container');
   resultsDiv.style.display = 'block';
   resultsDiv.innerHTML = `
-    <h3>Score final : ${scoreFinal} / ${total}</h3>
-    <p>Retrouvez les corrections détaillées ci-dessus.</p>
+    <h3 id="score-final"></h3>
+    <p>Retrouvez les corrections détaillées ci-dessus. Le score se met à jour quand vous cochez les points clés des réponses courtes.</p>
     <div class="results-actions">
       <button class="btn" onclick="relancerMemeOptions()">Recommencer (mêmes réglages)</button>
       <button class="btn" onclick="changerOptions()">Changer les réglages</button>
       <button class="btn-back" onclick="retourMenu()">Retour au menu</button>
     </div>
   `;
+  rafraichirScore();
   window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
 }
 
