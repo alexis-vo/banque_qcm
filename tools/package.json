@@ -1,0 +1,12 @@
+{
+  "name": "banque-qcm-tools",
+  "private": true,
+  "description": "Outils de vérification des CSV de la banque de QCM",
+  "scripts": {
+    "verifier": "node verifier.js"
+  },
+  "dependencies": {
+    "katex": "^0.16.11",
+    "papaparse": "^5.4.1"
+  }
+}

@@ -4,8 +4,17 @@
       "nom": "Télécommunications",
       "dossier": "telecoms",
       "chapitres": [
-        { "titre": "QCM 1 - Propagation et transmission", "fichier": "QCM1.csv" }
+        { "titre": "QCM 1 - Propagation et transmission", "fichier": "QCM1.csv" },
+        { "titre": "QCM 2 - Antennes", "fichier": "QCM2.csv" }
       ]
+    },
+    {
+      "nom": "Physique Quantique et Statistique",
+      "dossier": "phyqs",
+      "chapitres": [
+        {"titre": "QCM1 - Dualité", "fichier": "QCM1.csv"}
+      ]
+
     }
   ]
 }

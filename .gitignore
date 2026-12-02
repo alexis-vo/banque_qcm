@@ -1,0 +1,24 @@
+# Dépendances et environnements locaux
+node_modules/
+tools/node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Fichiers système (macOS)
+.DS_Store
+
+# Éditeur
+.vscode/
+
+# Secrets et configuration locale
+.env
+.env.*
+
+# Déploiement Vercel (dossier local de liaison)
+.vercel/
+
+# Journaux
+*.log
+npm-debug.log*

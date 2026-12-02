@@ -1,0 +1,69 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+"La constante de Planck, $h$ ($\text{J}\cdot\text{s}$), est de l'ordre de","1. $7 \times 10^{-34}$
+2. $10^{-23}$
+3. $10^{-34}$
+4. $7 \times 10^{-23}$",$7 \times 10^{-34}$,"La constante de Planck vaut exactement $h \approx 6,626 \times 10^{-34}\text{ J}\cdot\text{s}$, soit de l'ordre de $7 \times 10^{-34}\text{ J}\cdot\text{s}$.",,Multiple choice,,
+"La constante de Boltzmann, $k_B$ ($\text{J}\cdot\text{K}^{-1}$), est de l'ordre de","1. $10^{-23}$
+2. $10^{-34}$
+3. $7 \times 10^{-34}$
+4. $7 \times 10^{-23}$",$10^{-23}$,"La constante de Boltzmann vaut $k_B \approx 1,38 \times 10^{-23}\text{ J}\cdot\text{K}^{-1}$, soit de l'ordre de $10^{-23}\text{ J}\cdot\text{K}^{-1}$.",,Multiple choice,,
+La longueur d'onde d'un photon d'énergie $E$ est proportionnelle à,"1. $1/E$
+2. $\sqrt{E}$
+3. $1/\sqrt{E}$
+4. $E$",$1/E$,"D'après la relation de Planck-Einstein $E = h\nu = \frac{hc}{\lambda}$, la longueur d'onde $\lambda = \frac{hc}{E}$ est inversement proportionnelle à $E$.",,Multiple choice,,
+La longueur d'onde de de Broglie d'une particule de masse non nulle et d'énergie $E$ est proportionnelle à,"1. $E$
+2. $\sqrt{E}$
+3. $1/\sqrt{E}$
+4. $1/E$",$1/\sqrt{E}$,"En mécanique non relativiste, $E = \frac{p^2}{2m}$, d'où $p = \sqrt{2mE}$. La longueur d'onde de de Broglie $\lambda = \frac{h}{p} = \frac{h}{\sqrt{2mE}}$ est donc proportionnelle à $1/\sqrt{E}$.",,Multiple choice,,
+"L'énergie, $E$, et la quantité de mouvement, $p$, d'un photon associé à une onde électromagnétique plane de longueur d'onde $\lambda$ sont données par les expressions suivantes","1. $p = \hbar/\lambda$
+2. $E = hc/\lambda$
+3. $p = hk$
+4. $p = \hbar k$
+5. $E = \hbar c/\lambda$
+6. $p = h/\lambda$","$E = hc/\lambda$
+$p = \hbar k$
+$p = h/\lambda$","Pour un photon, $E = h\nu = hc/\lambda$ et $p = E/c = h/\lambda$. Comme $\hbar = h/(2\pi)$ et $k = 2\pi/\lambda$, on a également $p = \hbar k$.",,Multiple select,,
+"Pour l'équivalence température ($\text{K}$) et énergie ($\text{eV}$), on retiendra qu'à $300\text{ K}$, l'énergie thermique $k_B T$ est égale à environ","1. $25\text{ meV}$
+2. $2,5\text{ eV}$
+3. $\frac{1}{40}\text{ eV}$
+4. $\frac{1}{4}\text{ eV}$
+5. $0,25\text{ eV}$
+6. $25\text{ eV}$","$25\text{ meV}$
+$\frac{1}{40}\text{ eV}$","À $T = 300\text{ K}$, $k_B T \approx \frac{1,38 \times 10^{-23} \times 300}{1,6 \times 10^{-19}} \approx 0,0258\text{ eV}$, soit environ $25\text{ meV}$ ou $\frac{1}{40}\text{ eV}$.",,Multiple select,,
+"Pour l'équivalence longueur d'onde d'un photon et énergie, on retiendra que l'énergie d'un photon de $1\text{ \AA}$ est égale à environ","1. $12,4\text{ keV}$
+2. $12,4\text{ eV}$
+3. $12,4\text{ meV}$","$12,4\text{ keV}$","En utilisant $\lambda(\text{\AA}) = \frac{12,4}{E(\text{keV})}$, un photon de longueur d'onde $\lambda = 1\text{ \AA}$ possède une énergie $E \approx 12,4\text{ keV}$.",,Multiple choice,,
+"Pour l'équivalence longueur d'onde de de Broglie et énergie d'une particule de masse non nulle, on retiendra que la longueur d'onde de de Broglie d'un proton de $80\text{ meV}$ est de l'ordre de","1. $10\text{ \AA}$
+2. $100\text{ \AA}$
+3. $1\text{ \AA}$ (angström)",$1\text{ \AA}$ (angström),"Avec $\lambda = \frac{h}{\sqrt{2m_p E}}$ pour un proton ($m_p \approx 1,67 \times 10^{-27}\text{ kg}$) d'énergie $E = 80\text{ meV}$, on obtient $\lambda \approx 1,01 \times 10^{-10}\text{ m} \approx 1\text{ \AA}$.",,Multiple choice,,
+Qui a résolu le problème de la catastrophe ultraviolette ?,"1. Lord Rayleigh
+2. Wilhelm Wien
+3. Max Planck
+4. Paul Ehrenfest",Max Planck,"En 1900, Max Planck a résolu la catastrophe ultraviolette en postulant que les échanges d'énergie entre la matière et le rayonnement sont quantifiés ($E = nh\nu$).",,Multiple choice,,
+L'origine de la nature discrète du spectre d'émission des atomes d'hydrogène a pu être expliquée en premier lieu,"1. par De Broglie en introduisant le caractère ondulatoire que peut avoir l'électron de l'atome H
+2. par Balmer qui a pu établir une relation entre les longueurs d'onde mesurées et un nombre entier positif
+3. par Bohr en introduisant une quantification du moment cinétique de l'électron autour du proton",par Bohr en introduisant une quantification du moment cinétique de l'électron autour du proton,"Bien que Balmer ait établi une formule empirique, c'est Niels Bohr (1913) qui a expliqué théoriquement l'origine physique des raies discrètes en quantifiant le moment cinétique orbital ($L = n\hbar$).",,Multiple choice,,
+La catastrophe ultraviolette correspond à,"1. la divergence de l'expression, déduite de la physique classique, de la densité volumique d'énergie rayonnée par un corps noir pour les faibles fréquences
+2. l'annulation de la densité volumique d'énergie rayonnée par un corps noir, déduite de la physique classique, pour les faibles fréquences
+3. l'annulation de la densité volumique d'énergie rayonnée par un corps noir, déduite de la physique classique, pour les faibles longueurs d'onde
+4. la divergence de l'expression, déduite de la physique classique, de la densité volumique d'énergie rayonnée par un corps noir pour les faibles longueurs d'onde","la divergence de l'expression, déduite de la physique classique, de la densité volumique d'énergie rayonnée par un corps noir pour les faibles longueurs d'onde","La loi classique de Rayleigh-Jeans prévoit une densité spectrale d'énergie en $1/\lambda^4$, qui diverge vers l'infini aux courtes longueurs d'onde (domaine ultraviolet), en contradiction avec l'expérience.",,Multiple choice,,
+L'effet photoélectrique est l'émission d'électrons par un matériau soumis à l'action de la lumière :,"1. les électrons sont émis si l'énergie du photon est supérieure à une énergie caractéristique du matériau
+2. l'énergie cinétique des électrons émis est proportionnelle à la fréquence de la lumière
+3. cet effet a permis de mettre en évidence la nature ondulatoire de l'électron
+4. cet effet a permis de mettre en évidence la nature corpusculaire de la lumière
+5. l'énergie cinétique des électrons émis est constante","les électrons sont émis si l'énergie du photon est supérieure à une énergie caractéristique du matériau
+cet effet a permis de mettre en évidence la nature corpusculaire de la lumière","L'émission n'a lieu que si $h\nu > W_s$ (travail d'extraction du matériau), démontrant que la lumière est constituée de quanta d'énergie (photons). De plus, $E_c = h\nu - W_s$ est une fonction affine (et non proportionnelle) de la fréquence.",,Multiple select,,
+L'effet Compton correspond à l'augmentation de la longueur d'onde de la lumière lorsqu'elle interagit avec des électrons dans un matériau,"1. Cet effet a permis de mettre en évidence la nature ondulatoire de l'électron
+2. Afin de reproduire les résultats expérimentaux, la description théorique de cette interaction nécessite l'utilisation de l'expression relativiste de l'énergie pour l'électron
+3. Cet effet a permis de confirmer la nature corpusculaire de la lumière
+4. La description théorique de cet effet dans le cadre de la mécanique classique permet de reproduire les résultats expérimentaux
+5. Cet effet a permis de confirmer l'expression de la quantité de mouvement du photon en fonction de la longueur d'onde de la lumière","Afin de reproduire les résultats expérimentaux, la description théorique de cette interaction nécessite l'utilisation de l'expression relativiste de l'énergie pour l'électron
+Cet effet a permis de confirmer la nature corpusculaire de la lumière
+Cet effet a permis de confirmer l'expression de la quantité de mouvement du photon en fonction de la longueur d'onde de la lumière","L'effet Compton se modélise comme un choc élastique relativiste entre un photon d'impulsion $p = h/\lambda$ et un électron, confirmant la nature corpusculaire de la lumière et l'impulsion du photon.",,Multiple select,,
+"Davison et Germer ont bombardé une cible de nickel cristallin par des électrons lents de $54$ électron-volts, soit une vitesse de $4\,000\text{ km/s}$. Leur expérience","1. a permis d'observer une émission de photons selon des directions particulières
+2. a mis en évidence l'effet Compton
+3. a permis d'observer la diffusion des électrons selon des directions particulières
+4. a mis en évidence l'effet photoélectrique
+5. a permis de confirmer l'hypothèse d'Einstein postulant que le faisceau de lumière pouvait se comporter comme un faisceau de particules
+6. a permis de confirmer l'hypothèse de De Broglie postulant que les particules, comme les électrons, pouvaient se comporter comme des ondes","a permis d'observer la diffusion des électrons selon des directions particulières
+a permis de confirmer l'hypothèse de De Broglie postulant que les particules, comme les électrons, pouvaient se comporter comme des ondes","En 1927, Davisson et Germer ont observé des pics de diffraction d'électrons sur un cristal de nickel, prouvant expérimentalement la nature ondulatoire des particules matérielles prédite par Louis de Broglie.",,Multiple select,,
