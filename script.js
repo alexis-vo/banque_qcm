@@ -34,10 +34,35 @@ function formaterScore(valeur) {
   return Number(valeur.toFixed(2)).toLocaleString('fr-FR');
 }
 
+// Renvoie une promesse (terminée quand les formules sont affichées), ou undefined si MathJax n'est pas prêt
 function typeset(cible) {
   if (window.MathJax && MathJax.typesetPromise) {
-    MathJax.typesetPromise(cible ? [cible] : undefined);
+    return MathJax.typesetPromise(cible ? [cible] : undefined).catch(() => {});
   }
+}
+
+// ---------- Mode quiz (plein écran) et bouton d'action ----------
+
+function entrerModeQuiz() {
+  document.body.classList.add('en-quiz');
+  window.scrollTo({ top: 0 });
+}
+
+function sortirModeQuiz() {
+  document.body.classList.remove('en-quiz');
+}
+
+function montrerBouton(texte, action) {
+  const bouton = document.getElementById('submit-btn');
+  bouton.style.display = 'block';
+  bouton.innerText = texte;
+  bouton.onclick = action;
+  document.querySelector('.action-bar').style.display = 'block';
+}
+
+function masquerBouton() {
+  document.getElementById('submit-btn').style.display = 'none';
+  document.querySelector('.action-bar').style.display = 'none';
 }
 
 function melanger(tableau) {
@@ -96,6 +121,7 @@ async function chargerChapitre(dossier, fichier, titre) {
 // ---------- Écran de réglages ----------
 
 function afficherOptions() {
+  sortirModeQuiz();
   document.getElementById('selector-section').style.display = 'none';
   document.getElementById('quiz-section').style.display = 'none';
   document.getElementById('options-section').style.display = 'block';
@@ -105,7 +131,7 @@ function afficherOptions() {
   const maxDispo = Math.min(20, questionsPoolComplet.length);
   const nbInput = document.getElementById('nb-questions');
   nbInput.max = maxDispo;
-  nbInput.value = maxDispo;
+  if (parseInt(nbInput.value) > maxDispo) nbInput.value = maxDispo;
   document.getElementById('max-questions').innerText = maxDispo;
 
   mettreAJourVisibiliteReglages();
@@ -224,7 +250,8 @@ function lancerQuizAvecConfigActuelle() {
   document.getElementById('quiz-title').innerText = currentQuizData.titre_chapitre;
   document.getElementById('results-container').style.display = 'none';
   document.getElementById('results-container').innerHTML = '';
-  document.getElementById('submit-btn').style.display = 'none';
+  masquerBouton();
+  entrerModeQuiz();
 
   if (config.mode === 'classique') {
     renderQuiz();
@@ -335,11 +362,7 @@ function renderQuiz() {
   });
   container.innerHTML = html;
 
-  // Le bouton est réutilisé entre les modes : on remet son libellé et son action d'origine
-  const submitBtn = document.getElementById('submit-btn');
-  submitBtn.style.display = 'block';
-  submitBtn.innerText = 'Valider mes réponses';
-  submitBtn.onclick = () => validerQuiz();
+  montrerBouton('Valider mes réponses', () => validerQuiz());
 
   typeset(container);
 
@@ -376,11 +399,10 @@ function renderQuestionUnique(index) {
   html += `<div id="feedback-0"></div></div>`;
   container.innerHTML = html;
 
-  // le bouton de validation de la question réutilise submit-btn pour rester dans la barre d'action fixe
-  const submitBtn = document.getElementById('submit-btn');
-  submitBtn.style.display = 'block';
-  submitBtn.innerText = 'Valider cette réponse';
-  submitBtn.onclick = () => evaluerQuestionUnique(index);
+  // Chaque nouvelle question repart du haut de la page
+  window.scrollTo({ top: 0 });
+
+  montrerBouton('Valider cette réponse', () => evaluerQuestionUnique(index));
 
   typeset(container);
 
@@ -400,12 +422,17 @@ function evaluerQuestionUnique(index) {
   scores[index] = resultat.score;
   document.getElementById('feedback-0').innerHTML = resultat.html;
 
-  typeset();
-
   const isLast = index === currentQuizData.questions.length - 1;
-  const submitBtn = document.getElementById('submit-btn');
-  submitBtn.innerText = isLast ? 'Voir les résultats' : 'Question suivante';
-  submitBtn.onclick = isLast ? () => afficherResultatsFinal() : () => questionSuivante();
+  montrerBouton(
+    isLast ? 'Voir les résultats' : 'Question suivante',
+    isLast ? () => afficherResultatsFinal() : () => questionSuivante()
+  );
+
+  // Une fois les formules affichées, on amène la correction à l'écran
+  Promise.resolve(typeset()).then(() => {
+    const correction = document.getElementById('feedback-0');
+    if (correction) correction.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
 }
 
 function questionSuivante() {
@@ -451,7 +478,7 @@ function renderRevision() {
   });
   container.innerHTML = html;
 
-  document.getElementById('submit-btn').style.display = 'none';
+  masquerBouton();
   document.getElementById('timer-display').style.display = 'none';
 
   typeset(container);
@@ -483,7 +510,7 @@ function rafraichirScore() {
 function afficherResultatsFinal() {
   arreterTimer();
   document.getElementById('timer-display').style.display = 'none';
-  document.getElementById('submit-btn').style.display = 'none';
+  masquerBouton();
 
   const resultsDiv = document.getElementById('results-container');
   resultsDiv.style.display = 'block';
@@ -539,6 +566,7 @@ function mettreAJourAffichageTimer(displayElementId) {
 
 function retourMenu() {
   arreterTimer();
+  sortirModeQuiz();
   document.getElementById('quiz-section').style.display = 'none';
   document.getElementById('options-section').style.display = 'none';
   document.getElementById('selector-section').style.display = 'block';

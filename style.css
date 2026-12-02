@@ -514,6 +514,108 @@ h3 {
   margin-top: 4px;
 }
 
+/* Le bouton reste visible en bas de l'écran quelle que soit la longueur de la correction. */
+#quiz-section .action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  margin: 0;
+  padding: 10px clamp(16px, 4vw, 24px) calc(10px + env(safe-area-inset-bottom, 0));
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -2px 10px rgba(16, 24, 40, 0.08);
+}
+
+#quiz-section .action-bar .btn {
+  display: block;
+  max-width: 732px;
+  margin: 0 auto;
+}
+
+/* Espace réservé en bas pour que le contenu ne passe pas sous la barre fixe */
+#quiz-section {
+  padding-bottom: calc(var(--action-bar-height) + 16px);
+}
+
+/* Après la correction, la défilement s'arrête avec de la marge au-dessus de la barre */
+#questions-container [id^="feedback-"] {
+  scroll-margin-top: 72px;
+  scroll-margin-bottom: calc(var(--action-bar-height) + 16px);
+}
+
+/* ---------- Mode quiz : plein écran, sans bandeau ni titre de page ---------- */
+
+body.en-quiz .site-bar,
+body.en-quiz .container > h1,
+body.en-quiz .container > .subtitle {
+  display: none;
+}
+
+body.en-quiz .container {
+  padding-top: 0;
+}
+
+.quiz-bar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.quiz-bar-back {
+  flex-shrink: 0;
+  padding: 4px 0;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.quiz-bar-back:hover {
+  color: var(--color-text);
+}
+
+.quiz-bar-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Dans la barre, le minuteur n'a plus son propre cadre */
+.quiz-bar .timer {
+  position: static;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  font-size: 0.9rem;
+}
+
+.quiz-bar-link {
+  flex-shrink: 0;
+}
+
 /* ==========================================================================
    Responsive : tablette
    ========================================================================== */
@@ -538,6 +640,15 @@ h3 {
     padding-bottom: env(safe-area-inset-bottom, 0);
   }
 
+  .quiz-bar {
+    gap: 10px;
+    padding: 8px 12px;
+  }
+
+  .quiz-bar .timer {
+    font-size: 0.8rem;
+  }
+
   .container {
     padding: 16px 14px 24px;
   }
@@ -559,30 +670,6 @@ h3 {
     margin-top: 4px;
   }
 
-  /* La barre d'action colle en bas de l'écran pour rester accessible au pouce,
-     sans avoir à faire défiler jusqu'en bas de la page. */
-  #quiz-section .action-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 30;
-    background: var(--color-surface);
-    border-top: 1px solid var(--color-border);
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0));
-    box-shadow: 0 -2px 10px rgba(16, 24, 40, 0.08);
-  }
-
-  /* Espace réservé en bas du contenu pour ne pas être masqué par la barre fixe */
-  #quiz-section #questions-container {
-    margin-bottom: calc(var(--action-bar-height) + 12px);
-  }
-
-  .timer {
-    top: 0;
-    font-size: 0.85rem;
-    padding: 8px 12px;
-  }
 }
 
 /* ---------- Réponses courtes, score partiel, auto-évaluation ---------- */
