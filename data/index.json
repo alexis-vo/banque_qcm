@@ -14,7 +14,22 @@
       "chapitres": [
         {"titre": "QCM1 - Dualité", "fichier": "QCM1.csv"}
       ]
-
+    },
+    {
+      "nom": "Modélisation",
+      "dossier": "modelisation",
+      "chapitres": [
+        {"titre": "Quelques notions de cours", "fichier": "quiz_modelisation.csv"},
+        {"titre": "Linéarise Lyapunov", "fichier": "quiz_linearise_lyapunov.csv"},
+        {"titre": "Etat transfert", "fichier": "quiz_etat_transfert.csv"},
+        {"titre": "Représentation état (Quizz blanc, ex1)", "fichier": "quiz_representation_etat_ex1_qcm_blanc.csv"},
+        {"titre": "Réseau Petri (Quizz blanc, ex2)", "fichier": "quiz_reseaux_petri_synchronises_ex2_qcm_blanc.csv"},
+        {"titre": "Transformée Z (Quizz blanc, ex3)", "fichier": "quiz_transformee_z_ex3_qcm_blanc.csv"},
+        {"titre": "Bode (Quizz blanc, ex4)", "fichier": "quiz_bode_etat_ex4_qcm_blanc.csv"},
+        {"titre": "Lyapunov (Quizz blanc, ex6)", "fichier": "quiz_lyapunov_ex6_qcm_blanc.csv"},
+        {"titre": "Automates produit parallélisation (Quizz blanc, ex5)", "fichier": "quiz_automates_produit_parallelisation_ex5_qcm_blanc.csv"},
+        {"titre": "Stabilité valeur finale (Quizz blanc, ex7)", "fichier": "quiz_stabilite_valeur_finale_ex7_qcm_blanc.csv"}
+      ]
     }
   ]
 }

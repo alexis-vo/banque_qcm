@@ -1,0 +1,120 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+Que sont les pôles d'une fonction de transfert $H(p) = \frac{N(p)}{D(p)}$ (fraction simplifiée) ?,"1. Les racines du numérateur $N(p)$
+2. Les racines du dénominateur $D(p)$
+3. Les valeurs de $p$ pour lesquelles $H(p) = 0$
+4. Les coefficients de la matrice $B$",Les racines du dénominateur $D(p)$,Les pôles sont les racines du dénominateur : ce sont les valeurs de $p$ où $H(p)$ devient infinie. Les racines du numérateur s'appellent les zéros.,Où $H(p)$ devient-elle infinie ?,Multiple choice,,
+"Quelle est la formule de la fonction de transfert d'un système $\dot x = Ax + Bu$, $y = Cx + Du$ ?","1. $H(p) = C(pI - A)^{-1}B + D$
+2. $H(p) = B(pI - A)^{-1}C + D$
+3. $H(p) = (pI - A)^{-1}BC + D$
+4. $H(p) = C(pI + A)^{-1}B$",$H(p) = C(pI - A)^{-1}B + D$,"On applique Laplace avec $x(0) = 0$ : $pX = AX + BU$, donc $X = (pI - A)^{-1}BU$, puis $Y = CX + DU$.",Pense à l'ordre des matrices pour que les dimensions soient compatibles.,Multiple choice,,
+Quelle est la transformée de Laplace de $\dot x(t)$ ?,"1. $pX(p) + x(0)$
+2. $\frac{X(p)}{p}$
+3. $pX(p) - x(0)$
+4. $pX(p) - \dot x(0)$",$pX(p) - x(0)$,C'est une propriété fondamentale à connaître (elle n'est pas dans le formulaire) : $\mathcal{L}[\dot x] = pX(p) - x(0)$.,"Dériver revient à multiplier par $p$, avec une correction due à la condition initiale.",Multiple choice,,
+Sous quelle hypothèse sur l'état initial définit-on la fonction de transfert ?,,conditions initiales nulles,"On prend $x(0) = 0$ : sinon $Y/U$ dépendrait de l'état initial et de l'entrée, et ne caractériserait plus uniquement le système.",Que devient le terme $x(0)$ dans $pX - x(0)$ ?,Short answer,x(0) = 0; état initial nul; CI nulles; conditions initiales à zéro,conditions initiales; nulles; x(0) = 0
+Que vaut la transformée de Laplace de l'échelon unitaire $1(t)$ ?,"1. $1$
+2. $p$
+3. $\frac{1}{p}$
+4. $\frac{1}{p^2}$",$\frac{1}{p}$,"D'après le formulaire (§2.1), $\mathcal{L}\{1(t)\} = \frac{1}{p}$.",Regarde le §2.1 du formulaire.,Multiple choice,,
+"Comment appelle-t-on la sortie d'un système soumis à un échelon unitaire, avec des conditions initiales nulles ?",,réponse indicielle,La réponse à un échelon s'appelle la réponse indicielle. La réponse à un Dirac s'appelle la réponse impulsionnelle.,,Short answer,indicielle; step response; réponse à un échelon,échelon; sortie
+"Pour une entrée en échelon unitaire, que vaut $Y(p)$ ?","1. $H(p) \cdot p$
+2. $\frac{H(p)}{p}$
+3. $H(p)$
+4. $\frac{H(p)}{p^2}$",$\frac{H(p)}{p}$,On a $Y(p) = H(p)U(p)$ et $U(p) = \frac{1}{p}$ pour un échelon unitaire.,$Y = H \cdot U$.,Multiple choice,,
+"Pour un échelon unitaire $u(t)$ appliqué à $t = 0$, que vaut $u(0^+)$ ?","1. 0
+2. 1
+3. 1/2
+4. Non défini",1,"L'échelon vaut 0 pour $t < 0$ et 1 pour $t \geq 0$. Juste après le saut, $u(0^+) = 1$, alors que $u(0^-) = 0$.",,Multiple choice,,
+De quoi la fonction de transfert $H(p)$ est-elle la transformée de Laplace ?,"1. De la réponse indicielle
+2. De la réponse impulsionnelle
+3. De l'entrée $u(t)$
+4. De l'état $x(t)$",De la réponse impulsionnelle,"Pour un Dirac, $U(p) = 1$, donc $Y(p) = H(p)$ : $H$ est la transformée de la réponse impulsionnelle $h(t) = Ce^{At}B + D\delta(t)$.",Pour quelle entrée a-t-on $U(p) = 1$ ?,Multiple choice,,
+Que vaut la transformée de Laplace du Dirac $\delta(t)$ ?,,1,"D'après le formulaire (§2.1), $\mathcal{L}\{\delta_0(t)\} = 1$.",,Short answer,un; L(delta) = 1,1
+"D'après le formulaire, que vaut $\mathcal{L}^{-1}\{(pI - A)^{-1}\}(t)$ ?","1. $A^{-1}$
+2. $e^{-At}$
+3. $e^{At}$
+4. $(I - At)^{-1}$",$e^{At}$,Formulaire §1.2 : $e^{At} = \mathcal{L}^{-1}\{(pI - A)^{-1}\}(t)$. C'est la version matricielle de $\mathcal{L}\{e^{at}\} = \frac{1}{p - a}$.,Cherche dans la section 1.2 du formulaire.,Multiple choice,,
+Quels sont les intérêts de la transformée de Laplace pour étudier un système linéaire ?,"1. Elle transforme les dérivées en multiplications par $p$
+2. Elle transforme une convolution en produit
+3. Elle permet d'ignorer définitivement les conditions initiales
+4. Elle s'applique à des signaux qui ne décroissent pas, comme l'échelon","Elle transforme les dérivées en multiplications par $p$
+Elle transforme une convolution en produit
+Elle s'applique à des signaux qui ne décroissent pas, comme l'échelon","Laplace transforme le calcul différentiel en algèbre et s'applique aux signaux croissants. Les conditions initiales apparaissent dans $\mathcal{L}[\dot x] = pX - x(0)$ : on ne les ignore pas, on les prend nulles seulement pour définir $H$.",Une des propositions est fausse à cause du mot « définitivement ».,Multiple select,,
+"Dans le système $y(t) = \begin{pmatrix}1 & 0\end{pmatrix} x(t)$, quelles affirmations sont vraies ?","1. $C = \begin{pmatrix}1 & 0\end{pmatrix}$
+2. $D = 0$
+3. $y = x_2$
+4. $y = x_1$","$C = \begin{pmatrix}1 & 0\end{pmatrix}$
+$D = 0$
+$y = x_1$","Aucun terme en $u$ n'apparaît, donc $D = 0$. Le produit $(1\ 0)x$ garde la première composante : $y = x_1$.",Compare avec $y = Cx + Du$.,Multiple select,,
+Que représente la matrice $D$ dans $y = Cx + Du$ ?,"1. La matrice d'état
+2. La transmission directe de l'entrée vers la sortie
+3. La matrice de commande
+4. Les valeurs propres du système",La transmission directe de l'entrée vers la sortie,"$D$ mesure l'effet instantané de $u$ sur $y$, sans passer par l'état. Si $D \neq 0$, la sortie saute dès qu'on applique un échelon.",,Multiple choice,,
+Quel est l'énoncé du théorème de la valeur initiale ?,"1. $f(0^+) = \lim_{p \to +\infty} pF(p)$
+2. $f(0^+) = \lim_{p \to 0} pF(p)$
+3. $f(0^+) = \lim_{p \to +\infty} F(p)$
+4. $f(0^+) = \lim_{p \to 0} F(p)$",$f(0^+) = \lim_{p \to +\infty} pF(p)$,"Les grandes valeurs de $p$ correspondent aux temps courts. Le théorème de la valeur finale, lui, utilise $p \to 0$.",Temps courts ou temps longs ?,Multiple choice,,
+"Avec $B = \begin{pmatrix}2 \\ 3\end{pmatrix}$, $C = \begin{pmatrix}1 & 0\end{pmatrix}$, $D = 0$, un échelon unitaire et des conditions initiales nulles, que vaut $\dot y(0^+)$ ?","1. 0
+2. 2
+3. 3
+4. 5",2,"$\dot y(0^+) = CA\,x(0^+) + CB\,u(0^+) = 0 + CB \cdot 1$, et $CB = 1 \cdot 2 + 0 \cdot 3 = 2$.",L'état est continu : $x(0^+) = 0$.,Multiple choice,,
+Soit $H(p) = \frac{2p + 1}{p^2 + 5p + 6}$ et une entrée en échelon unitaire. Que vaut $\dot y(0^+)$ ?,"1. 0
+2. 1/6
+3. 1
+4. 2",2,$\dot y(0^+) = \lim_{p \to \infty} pH(p) = \lim \frac{2p^2 + p}{p^2 + 5p + 6} = 2$ (rapport des termes de plus haut degré).,"Applique le théorème de la valeur initiale à $\dot y$, dont la transformée est $pY(p)$.",Multiple choice,,
+Soit $H(p) = \frac{2p + 1}{p^2 + 5p + 6}$ et une entrée en échelon unitaire. Que vaut $y(0^+)$ ?,"1. 0
+2. 1/6
+3. 1
+4. 2",0,"$y(0^+) = \lim_{p \to \infty} pY(p) = \lim_{p \to \infty} H(p) = 0$, car le numérateur est de degré 1 et le dénominateur de degré 2.",,Multiple choice,,
+Comment calcule-t-on le gain statique d'un système de fonction de transfert $H(p)$ ?,"1. $H(0)$
+2. $\lim_{p \to \infty} H(p)$
+3. $H(1)$
+4. $\lim_{p \to \infty} pH(p)$",$H(0)$,"En régime permanent, toutes les dérivées sont nulles, ce qui revient à prendre $p = 0$.","Dériver = multiplier par $p$. En régime permanent, que valent les dérivées ?",Multiple choice,,
+"Quel est le gain statique du système de l'exercice, $H(p) = \frac{p + 3}{(p + \beta)(p + 2)}$, pour $\beta \neq 0$ ?",,3/(2β),"$H(0) = \frac{3}{\beta \cdot 2} = \frac{3}{2\beta}$. La proposition F proposait $\frac{2}{3\beta}$, ce qui est faux.",Remplace $p$ par 0.,Short answer,"3/(2beta); 3/(2*β); 1,5/β; 1.5/β",H(0); 3/(2β)
+Soit $H(p) = \frac{2}{p + 4}$. Vers quelle valeur converge la réponse à un échelon unitaire ?,"1. 2
+2. 1/2
+3. 4
+4. 0",1/2,"Le pôle $-4$ est négatif, donc le système est stable et le théorème de la valeur finale s'applique : $\lim_{p \to 0} pY(p) = H(0) = \frac{2}{4} = \frac{1}{2}$.",Vérifie d'abord la stabilité.,Multiple choice,,
+À quelle condition peut-on appliquer le théorème de la valeur finale $\lim_{t \to \infty} y(t) = \lim_{p \to 0} pY(p)$ ?,"1. Si $D = 0$
+2. Si tous les pôles de $pY(p)$ ont une partie réelle strictement négative
+3. Si $x(0) = 0$
+4. Si $H(p)$ a autant de zéros que de pôles",Si tous les pôles de $pY(p)$ ont une partie réelle strictement négative,"Il faut que $y(t)$ converge. Sinon, le calcul donne un nombre qui n'a aucun sens.",,Multiple choice,,
+Pour quelles valeurs de $\beta$ la réponse indicielle du système de l'exercice converge-t-elle ?,"1. $\beta = -1$
+2. $\beta = 0$
+3. $\beta = 1$
+4. $\beta = 5$","$\beta = 1$
+$\beta = 5$","Les pôles sont $-\beta$ et $-2$. Le système est stable si et seulement si $-\beta < 0$, c'est-à-dire $\beta > 0$.",Un pôle donne un terme en $e^{p_i t}$.,Multiple select,,
+Un pôle $p_1 = 3$ fait apparaître dans la réponse un terme en $e^{3t}$. Que peut-on en conclure ?,"1. Le système est stable
+2. Le système est instable
+3. Le système a un comportement d'intégrateur
+4. On ne peut rien conclure",Le système est instable,Un pôle à partie réelle positive donne une exponentielle croissante : le système est instable.,,Multiple choice,,
+Quelles sont les valeurs propres de $A = \begin{pmatrix}-1 & 5 \\ 0 & -4\end{pmatrix}$ ?,"1. $-1$ et $-4$
+2. $5$ et $0$
+3. $-1$ et $5$
+4. $1$ et $4$",$-1$ et $-4$,$A$ est triangulaire : ses valeurs propres sont ses termes diagonaux. Ce sont aussi les pôles de la fonction de transfert (sauf simplification).,Que remarques-tu sur la forme de $A$ ?,Multiple choice,,
+"Dans l'exercice, si $\beta = 3$, quels sont les pôles de $H(p)$ après simplification ?","1. $-3$ et $-2$
+2. $-2$ seulement
+3. $-3$ seulement
+4. Aucun",$-2$ seulement,$H(p) = \frac{p + 3}{(p + 3)(p + 2)} = \frac{1}{p + 2}$ : le pôle $-3$ se simplifie avec le zéro $-3$.,Compare le zéro et les pôles.,Multiple choice,,
+"Quelle équation vérifie un point d'équilibre $(\bar u, \bar x)$ du système $\dot x = Ax + Bu$ ?","1. $A\bar x + B\bar u = 0$
+2. $A\bar x = \bar u$
+3. $C\bar x = 0$
+4. $\bar x = B\bar u$",$A\bar x + B\bar u = 0$,"À l'équilibre, l'état ne varie plus : $\dot x = 0$, donc $A\bar x + B\bar u = 0$.","À l'équilibre, que vaut $\dot x$ ?",Multiple choice,,
+"Dans l'exercice avec $\beta = 0$ et $\bar u = 2$, combien le système a-t-il d'états d'équilibre ?","1. Aucun
+2. Un seul
+3. Deux
+4. Une infinité",Aucun,"La première équation devient $0 \cdot \bar x_1 = \bar x_2 + \bar u = 3$, ce qui est impossible.",Écris les deux équations de $A\bar x + B\bar u = 0$.,Multiple choice,,
+"Dans l'exercice avec $\beta = 0$ et $\bar u = 0$, combien le système a-t-il d'états d'équilibre ?","1. Aucun
+2. Un seul
+3. Deux
+4. Une infinité",Une infinité,"On obtient $\bar x_2 = 0$ et $0 \cdot \bar x_1 = 0$ : $\bar x_1$ est quelconque, donc il y a une infinité d'équilibres.",,Multiple choice,,
+Quelle est la fonction de transfert associée à $\ddot y + 3\dot y + 2y = \dot u + 4u$ ?,"1. $\frac{p + 4}{p^2 + 3p + 2}$
+2. $\frac{p^2 + 3p + 2}{p + 4}$
+3. $\frac{4p + 1}{2p^2 + 3p + 1}$
+4. $\frac{p + 4}{p^2 + 2p + 3}$",$\frac{p + 4}{p^2 + 3p + 2}$,"On remplace chaque dérivée par $p^k$ : $(p^2 + 3p + 2)Y = (p + 4)U$, puis on fait le rapport $Y/U$.",Dériver = multiplier par $p$.,Multiple choice,,
+Quelle est l'équation différentielle associée à $H(p) = \frac{p + 5}{p^2 + 4p + 3}$ ?,"1. $\ddot y + 4\dot y + 3y = \dot u + 5u$
+2. $\ddot y + 4\dot y + 3y = 5\dot u + u$
+3. $\dot y + 5y = \ddot u + 4\dot u + 3u$
+4. $\ddot y - 4\dot y - 3y = \dot u + 5u$",$\ddot y + 4\dot y + 3y = \dot u + 5u$,"Produit en croix : $(p^2 + 4p + 3)Y = (p + 5)U$, puis on remplace $p^k$ par la dérivée k-ième.",Commence par le produit en croix.,Multiple choice,,
+Quel est le gain statique d'un système dont l'équation différentielle est $\ddot y + 4\dot y + 3y = \dot u + 6u$ ?,,2,"En régime permanent, toutes les dérivées sont nulles : $3\bar y = 6\bar u$, donc $\bar y / \bar u = 2$. On retrouve $H(0) = 6/3 = 2$.",Annule toutes les dérivées.,Short answer,deux; H(0) = 2,régime permanent; dérivées nulles; H(0)
+Pourquoi appelle-t-on $H(p) = \frac{Y(p)}{U(p)}$ une fonction de transfert ?,,elle décrit comment le système transforme l'entrée en sortie,"Avec Laplace, le système agit comme une multiplication : $Y = H \cdot U$. $H$ ne dépend que du système et transfère l'entrée vers la sortie.",Pense au schéma-bloc $U \to H \to Y$.,Short answer,elle transfère l'entrée vers la sortie; Y = H U; relation entrée-sortie,entrée; sortie; Y = HU; ne dépend que du système

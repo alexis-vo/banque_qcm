@@ -1,0 +1,125 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+Quel est l'alphabet du produit synchrone strict $G_1 \times G_2$ ?,"1. $\Sigma_1 \cup \Sigma_2$
+2. $\Sigma_1 \cap \Sigma_2$
+3. $\Sigma_1$ uniquement
+4. $\Sigma_2$ uniquement",$\Sigma_1 \cap \Sigma_2$,"Le produit strict ne garde que les événements communs, exécutés simultanément par les deux automates. Les événements privés sont supprimés.",,Multiple choice,,
+Quel est l'alphabet de la parallélisation $G_1 \parallel G_2$ ?,"1. $\Sigma_1 \cup \Sigma_2$
+2. $\Sigma_1 \cap \Sigma_2$
+3. $\Sigma_1 \setminus \Sigma_2$
+4. $\Sigma_2 \setminus \Sigma_1$",$\Sigma_1 \cup \Sigma_2$,"La parallélisation conserve tous les événements : les communs sont synchronisés, les privés sont exécutés seuls par leur automate.",,Multiple choice,,
+"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). Quel est le statut de l'événement $\gamma$ ?","1. Commun aux deux automates
+2. Privé à $G_1$
+3. Privé à $G_2$
+4. Il n'appartient à aucun alphabet",Privé à $G_1$,$\gamma \in \Sigma_1$ mais $\gamma \notin \Sigma_2$ : c'est un événement privé de $G_1$.,,Multiple choice,,
+"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). Quel est le statut de $\beta$ ?","1. Commun aux deux automates
+2. Privé à $G_1$
+3. Privé à $G_2$
+4. Commun seulement dans les états où les deux automates ont une transition $\beta$",Commun aux deux automates,"$\beta \in \Sigma_1 \cap \Sigma_2$, donc $\beta$ est commun. Le statut commun/privé se lit sur les alphabets, pas sur les transitions présentes dans l'état courant.",,Multiple choice,,
+"Combien d'états contient $Q_1 \times Q_2$ si $Q_1 = \{a, b, c\}$ et $Q_2 = \{d, e\}$ ?","1. 5
+2. 6
+3. 8
+4. 9",6,"$Q_1 \times Q_2$ est l'ensemble des couples $(x_1, x_2)$ : $3 \times 2 = 6$ états.",,Multiple choice,,
+"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). Dans le produit synchrone strict, quelles transitions existent (il y a ici 2 réponses) ?","1. $(a,d) \xrightarrow{\alpha} (b,e)$
+2. $(b,e) \xrightarrow{\alpha} (c,e)$
+3. $(c,d) \xrightarrow{\beta} (b,e)$
+4. $(c,e) \xrightarrow{\gamma} (a,e)$","$(a,d) \xrightarrow{\alpha} (b,e)$
+$(c,d) \xrightarrow{\beta} (b,e)$","$(a,d) \xrightarrow{\alpha} (b,e)$ car $a \xrightarrow{\alpha} b$ et $d \xrightarrow{\alpha} e$. $(c,d) \xrightarrow{\beta} (b,e)$ car $c \xrightarrow{\beta} b$ et $d \xrightarrow{\beta} e$. En revanche $e \xrightarrow{\alpha} d$, donc $(b,e) \xrightarrow{\alpha} (c,d)$ et non $(c,e)$. Enfin $\gamma$ est supprimé du produit strict.",,Multiple select,,
+"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). Dans le produit synchrone strict, vers quel état mène $\alpha$ depuis $(b,e)$ ?","1. $(c,e)$
+2. $(c,d)$
+3. $(b,d)$
+4. $(a,d)$","$(c,d)$","$b \xrightarrow{\alpha} c$ dans $G_1$ et $e \xrightarrow{\alpha} d$ dans $G_2$, donc $(b,e) \xrightarrow{\alpha} (c,d)$.",,Multiple choice,,
+"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). Dans la parallélisation, quels événements sont possibles en $(b,d)$ ?","1. $\alpha$ seulement
+2. $\alpha$ et $\beta$
+3. $\beta$ seulement ($G_2$ seul)
+4. $\alpha$ et $\gamma$",$\alpha$ seulement,"$\alpha$ : $b \xrightarrow{\alpha} c$ et $d \xrightarrow{\alpha} e$, d'où $(c,e)$. $\beta$ est commun et $b$ n'a pas de $\beta$, donc $\beta$ est bloqué même si $d \xrightarrow{\beta} e$ existe. $\gamma$ n'est possible qu'en $c$.",,Multiple choice,,
+"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). Dans la parallélisation, $\gamma$ est-il possible depuis l'état $(a,e)$ ?","1. Oui, car $\gamma$ est privé : $G_1$ l'exécute seul
+2. Non, car $a$ n'a pas de transition $\gamma$
+3. Non, car $e$ n'a pas de transition $\gamma$
+4. Oui, et on reste en $(a,e)$","Non, car $a$ n'a pas de transition $\gamma$","Un événement privé est exécuté par sa machine seule, mais seulement si elle en est capable dans son état courant. Dans $G_1$, $\gamma$ n'existe qu'en $c$.",,Multiple choice,,
+"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). Dans la parallélisation, quelle transition part de $(c,e)$ ?","1. Aucune : $(c,e)$ est bloqué
+2. $(c,e) \xrightarrow{\gamma} (a,e)$
+3. $(c,e) \xrightarrow{\beta} (b,e)$
+4. $(c,e) \xrightarrow{\gamma} (a,d)$","$(c,e) \xrightarrow{\gamma} (a,e)$","$c \xrightarrow{\gamma} a$ dans $G_1$ et $\gamma$ est privé, donc $G_2$ reste en $e$ : $(c,e) \xrightarrow{\gamma} (a,e)$. $\alpha$ et $\beta$ sont bloqués ($c$ n'a pas de $\alpha$, $e$ n'a pas de $\beta$).",,Multiple choice,,
+"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). Dans la parallélisation, quels états sont accessibles depuis $(a,e)$ (il y a ici 3 réponses) ?","1. $(a,d)$
+2. $(a,e)$
+3. $(b,d)$
+4. $(b,e)$
+5. $(c,d)$
+6. $(c,e)$","$(a,e)$
+$(b,d)$
+$(c,e)$","On a le cycle $(a,e) \xrightarrow{\alpha} (b,d) \xrightarrow{\alpha} (c,e) \xrightarrow{\gamma} (a,e)$, sans aucune sortie vers $\{(a,d), (b,e), (c,d)\}$.",,Multiple select,,
+"Le chemin $(a,e) \xrightarrow{\alpha} (b,d) \xrightarrow{\alpha} (c,e)$ fait apparaître les lettres $a, b, c, d, e$. Combien d'états de $Q_1 \times Q_2$ a-t-il visités ?","1. 2
+2. 3
+3. 5
+4. 6",3,"Les états de $Q_1 \times Q_2$ sont des couples. Ce chemin visite $(a,e)$, $(b,d)$, $(c,e)$. Les couples $(a,d)$, $(b,e)$, $(c,d)$ ne sont jamais vus.",,Multiple choice,,
+"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). En combien de groupes disjoints (sans transition entre eux) se coupe le graphe de la parallélisation ?","1. 1
+2. 2
+3. 3
+4. 6",2,"$C_0 = \{(a,d), (b,e), (c,d)\}$ et $C_1 = \{(a,e), (b,d), (c,e)\}$. Aucune transition ne relie les deux groupes.",,Multiple choice,,
+"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). Quelle quantité est conservée par toutes les transitions de la parallélisation (avec $p(a) = p(c) = 0$, $p(b) = 1$, $p(d) = 0$, $p(e) = 1$) ?","1. $p_1 + p_2$
+2. $p_1 \oplus p_2$ (ou exclusif)
+3. $p_1$ seul
+4. $p_2$ seul",$p_1 \oplus p_2$ (ou exclusif),"$\alpha$ et $\beta$ font basculer les deux parités à la fois, $\gamma$ n'en fait basculer aucune : $p_1 \oplus p_2$ est invariant, d'où les deux composantes.",,Multiple choice,,
+"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). Quelles modifications créeraient une transition entre les deux groupes de la parallélisation (il y a ici 3 réponses) ?","1. Ajouter la boucle $e \xrightarrow{\beta} e$ dans $G_2$
+2. Remplacer $c \xrightarrow{\gamma} a$ par $c \xrightarrow{\gamma} b$
+3. Ajouter un événement $\delta$ privé à $G_2$ avec $d \xrightarrow{\delta} e$
+4. Ajouter la boucle $c \xrightarrow{\gamma} c$ dans $G_1$","Ajouter la boucle $e \xrightarrow{\beta} e$ dans $G_2$
+Remplacer $c \xrightarrow{\gamma} a$ par $c \xrightarrow{\gamma} b$
+Ajouter un événement $\delta$ privé à $G_2$ avec $d \xrightarrow{\delta} e$","Il faut une transition qui ne fasse basculer qu'un seul des deux automates. La boucle $c \xrightarrow{\gamma} c$ ne change aucune parité, donc elle ne relie pas les groupes.",,Multiple select,,
+Quelles conditions doit remplir un état pour être un deadlock (il y a ici 3 réponses) ?,"1. Être accessible
+2. Être non marqué
+3. N'avoir aucune transition sortante
+4. Appartenir à un cycle","Être accessible
+Être non marqué
+N'avoir aucune transition sortante","Un deadlock est un état accessible, non marqué, d'où aucune transition ne part. Un cycle relève du livelock.",,Multiple select,,
+"Un état accessible, marqué, sans aucune transition sortante est :","1. Un deadlock
+2. Un livelock
+3. Une terminaison normale
+4. Un état inaccessible",Une terminaison normale,S'arrêter dans un état marqué correspond à l'achèvement de la tâche : ce n'est pas un blocage.,,Multiple choice,,
+"Comment appelle-t-on un état accessible, non marqué, d'où aucune transition ne part ?","1. deadlock
+2. livelock
+3. terminaison normale
+4. état puits marqué",deadlock,C'est un deadlock (blocage mort) : le système est figé hors d'un état marqué.,,Multiple choice,,
+Comment appelle-t-on la situation où le système peut évoluer indéfiniment sans jamais pouvoir atteindre un état marqué ?,"1. deadlock
+2. livelock
+3. terminaison normale
+4. déterminisme",livelock,"C'est un livelock (blocage vivant) : des événements continuent de se produire, mais la tâche ne peut plus s'achever.",,Multiple choice,,
+"Un état $x$ non marqué, dont la seule transition est une boucle $x \xrightarrow{\sigma} x$, est :","1. Un deadlock, car on ne change jamais d'état
+2. Un livelock, car des événements se produisent indéfiniment
+3. Une terminaison normale
+4. Ni l'un ni l'autre","Un livelock, car des événements se produisent indéfiniment","Le critère est la possibilité d'exécuter des événements, pas le changement d'état. Avec une boucle, $\sigma$ se répète sans fin sans atteindre d'état marqué.",,Multiple choice,,
+Un cycle d'états est-il toujours un livelock ?,"1. Oui, par définition
+2. Non : c'est un livelock seulement si aucun état marqué n'est atteignable depuis ce cycle
+3. Non : un cycle n'est jamais un livelock
+4. Oui, sauf s'il contient une boucle",Non : c'est un livelock seulement si aucun état marqué n'est atteignable depuis ce cycle,"Tourner en rond n'est un blocage que si la tâche ne peut plus s'achever. Si un état du cycle est marqué (ou atteignable), ce n'est pas un livelock.",,Multiple choice,,
+"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). Dans le produit strict avec état initial et unique état marqué $(a,e)$, quel état est un deadlock accessible ?","1. $(a,e)$
+2. $(b,d)$
+3. $(c,e)$
+4. Aucun","$(c,e)$","$(a,e) \xrightarrow{\alpha} (b,d) \xrightarrow{\alpha} (c,e)$. $(c,e)$ n'a ni $\alpha$ (en $c$) ni $\beta$ (en $e$), $\gamma$ est supprimé, et il n'est pas marqué : c'est un deadlock.",,Multiple choice,,
+"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). Dans le produit strict avec état initial et unique état marqué $(a,d)$, quelle est la nature du blocage ?","1. Deadlock seulement
+2. Livelock seulement
+3. Deadlock et livelock
+4. Aucun blocage",Livelock seulement,"Accessibles : $(a,d)$, $(b,e)$, $(c,d)$. Chacun a une transition, donc pas de deadlock. Mais le cycle $(b,e) \rightleftarrows (c,d)$ ne revient jamais en $(a,d)$ : livelock.",,Multiple choice,,
+"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). Dans le produit strict avec état initial et marqué $(a,d)$, quels états forment le livelock ?","1. $\{(a,d), (b,e)\}$
+2. $\{(b,e), (c,d)\}$
+3. $\{(a,d), (c,d)\}$
+4. $\{(a,e), (b,d), (c,e)\}$","$\{(b,e), (c,d)\}$","Après $(a,d) \xrightarrow{\alpha} (b,e)$, le système alterne $(b,e) \xrightarrow{\alpha} (c,d) \xrightarrow{\beta} (b,e)$ sans pouvoir revenir en $(a,d)$, car $\gamma$ est supprimé.",,Multiple choice,,
+"Pour montrer qu'un graphe ne représente pas un produit donné avec des identifications données, que suffit-il de trouver ?","1. Une seule transition du graphe qui n'existe pas dans le produit (ou l'inverse)
+2. Au moins deux transitions fausses
+3. Un état inaccessible
+4. Toutes les transitions fausses",Une seule transition du graphe qui n'existe pas dans le produit (ou l'inverse),L'égalité des graphes est une propriété « pour tout » : un seul contre-exemple suffit à la réfuter.,,Multiple choice,,
+"Si $G_1$ et $G_2$ sont déterministes, depuis un état de leur produit, un événement donné mène à :","1. Au plus un état
+2. Exactement un état
+3. Exactement deux états
+4. Un nombre quelconque d'états",Au plus un état,"Chaque composante a au plus un successeur par événement, donc le couple aussi. « Au plus », car l'événement peut être bloqué.",,Multiple choice,,
+"Soient $G_1$ ($1 \xrightarrow{a} 2$, $2 \xrightarrow{s} 1$ avec $\Sigma_1 = \{a, s\}$) et $G_2$ ($x \xrightarrow{b} y$, $y \xrightarrow{s} x$ avec $\Sigma_2 = \{b, s\}$). Dans $G_1 \parallel G_2$ depuis $(1,x)$, quels états sont accessibles en au plus 2 événements (il y a ici 4 réponses) ?","1. $(1,x)$
+2. $(1,y)$
+3. $(2,x)$
+4. $(2,y)$","$(1,x)$
+$(1,y)$
+$(2,x)$
+$(2,y)$","$a$ et $b$ sont privés : $(1,x) \xrightarrow{a} (2,x)$, $(1,x) \xrightarrow{b} (1,y)$, puis $ab$ ou $ba$ mène en $(2,y)$. $s$ (commun) ramène ensuite en $(1,x)$.",,Multiple select,,
+"Mêmes automates ($\Sigma_1 = \{a, s\}$, $\Sigma_2 = \{b, s\}$). Dans le produit synchrone strict depuis $(1,x)$, que peut-on atteindre ?","1. Les 4 états
+2. Seulement $(1,x)$ : aucune transition n'en part
+3. $(1,x)$ et $(2,y)$
+4. $(2,x)$ et $(1,y)$","Seulement $(1,x)$ : aucune transition n'en part","Le produit strict ne garde que $s$, et $1$ n'a pas de $s$ : $(1,x)$ n'a aucune transition. La seule transition du produit est $(2,y) \xrightarrow{s} (1,x)$.",,Multiple choice,,

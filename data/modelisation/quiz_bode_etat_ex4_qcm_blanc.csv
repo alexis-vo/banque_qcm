@@ -1,0 +1,114 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+"Pour un système $\dot x = Ax + Bu$, $y = Cx + Du$, quelle est la fonction de transfert $H(p)$ ?","1. $C(pI - A)^{-1}B + D$
+2. $B(pI - A)^{-1}C + D$
+3. $C(A - pI)^{-1}B$
+4. $C(pI - A)B + D$",$C(pI - A)^{-1}B + D$,"On transforme $\dot x = Ax + Bu$ avec $x(0) = 0$ : $(pI - A)X = BU$, donc $X = (pI-A)^{-1}BU$, puis $Y = CX + DU$.",Vérifie les dimensions : le résultat doit être un scalaire.,Multiple choice,,
+Que vaut la transformée de Laplace de $\dot x(t)$ ?,"1. $pX(p) + x(0)$
+2. $pX(p) - x(0)$
+3. $X(p)/p$
+4. $pX(p)$ dans tous les cas",$pX(p) - x(0)$,Par intégration par parties : $\int_0^\infty \dot x e^{-pt}dt = [x e^{-pt}]_0^\infty + p\int_0^\infty x e^{-pt}dt = pX(p) - x(0)$.,Fais une intégration par parties.,Multiple choice,,
+Pourquoi factorise-t-on $pX - AX$ en $(pI - A)X$ et non en $(p - A)X$ ?,"1. Parce que $p$ est un scalaire et $A$ une matrice : $p - A$ n'a pas de sens
+2. Parce que $A$ est toujours inversible
+3. Parce que $I$ change la valeur de $p$
+4. Par simple convention d'écriture, les deux sont équivalents",Parce que $p$ est un scalaire et $A$ une matrice : $p - A$ n'a pas de sens,"On ne soustrait pas une matrice à un scalaire. On écrit $pX = pIX$, ce qui permet de factoriser par $X$.",,Multiple choice,,
+Dans quels cas la matrice $pI - A$ est-elle inversible ?,"1. Quand $p$ n'est pas une valeur propre de $A$
+2. Quand $\det(pI - A) \neq 0$
+3. Seulement quand $p = 0$
+4. Seulement quand $A$ est diagonale","Quand $p$ n'est pas une valeur propre de $A$
+Quand $\det(pI - A) \neq 0$",$\det(pI - A)$ est le polynôme caractéristique de $A$. Il s'annule exactement aux valeurs propres de $A$.,,Multiple select,,
+Que vaut la transformée de Laplace de $e^{At}$ (pour $\operatorname{Re} p$ assez grand) ?,"1. $(pI - A)^{-1}$
+2. $(pI + A)^{-1}$
+3. $e^{-Ap}$
+4. $1/(p - \det A)$",$(pI - A)^{-1}$,$\int_0^\infty e^{-(pI-A)t}dt = (pI - A)^{-1}$. C'est l'analogue matriciel de $\mathcal{L}\{e^{at}\} = 1/(p-a)$.,Pense au cas scalaire $e^{at}$.,Multiple choice,,
+Quelles sont les valeurs propres de $A = \begin{pmatrix} -1 & 0 \\ 4 & -4 \end{pmatrix}$ ?,"1. $-1$ et $-4$
+2. $-1$ et $-2$
+3. $4$ et $0$
+4. $-5$ et $0$",$-1$ et $-4$,La matrice est triangulaire inférieure : ses valeurs propres sont ses coefficients diagonaux.,Regarde la forme de la matrice.,Multiple choice,,
+"Avec $A = \begin{pmatrix} -1 & 0 \\ 4 & -4 \end{pmatrix}$, $B = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$, $C = \begin{pmatrix} 0 & 1 \end{pmatrix}$, $D = 0$, que vaut $H_1(p)$ ?","1. $\dfrac{4}{(p+1)(p+4)}$
+2. $\dfrac{4}{(p+1)(p+2)}$
+3. $\dfrac{1}{(p+1)(p+4)}$
+4. $\dfrac{p+4}{(p+1)(p+4)}$",$\dfrac{4}{(p+1)(p+4)}$,"En cascade : $X_1 = U/(p+1)$, puis $X_2 = 4X_1/(p+4)$, et $Y = X_2$.",Écris les deux équations d'état séparément.,Multiple choice,,
+Quel est le gain statique $H_1(0)$ de $H_1(p) = \dfrac{4}{(p+1)(p+4)}$ ?,,1,$H_1(0) = 4/(1 \times 4) = 1$.,On remplace $p$ par 0.,Short answer,"1,0; un",p = 0; 4/4
+Que peut-on dire des pôles de $H(p) = C(pI-A)^{-1}B + D$ ?,"1. Ils sont parmi les valeurs propres de $A$
+2. Ce sont toujours exactement toutes les valeurs propres de $A$
+3. Ce sont les racines de $\det(pI - A)$, sauf simplification pôle/zéro
+4. Ce sont les zéros de la matrice $C$","Ils sont parmi les valeurs propres de $A$
+Ce sont les racines de $\det(pI - A)$, sauf simplification pôle/zéro",$(pI-A)^{-1} = \operatorname{adj}(pI-A)/\det(pI-A)$. Une simplification avec le numérateur peut faire disparaître certaines valeurs propres.,Écris l'inverse avec la comatrice.,Multiple select,,
+Quelle condition faut-il pour parler de régime sinusoïdal permanent ?,"1. Le système doit être stable : tous ses pôles ont une partie réelle strictement négative
+2. Le gain statique doit valoir 1
+3. Le système doit avoir au moins un zéro
+4. L'entrée doit être de pulsation inférieure à 1 rad/s",Le système doit être stable : tous ses pôles ont une partie réelle strictement négative,"Sans stabilité, la réponse libre ne s'amortit pas et il n'y a pas de régime permanent.",,Multiple choice,,
+"Pour $H$ stable et $u(t) = U\cos(\omega t + \varphi)$, quelle est la sortie en régime permanent ?","1. $U|H(j\omega)|\cos(\omega t + \varphi + \arg H(j\omega))$
+2. $U H(0)\cos(\omega t + \varphi)$
+3. $U|H(j\omega)|\cos(\omega t - \arg H(j\omega))$
+4. $U\cos(\omega t + \varphi)/|H(j\omega)|$",$U|H(j\omega)|\cos(\omega t + \varphi + \arg H(j\omega))$,L'amplitude est multipliée par le module et la phase décalée de l'argument de $H(j\omega)$.,,Multiple choice,,
+Que vaut $|H_1(2j)|$ pour $H_1(p) = \dfrac{4}{(p+1)(p+4)}$ ?,"1. 0,4
+2. 2
+3. 0,2
+4. 1","0,4","$|1+2j| = \sqrt5$ et $|4+2j| = 2\sqrt5$. Le produit vaut 10, donc $|H_1(2j)| = 4/10 = 0{,}4$.",Calcule le module de chaque facteur du dénominateur.,Multiple choice,,
+"Pour $x > 0$, que vaut $\arctan x + \arctan(1/x)$ ?","1. $\pi/2$
+2. $\pi/4$
+3. $\pi$
+4. 0",$\pi/2$,"Dans un triangle rectangle, les deux angles aigus ont pour tangentes $x$ et $1/x$, et ils sont complémentaires.",Teste avec $x = 1$.,Multiple choice,,
+Que vaut $\arg H_1(2j)$ pour $H_1(p) = \dfrac{4}{(p+1)(p+4)}$ ?,"1. $-\pi/2$
+2. $-\pi/4$
+3. $-3\pi/8$
+4. $+\pi/2$",$-\pi/2$,$\arg H_1(2j) = -\arctan 2 - \arctan(1/2) = -\pi/2$.,Utilise la relation entre $\arctan x$ et $\arctan(1/x)$.,Multiple choice,,
+On applique $u(t) = 5\cos(2t + \pi/8)$ au système $H_1$. Quelle est l'amplitude de la sortie en régime permanent ?,,2,"Amplitude $= 5 \times |H_1(2j)| = 5 \times 0{,}4 = 2$.",Multiplie l'amplitude d'entrée par le module.,Short answer,"2,0; deux","module; 0,4; 5 x 0,4"
+"Avec la même entrée $u(t) = 5\cos(2t + \pi/8)$, quelle est la phase à l'origine de la sortie de $H_1$ ?","1. $-3\pi/8$
+2. $5\pi/8$
+3. $-\pi/2$
+4. $\pi/8$",$-3\pi/8$,$\pi/8 + \arg H_1(2j) = \pi/8 - \pi/2 = -3\pi/8$.,Ajoute la phase d'entrée et l'argument de $H_1(2j)$.,Multiple choice,,
+Quelle est la pente asymptotique du gain de $1 + p/\omega_0$ pour $\omega > \omega_0$ ?,"1. $+20$ dB/décade
+2. $-20$ dB/décade
+3. $+40$ dB/décade
+4. 0 dB/décade",$+20$ dB/décade,"Pour $\omega \gg \omega_0$, $|1 + j\omega/\omega_0| \approx \omega/\omega_0$ : le gain augmente de 20 dB quand $\omega$ est multipliée par 10.",,Multiple choice,,
+Comment se comparent $|1 - j\omega/\omega_0|$ et $|1 + j\omega/\omega_0|$ ?,"1. Ils sont égaux pour tout $\omega$
+2. Le premier est toujours plus petit
+3. Le premier est toujours plus grand
+4. Ils ne sont égaux qu'en $\omega = \omega_0$",Ils sont égaux pour tout $\omega$,Les deux valent $\sqrt{1 + \omega^2/\omega_0^2}$. Le signe du zéro ne change pas le diagramme de gain.,Calcule les deux modules.,Multiple choice,,
+Vers quelle valeur tend la phase de $1 - p/\omega_0$ quand $\omega \to +\infty$ ?,"1. $-90°$
+2. $+90°$
+3. $0°$
+4. $-180°$",$-90°$,"$\arg(1 - j\omega/\omega_0) = -\arctan(\omega/\omega_0)$, qui tend vers $-90°$.",,Multiple choice,,
+Comment appelle-t-on un système qui possède un zéro à partie réelle strictement positive ?,,à non-minimum de phase,Un tel zéro a le même gain qu'un zéro stable mais apporte un retard de phase supplémentaire.,Pense à l'effet de ce zéro sur la phase.,Short answer,non-minimum de phase; non minimum de phase; à déphasage non minimal,zéro instable; phase; partie réelle positive
+"Pour $H_2(p) = \dfrac{1+p}{1+p/4}$ ($\alpha = 1$), quelles affirmations sont vraies ?","1. Les pulsations de brisure sont 1 et 4 rad/s
+2. La pente du gain vaut $+20$ dB/décade entre 1 et 4 rad/s
+3. La phase tend vers $-180°$ en haute fréquence
+4. La phase est strictement positive pour $\omega > 0$","Les pulsations de brisure sont 1 et 4 rad/s
+La pente du gain vaut $+20$ dB/décade entre 1 et 4 rad/s
+La phase est strictement positive pour $\omega > 0$","Zéro stable en $-1$, pôle stable en $-4$. La phase $\arctan\omega - \arctan(\omega/4)$ est positive et tend vers 0°.",Sépare les contributions du zéro et du pôle.,Multiple select,,
+À quelle pulsation la phase de $\dfrac{1 + p/\omega_1}{1 + p/\omega_2}$ ($\omega_1 < \omega_2$) est-elle maximale ?,"1. $\sqrt{\omega_1\omega_2}$
+2. $(\omega_1 + \omega_2)/2$
+3. $\omega_2 - \omega_1$
+4. $\omega_1$",$\sqrt{\omega_1\omega_2}$,"Le maximum est à la moyenne géométrique des pulsations de brisure, c'est-à-dire au milieu sur l'échelle logarithmique.",Pense à l'échelle logarithmique de Bode.,Multiple choice,,
+Quelle est la valeur maximale de la phase de $H_2(p) = \dfrac{1+p}{1+p/4}$ ?,"1. Environ $36{,}9°$
+2. $90°$
+3. Environ $63{,}4°$
+4. $45°$","Environ $36{,}9°$","Maximum en $\omega = 2$ : $\arctan 2 - \arctan(1/2) \approx 63{,}4° - 26{,}6° = 36{,}9°$.",Le maximum est en $\omega = \sqrt{1 \times 4}$.,Multiple choice,,
+Vers quelle valeur tend le gain asymptotique de $H_2(p) = \dfrac{1+p}{1+p/4}$ en haute fréquence ?,"1. $20\log 4 \approx 12$ dB
+2. 0 dB
+3. $-12$ dB
+4. Il tend vers l'infini",$20\log 4 \approx 12$ dB,"Pour $p \to \infty$, $H_2(p) \to p/(p/4) = 4$, soit $20\log 4 \approx 12$ dB.",Cherche la limite de $H_2$ quand $p$ devient grand.,Multiple choice,,
+"Quel nom donne-t-on au réseau $\dfrac{1+p}{1+p/4}$, dont la phase est positive ?",,réseau à avance de phase,"Le zéro est placé avant le pôle, ce qui produit une phase positive entre les deux pulsations de brisure.",Regarde le signe de la phase.,Short answer,avance de phase; correcteur à avance de phase; correcteur avance de phase,phase positive; zéro avant le pôle
+"Pour $H_2(p) = \dfrac{1-p}{1+p/4}$ ($\alpha = -1$), quelles affirmations sont vraies ?","1. Le diagramme de gain est identique à celui obtenu pour $\alpha = 1$
+2. La pente du gain vaut $+20$ dB/décade entre 1 et 4 rad/s
+3. La phase décroît de $0°$ vers $-180°$
+4. La pente du gain vaut $-20$ dB/décade entre 1 et 4 rad/s","Le diagramme de gain est identique à celui obtenu pour $\alpha = 1$
+La pente du gain vaut $+20$ dB/décade entre 1 et 4 rad/s
+La phase décroît de $0°$ vers $-180°$","$|1 - j\omega| = |1 + j\omega|$, donc le gain ne change pas. La phase vaut $-\arctan\omega - \arctan(\omega/4)$.",Le signe d'un zéro agit-il sur le gain ?,Multiple select,,
+Comment appelle-t-on un système dont le gain $|H(j\omega)|$ est constant pour toutes les pulsations ?,,passe-tout,Exemple : $H_3(p) = (2-p)/(2+p)$ a un gain constant de 0 dB.,,Short answer,filtre passe-tout; all-pass; passe tout,gain constant; 0 dB
+Que vaut la phase de $H_3(j\omega) = \dfrac{2 - j\omega}{2 + j\omega}$ ?,"1. $-2\arctan(\omega/2)$
+2. 0 pour tout $\omega$
+3. $+2\arctan(\omega/2)$
+4. $-\arctan(\omega/2)$",$-2\arctan(\omega/2)$,Le zéro instable apporte $-\arctan(\omega/2)$ et le pôle aussi : leurs contributions s'ajoutent au lieu de se compenser.,Calcule séparément les arguments du numérateur et du dénominateur.,Multiple choice,,
+Que vaut $\arg H_3(2j)$ pour $H_3(p) = \dfrac{2-p}{2+p}$ ?,"1. $-90°$
+2. $0°$
+3. $-45°$
+4. $-180°$",$-90°$,$-2\arctan(2/2) = -2 \times 45° = -90°$.,Utilise $-2\arctan(\omega/2)$.,Multiple choice,,
+Quelles affirmations sur $H_3(p) = \dfrac{2-p}{2+p}$ sont vraies ?,"1. Son gain vaut 0 dB pour tout $\omega$
+2. Sa phase reste constante à $0°$
+3. Sa phase passe de $0°$ à $-180°$
+4. Il est stable","Son gain vaut 0 dB pour tout $\omega$
+Sa phase passe de $0°$ à $-180°$
+Il est stable","Module $= 1$. Phase $= -2\arctan(\omega/2)$. Le seul pôle est en $-2$, donc le système est stable.",,Multiple select,,

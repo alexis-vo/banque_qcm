@@ -1,0 +1,207 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+"Système $\dot x_1=-x_1+x_2,\ \dot x_2=-x_2+u$ avec une entrée constante $\bar u=3$. Quel est l'équilibre $(\bar x_1,\bar x_2)$ ?","1. $(3,3)$
+2. $(0,3)$
+3. $(3,0)$
+4. $(1,3)$","$(3,3)$","On annule les dérivées : $0=-\bar x_2+3$ donne $\bar x_2=3$, puis $0=-\bar x_1+\bar x_2$ donne $\bar x_1=3$.","Un équilibre, c'est quand toutes les dérivées sont nulles.",Multiple choice,,
+"Système $\dot x_1=x_2,\ \dot x_2=-x_2+u$ avec $\bar u=1$. Combien y a-t-il d'équilibres ?","1. Aucun
+2. Un seul
+3. Une infinité
+4. Deux",Aucun,"La 1re équation impose $\bar x_2=0$, la 2e impose $\bar x_2=1$ : contradiction, donc aucun équilibre.",Écris les deux équations avec les dérivées à 0 et regarde si elles sont compatibles.,Multiple choice,,
+"Même système $\dot x_1=x_2,\ \dot x_2=-x_2+u$, mais avec $\bar u=0$. Combien y a-t-il d'équilibres ?","1. Aucun
+2. Un seul
+3. Une infinité
+4. Deux",Une infinité,"Les deux équations donnent $\bar x_2=0$ et $\bar x_1$ n'apparaît nulle part : tous les points $(\bar x_1,0)$ sont des équilibres.",,Multiple choice,,
+"Pour un système linéaire $\dot x=Ax+Bu$ avec $\det A=0$, quelles affirmations sont exactes ?","1. Il y a forcément une infinité d'équilibres.
+2. Il y a soit aucun, soit une infinité d'équilibres.
+3. Il y a un unique équilibre.
+4. Il faut résoudre les équations à la main avec la valeur de $\bar u$ pour conclure.","Il y a soit aucun, soit une infinité d'équilibres.
+Il faut résoudre les équations à la main avec la valeur de $\bar u$ pour conclure.","Avec $\det A=0$, l'équilibre n'est jamais unique : selon $\bar u$, les équations sont incompatibles (aucun) ou compatibles (infinité).",,Multiple select,,
+Que vaut le gain statique de $H(p)=\dfrac{6}{(p+2)(p+3)}$ ?,,1,Gain statique $=H(0)=\dfrac{6}{2\times 3}=1$.,Remplace $p$ par 0.,Short answer,"1,0; un",H(0); remplacer p par 0
+Que vaut le gain statique de $H(p)=\dfrac{p+4}{p+2}$ ?,"1. 1
+2. 2
+3. 4
+4. $1/2$",2,$H(0)=4/2=2$.,,Multiple choice,,
+On applique un échelon unitaire à $H(p)=\dfrac{1}{(p+1)(p+2)}$. Vers quoi tend la sortie ?,"1. 0
+2. $1/2$
+3. 1
+4. Elle diverge",$1/2$,"Les pôles $-1$ et $-2$ sont stables, donc la sortie tend vers $H(0)=\dfrac{1}{1\times2}=\dfrac12$.",Vérifie d'abord la stabilité.,Multiple choice,,
+On applique un échelon unitaire à $H(p)=\dfrac{1}{p-1}$. Que vaut la valeur finale de la sortie ?,"1. $-1$
+2. 0
+3. 1
+4. Il n'y en a pas : la sortie diverge",Il n'y en a pas : la sortie diverge,Le pôle $+1$ est instable : la sortie vaut $-1+e^{t}$ et part vers l'infini. $H(0)=-1$ est un nombre calculable mais ce n'est pas la valeur finale.,Regarde le signe du pôle avant de calculer H(0).,Multiple choice,,
+Que vaut la valeur finale de la réponse indicielle de $H(p)=\dfrac{p-1}{(p-1)(p+2)}$ ?,"1. $1/2$
+2. $-1/2$
+3. Il n'y en a pas, car il y a un pôle en $+1$
+4. 0",$1/2$,"Après simplification, $H(p)=\dfrac{1}{p+2}$ : stable, donc la valeur finale vaut $H(0)=\dfrac12$.",Simplifie H avant de juger la stabilité.,Multiple choice,,
+Qu'est-ce qu'un échelon unitaire en temps continu ?,"1. $u(t)=0$ pour $t<0$ et $u(t)=1$ pour $t\ge 0$
+2. $u(t)=1$ seulement en $t=0$, 0 ailleurs
+3. $u(t)=t$ pour $t\ge0$
+4. $u(t)=\cos(t)$",$u(t)=0$ pour $t<0$ et $u(t)=1$ pour $t\ge 0$,On « allume » l'entrée à 1 à l'instant 0 et on la laisse allumée.,,Multiple choice,,
+"En temps discret, comment s'appelle le signal $u[k]=1,0,0,0,\dots$ ?","1. Échelon unitaire
+2. Impulsion unité
+3. Rampe
+4. Sinusoïde discrète",Impulsion unité,"L'échelon discret vaut $1,1,1,\dots$ ; le signal qui vaut 1 seulement en $k=0$ est l'impulsion unité.",,Multiple choice,,
+Quelle est la transformée en $z$ de l'échelon unitaire discret ?,"1. $1$
+2. $\dfrac{1}{1-z^{-1}}$
+3. $\dfrac{1}{p}$
+4. $z-1$",$\dfrac{1}{1-z^{-1}}$,"$U(z)=\dfrac{1}{1-z^{-1}}=\dfrac{z}{z-1}$. La transformée $1$ est celle de l'impulsion, $1/p$ celle de l'échelon continu.",,Multiple choice,,
+"Système $\dot x=Ax+Bu,\ y=Cx$ (donc $D=0$), au repos, soumis à un échelon unitaire. Que vaut $y(0^+)$ ?","1. 0
+2. 1
+3. $CB$
+4. $D$",0,"L'état ne peut pas sauter (sa vitesse est finie), donc $x(0^+)=0$ et $y(0^+)=C\cdot0=0$.",,Multiple choice,,
+Même situation avec $B=\begin{pmatrix}1\\0\end{pmatrix}$ et $C=(1\ \ 1)$. Que vaut la pente initiale $\dot y(0^+)$ ?,"1. 0
+2. 1
+3. 2
+4. $-1$",1,$\dot y(0^+)=CB=1\times1+1\times0=1$.,Utilise $\dot y(0^+)=CB$.,Multiple choice,,
+"Si maintenant $y=Cx+Du$ avec $D=2$, au repos, soumis à un échelon unitaire, que vaut $y(0^+)$ ?","1. 0
+2. 1
+3. 2
+4. $CB$",2,"$y(0^+)=C\cdot0+D\cdot1=2$ : l'entrée agit directement sur la sortie, qui saute de 0 à 2.",,Multiple choice,,
+Que représente $0^-$ ?,"1. L'instant juste avant l'application de l'échelon
+2. L'instant juste après l'application de l'échelon
+3. Un instant négatif quelconque
+4. La valeur finale",L'instant juste avant l'application de l'échelon,"$0^-$ = juste avant l'allumage, $0^+$ = juste après.",,Multiple choice,,
+Quels polynômes ont toutes leurs racines à partie réelle strictement négative ?,"1. $p^2+3p+2$
+2. $p^2-p+2$
+3. $p^2+2p+2$
+4. $p^2+4$","$p^2+3p+2$
+$p^2+2p+2$","Pour un degré 2, c'est le cas si et seulement si tous les coefficients sont strictement positifs. $p^2+4$ a des racines $\pm 2j$ (partie réelle nulle).",Critère express : regarde les signes des coefficients.,Multiple select,,
+Que signifie EBSB ?,"1. Entrée bornée, sortie bornée
+2. Équilibre borné, système bouclé
+3. État borné, sortie bornée
+4. Entrée binaire, sortie binaire","Entrée bornée, sortie bornée","EBSB = Entrée Bornée, Sortie Bornée, l'équivalent français de BIBO.",,Multiple choice,,
+"Parmi ces signaux, lesquels sont bornés ?","1. L'échelon unitaire
+2. $5\cos(2t)$
+3. $e^{-t}$ pour $t\ge0$
+4. $t$
+5. $0{,}5^k$
+6. $2^k$","L'échelon unitaire
+$5\cos(2t)$
+$e^{-t}$ pour $t\ge0$
+$0{,}5^k$",Un signal est borné s'il reste entre $-M$ et $M$. $t$ et $2^k$ grandissent sans limite.,,Multiple select,,
+Le système $H(p)=\dfrac{1}{p}$ est-il EBSB stable ?,"1. Oui, car le pôle est négatif
+2. Non : un échelon (borné) donne une rampe (non bornée)
+3. Oui, car la sortie part de 0
+4. On ne peut pas savoir",Non : un échelon (borné) donne une rampe (non bornée),Le pôle $0$ n'a pas une partie réelle strictement négative ; un échelon donne $y=t$.,,Multiple choice,,
+"Système $\dot x_1=x_1,\ \dot x_2=-x_2+u,\ y=x_2$. Que peut-on dire ?","1. EBSB stable et origine stable au sens de Lyapunov
+2. EBSB stable mais origine instable au sens de Lyapunov
+3. Ni l'un ni l'autre
+4. EBSB instable mais origine asymptotiquement stable",EBSB stable mais origine instable au sens de Lyapunov,"$H(p)=\dfrac{1}{p+1}$ (EBSB stable), mais la valeur propre $+1$ de $A$ fait exploser $x_1$, qui n'influence pas la sortie.",,Multiple choice,,
+Quels mots indiquent qu'une proposition parle de stabilité au sens de Lyapunov ?,"1. « fonction $V$ »
+2. « l'origine est asymptotiquement stable »
+3. « fonction de transfert »
+4. « linéarisé tangent »
+5. « entrée bornée »","« fonction $V$ »
+« l'origine est asymptotiquement stable »
+« linéarisé tangent »",Lyapunov concerne un point d'équilibre et l'état ; « fonction de transfert » et « entrée bornée » relèvent de l'EBSB.,,Multiple select,,
+Quelles équations sont linéaires (en $x$ et $u$) ?,"1. $\dot x=-3x+u$
+2. $\dot x=-x^3$
+3. $\dot x=\sin(t)\,x+u$
+4. $\dot x_1=x_1x_2$
+5. $\dot x=\sin(x)$","$\dot x=-3x+u$
+$\dot x=\sin(t)\,x+u$","Les puissances, produits de variables et fonctions de $x$ rendent non linéaire. $\sin(t)\,x$ est linéaire en $x$ (mais variant dans le temps).",,Multiple select,,
+Que dit le principe de superposition pour un système linéaire ?,"1. Si on double l'entrée, la sortie double, et la réponse à une somme d'entrées est la somme des réponses
+2. La sortie est toujours égale à l'entrée
+3. La sortie est toujours bornée
+4. La sortie ne dépend pas de l'entrée","Si on double l'entrée, la sortie double, et la réponse à une somme d'entrées est la somme des réponses",C'est la définition même de la linéarité.,,Multiple choice,,
+Un système multiplie l'amplitude par 10. Combien cela fait-il en dB ?,,20,$20\log_{10}(10)=20$ dB.,Gain en dB = 20 log10(facteur).,Short answer,20 dB; +20; +20 dB,20 log10; décibel
+"Que vaut $20\log_{10}(0{,}1)$ ?","1. 20
+2. -20
+3. 0
+4. -10",-20,"$\log_{10}(0{,}1)=-1$, donc $-20$ dB : le signal est atténué d'un facteur 10.",,Multiple choice,,
+Un gain de 0 dB signifie que l'amplitude est…,"1. multipliée par 0
+2. multipliée par 1 (inchangée)
+3. multipliée par 10
+4. divisée par 2",multipliée par 1 (inchangée),$20\log_{10}(1)=0$.,,Multiple choice,,
+Quelle est la pulsation de brisure (en rad/s) de $H(p)=\dfrac{1}{1+p/5}$ ?,,5,"Dans $1+p/\omega_0$, la brisure est le nombre qui divise $p$ : ici 5.",,Short answer,5 rad/s,nombre sous p
+Quelle est la pulsation de brisure de $H(p)=\dfrac{3}{p+3}$ ?,"1. 1 rad/s
+2. 3 rad/s
+3. $1/3$ rad/s
+4. Il n'y en a pas",3 rad/s,"On normalise : $\dfrac{3}{p+3}=\dfrac{3}{3(1+p/3)}=\dfrac{1}{1+p/3}$, brisure en 3.",Fais apparaître la forme 1 + p/ω₀.,Multiple choice,,
+"Après sa pulsation de brisure, quelle est la pente du gain d'un pôle stable $\dfrac{1}{1+p/\omega_0}$ ?","1. +20 dB/décade
+2. 0 dB/décade
+3. -20 dB/décade
+4. -40 dB/décade",-20 dB/décade,"Pour $\omega\gg\omega_0$, $|H|\approx\omega_0/\omega$ : divisé par 10 à chaque décade, soit $-20$ dB/déc.",,Multiple choice,,
+Que vaut la phase d'un pôle stable $\dfrac{1}{1+p/\omega_0}$ exactement à la pulsation de brisure ?,"1. $0^\circ$
+2. $-45^\circ$
+3. $-90^\circ$
+4. $+45^\circ$",$-45^\circ$,$-\arctan(1)=-45^\circ$.,,Multiple choice,,
+Quelles affirmations sur le zéro instable $1-p/\omega_0$ sont exactes ?,"1. Son gain monte de +20 dB/décade après $\omega_0$
+2. Sa phase va de $0^\circ$ à $-90^\circ$
+3. Son gain est identique à celui de $1+p/\omega_0$
+4. Sa phase va de $0^\circ$ à $+90^\circ$","Son gain monte de +20 dB/décade après $\omega_0$
+Sa phase va de $0^\circ$ à $-90^\circ$
+Son gain est identique à celui de $1+p/\omega_0$",Le module $\sqrt{1+(\omega/\omega_0)^2}$ ne dépend pas du signe ; l'argument $-\arctan(\omega/\omega_0)$ inverse le sens de la phase.,,Multiple select,,
+"Pour $H(p)=\dfrac{1+p/2}{1+p/10}$, quelle est la pente asymptotique du gain entre 2 et 10 rad/s ?","1. 0 dB/déc
+2. +20 dB/déc
+3. -20 dB/déc
+4. +40 dB/déc",+20 dB/déc,"Le zéro (brisure 2) est actif, le pôle (brisure 10) pas encore : +20 dB/déc.",,Multiple choice,,
+"Pour $H(p)=\dfrac{1+p/2}{1+p/10}$, vers combien tend le gain aux très hautes fréquences ?","1. 0 dB
+2. environ 6 dB
+3. environ 14 dB
+4. 20 dB",environ 14 dB,"Pour $\omega$ grand, $H\approx\dfrac{p/2}{p/10}=5$, soit $20\log_{10}5\approx14$ dB.",,Multiple choice,,
+Comment évolue la phase de $H(p)=\dfrac{1+p/2}{1+p/10}$ quand $\omega$ va de 0 à l'infini ?,"1. Elle reste à 0°
+2. Elle monte puis redescend vers 0°
+3. Elle descend jusqu'à -180°
+4. Elle monte jusqu'à +90°",Elle monte puis redescend vers 0°,"Le zéro agit en premier (monte), puis le pôle retranche ; à la fin $90^\circ-90^\circ=0^\circ$.",,Multiple choice,,
+"Pour le passe-tout $H(p)=\dfrac{3-p}{3+p}$, que peut-on dire ?","1. Gain 0 dB partout et phase constante à 0°
+2. Gain 0 dB partout et phase de 0° à -180°
+3. Gain +20 dB/déc et phase 0°
+4. Gain -20 dB/déc et phase -90°",Gain 0 dB partout et phase de 0° à -180°,"Les gains du zéro instable et du pôle stable se compensent, mais leurs phases (toutes deux vers -90°) s'additionnent.",,Multiple choice,,
+Comment découpe-t-on $H(p)=\dfrac{20(p+1)}{p+10}$ en briques ?,"1. $2\times(1+p)\times\dfrac{1}{1+p/10}$
+2. $20\times(1+p)\times\dfrac{1}{1+p/10}$
+3. $2\times(1+p/10)\times\dfrac{1}{1+p}$
+4. $20\times\dfrac{1}{1+p}$",$2\times(1+p)\times\dfrac{1}{1+p/10}$,"$p+10=10(1+p/10)$, donc $H=\dfrac{20}{10}\cdot\dfrac{1+p}{1+p/10}$.",Factorise pour faire apparaître des « 1 + ... ».,Multiple choice,,
+"Pour étudier la réponse à une sinusoïde de pulsation $\omega$, par quoi remplace-t-on $p$ dans $H(p)$ ?",,$j\omega$,Dériver $e^{j\omega t}$ revient à multiplier par $j\omega$.,,Short answer,jω; j omega; jw; p = jω,jω; dérivation
+$H(p)=\dfrac{2}{p+1}$ et $u(t)=3\cos(t)$. Quelle est la sortie en régime permanent ?,"1. $3\sqrt2\cos(t-\pi/4)$
+2. $6\cos(t)$
+3. $3\sqrt2\cos(t+\pi/4)$
+4. $3\cos(t-\pi/4)$",$3\sqrt2\cos(t-\pi/4)$,"$H(j)=\dfrac{2}{1+j}$ : module $\sqrt2$, argument $-\pi/4$. On multiplie l'amplitude 3 par $\sqrt2$ et on ajoute $-\pi/4$ à la phase.",,Multiple choice,,
+$H(p)=\dfrac{1}{p+1}$ et $u(t)=\cos(t)$. Quelle est l'amplitude de la sortie en régime permanent ?,"1. 1
+2. $1/\sqrt2$
+3. 2
+4. $\sqrt2$",$1/\sqrt2$,$|H(j)|=\dfrac{1}{|1+j|}=\dfrac{1}{\sqrt2}$.,,Multiple choice,,
+Une phase négative de la sortie par rapport à l'entrée signifie que la sortie est…,"1. en avance
+2. en retard
+3. plus grande
+4. plus petite",en retard,"Avec $\cos(\omega t-\varphi)$, le maximum arrive plus tard (en $t=\varphi/\omega$).",,Multiple choice,,
+La sortie est déphasée de $-\pi/2$ par rapport à une entrée de pulsation $\omega=2$ rad/s. Quel est le retard en secondes ?,"1. $\pi$ s
+2. $\pi/2$ s
+3. $\pi/4$ s
+4. $2$ s",$\pi/4$ s,"Retard $=\dfrac{|\varphi|}{\omega}=\dfrac{\pi/2}{2}=\dfrac{\pi}{4}\approx0{,}79$ s.",,Multiple choice,,
+Pourquoi faut-il que le système soit stable pour utiliser la formule du régime sinusoïdal permanent ?,"1. Sinon le terme transitoire (dû au démarrage) ne disparaît pas
+2. Sinon $H(j\omega)$ n'existe pas
+3. Sinon l'entrée n'est pas bornée
+4. Ce n'est pas nécessaire",Sinon le terme transitoire (dû au démarrage) ne disparaît pas,La sortie = régime permanent + transitoire en $e^{(\text{pôle})t}$ ; ce dernier ne s'éteint que si les pôles sont stables.,,Multiple choice,,
+Une fonction de transfert s'écrit $H(z)$ et l'équation fait intervenir $y[k+1]$. Le système est…,"1. à temps continu
+2. à temps discret
+3. non linéaire
+4. instable",à temps discret,La variable $z$ et les crochets $y[k]$ indiquent le temps discret.,,Multiple choice,,
+"Un pôle vaut $0{,}5$. Que peut-on dire ?","1. Stable en continu et en discret
+2. Instable en continu, stable en discret
+3. Stable en continu, instable en discret
+4. Instable dans les deux cas","Instable en continu, stable en discret","Continu : partie réelle $0{,}5>0$, instable. Discret : module $0{,}5<1$, stable.",,Multiple choice,,
+"Quelle équation aux différences correspond à $H(z)=\dfrac{1}{1-0{,}5z^{-1}}$ ?","1. $y[k]-0{,}5\,y[k-1]=u[k]$
+2. $y[k]+0{,}5\,y[k-1]=u[k]$
+3. $y[k]-0{,}5\,y[k+1]=u[k]$
+4. $\dot y-0{,}5y=u$","$y[k]-0{,}5\,y[k-1]=u[k]$","$Y(z)(1-0{,}5z^{-1})=U(z)$ et $z^{-1}$ correspond à un retard d'un pas.",,Multiple choice,,
+"Réponse indicielle de $H(z)=\dfrac{1}{1-0{,}5z^{-1}}$ : que vaut $y[0]$ ?","1. 0
+2. 1
+3. 2
+4. $0{,}5$",1,$y[0]=H(\infty)=\dfrac{1}{1-0}=1$.,Fais tendre z vers l'infini.,Multiple choice,,
+"Réponse indicielle de $H(z)=\dfrac{1}{1-0{,}5z^{-1}}$ : vers quoi converge $y[k]$ ?","1. 1
+2. 2
+3. $0{,}5$
+4. Elle diverge",2,"Pôle $0{,}5$ de module $<1$ : stable, et la valeur finale vaut $H(1)=\dfrac{1}{0{,}5}=2$.",,Multiple choice,,
+Quelle est la bonne formule de la valeur finale en temps discret (système stable) ?,"1. $\lim_{z\to1} z\,Y(z)$
+2. $\lim_{z\to1}(z-1)\,Y(z)$
+3. $\lim_{z\to0}(z-1)\,Y(z)$
+4. $\lim_{z\to\infty} Y(z)$","$\lim_{z\to1}(z-1)\,Y(z)$","On multiplie par $(z-1)$ et on fait tendre $z$ vers 1. Avec $z\,Y(z)$, la limite est infinie pour un échelon ; $\lim_{z\to\infty}Y(z)$ donne la valeur initiale.",,Multiple choice,,
+"Pour un échelon unitaire et un système stable, le gain statique en continu et en discret vaut respectivement…","1. $H(0)$ et $H(0)$
+2. $H(0)$ et $H(1)$
+3. $H(1)$ et $H(0)$
+4. $H(\infty)$ et $H(1)$",$H(0)$ et $H(1)$,« Plus rien ne bouge » correspond à $p=0$ en continu et à $z=1$ en discret.,,Multiple choice,,
+"La réponse indicielle $y[k]=1+a+\dots+a^k$ avec $a=-0{,}5$ converge-t-elle de façon monotone ?","1. Oui
+2. Non, elle oscille autour de sa valeur finale
+3. Non, elle diverge
+4. Elle reste constante","Non, elle oscille autour de sa valeur finale","$a<0$ change de signe à chaque pas : $1;\ 0{,}5;\ 0{,}75;\ 0{,}625;\dots$ oscille autour de $2/3$.",,Multiple choice,,

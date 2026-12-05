@@ -1,0 +1,91 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+Quelle est la transformée en z de l'échelon unitaire $\mathbb{1}[k]$ ?,"1. $\dfrac{z}{z+1}$
+2. $\dfrac{1}{1-z^{-1}}$
+3. $\dfrac{1}{1+z^{-1}}$
+4. $\dfrac{z^{-1}}{1-z^{-1}}$",$\dfrac{1}{1-z^{-1}}$,$\sum_{k\geq0} z^{-k} = \dfrac{1}{1-z^{-1}} = \dfrac{z}{z-1}$ pour $|z|>1$ (série géométrique de raison $z^{-1}$).,Écris la somme $\sum_{k\geq 0} z^{-k}$.,Multiple choice,,
+"Quelle est la transformée en z du signal causal $h[k] = a^k\,\mathbb{1}[k]$ ?","1. $\dfrac{1}{1-az^{-1}}$
+2. $\dfrac{1}{1-az}$
+3. $\dfrac{a}{z-a}$
+4. $\dfrac{z^{-1}}{1-az^{-1}}$",$\dfrac{1}{1-az^{-1}}$,$\sum_{k\geq0} a^k z^{-k} = \dfrac{1}{1-az^{-1}}$ pour $|z|>|a|$. C'est la réponse impulsionnelle de $H_1$.,Série géométrique de raison $az^{-1}$.,Multiple choice,,
+"Si $H(z)$ est la fonction de transfert d'un système au repos, quelle est la transformée en z de sa réponse indicielle ?","1. $H(z)\,(1-z^{-1})$
+2. $\dfrac{H(z)}{1-z^{-1}}$
+3. $H(z)\,z^{-1}$
+4. $\dfrac{H(z)}{1+z^{-1}}$",$\dfrac{H(z)}{1-z^{-1}}$,"$Y(z) = H(z)\,U(z)$ avec $U(z) = \dfrac{1}{1-z^{-1}}$ pour l'échelon.",,Multiple choice,,
+Un système causal est stable (EBSB) si et seulement si :,"1. Ses pôles sont à partie réelle strictement négative
+2. Ses pôles sont strictement à l'intérieur du cercle unité
+3. Ses pôles sont strictement à l'extérieur du cercle unité
+4. Ses zéros sont strictement à l'intérieur du cercle unité",Ses pôles sont strictement à l'intérieur du cercle unité,"En temps discret, la condition est $|p_i| < 1$ pour tous les pôles. La partie réelle négative est le critère en temps continu (Laplace). Les zéros n'interviennent pas dans la stabilité.",Ne confonds pas avec le critère de Laplace.,Multiple choice,,
+"Parmi ces systèmes causaux, lesquels sont stables ?","1. $\dfrac{1}{1-0{,}9z^{-1}}$
+2. $\dfrac{1}{1-1{,}2z^{-1}}$
+3. $\dfrac{z}{z^2+0{,}25}$
+4. $\dfrac{1}{1-z^{-1}}$
+5. $\dfrac{1}{1+0{,}5z^{-1}}$","$\dfrac{1}{1-0{,}9z^{-1}}$
+$\dfrac{z}{z^2+0{,}25}$
+$\dfrac{1}{1+0{,}5z^{-1}}$","Pôles : 0,9 (stable), 1,2 (instable), $\pm 0{,}5i$ de module 0,5 (stable), 1 (sur le cercle unité, donc pas EBSB : c'est un intégrateur), −0,5 (stable).",Calcule le module de chaque pôle.,Multiple select,,
+Quel est l'énoncé correct du théorème de la valeur finale en temps discret ?,"1. $\lim_{k\to\infty} x[k] = \lim_{z\to1} z\,X(z)$
+2. $\lim_{k\to\infty} x[k] = \lim_{z\to0} (1-z^{-1})X(z)$
+3. $\lim_{k\to\infty} x[k] = \lim_{z\to1} (1-z^{-1})X(z)$
+4. $\lim_{k\to\infty} x[k] = \lim_{z\to\infty} X(z)$",$\lim_{k\to\infty} x[k] = \lim_{z\to1} (1-z^{-1})X(z)$,"On multiplie par $(1-z^{-1})$ (ou $z-1$) puis on fait $z\to1$, à condition que $(1-z^{-1})X(z)$ n'ait que des pôles dans le disque unité. La proposition 1 est le piège de la question E. La proposition 4 est le théorème de la valeur initiale.",Le facteur sert à compenser le pôle en $z=1$ de l'échelon.,Multiple choice,,
+"Dans le théorème de la valeur finale en temps discret, par quel facteur multiplie-t-on $X(z)$ avant de faire tendre $z$ vers 1 ?",,1-z^-1,"On calcule $\lim_{z\to1}(1-z^{-1})X(z)$, ce qui est équivalent à $\lim_{z\to1}(z-1)X(z)$ puisque $z\to1$. Multiplier par $z$ est une erreur : la limite diverge si $X$ a un pôle en 1.",,Short answer,1-z^{-1}; z-1; 1-1/z; (z-1)/z,z tend vers 1; pôles dans le disque unité
+Quel est l'énoncé du théorème de la valeur initiale pour un signal causal $x[k]$ ?,"1. $x[0] = \lim_{z\to0} X(z)$
+2. $x[0] = \lim_{z\to1} X(z)$
+3. $x[0] = \lim_{z\to\infty} X(z)$
+4. $x[0] = \lim_{z\to1} (1-z^{-1})X(z)$",$x[0] = \lim_{z\to\infty} X(z)$,"$X(z) = x[0] + x[1]z^{-1} + \dots$. Quand $z\to\infty$, tous les termes en $z^{-k}$ avec $k\geq 1$ s'annulent.",Écris $X(z)$ comme une série en $z^{-1}$.,Multiple choice,,
+"Pour un système stable de fonction de transfert $H(z)$, que vaut la valeur finale de sa réponse indicielle ?",,H(1),"$\lim_{z\to1}(1-z^{-1})\,\dfrac{H(z)}{1-z^{-1}} = H(1)$ : c'est le gain statique.",Simplifie $(1-z^{-1})$ avec la transformée de l'échelon.,Short answer,H(z=1); gain statique,gain statique; z = 1
+"Quelle hypothèse permet d'écrire $\mathcal{Z}\{y[k+2]\} = z^2\,Y(z)$ ?",,conditions initiales nulles,"En général $\mathcal{Z}\{y[k+2]\} = z^2Y(z) - z^2y[0] - z\,y[1]$. Les termes correctifs disparaissent quand le système est initialement au repos.",Pense au théorème de l'avance.,Short answer,système au repos; initialement au repos; CI nulles; y[0]=y[1]=0,théorème de l'avance; repos
+Développer $\left(1-\tfrac12 z^{-1}\right)\left(1-\tfrac13 z^{-1}\right)$.,"1. $1 - \tfrac56 z^{-1} + \tfrac16 z^{-2}$
+2. $1 - \tfrac16 z^{-1} + \tfrac56 z^{-2}$
+3. $1 + \tfrac56 z^{-1} + \tfrac16 z^{-2}$
+4. $1 - \tfrac56 z^{-1} - \tfrac16 z^{-2}$",$1 - \tfrac56 z^{-1} + \tfrac16 z^{-2}$,Coefficient de $z^{-1}$ : $-(\tfrac12+\tfrac13) = -\tfrac56$. Coefficient de $z^{-2}$ : $\tfrac12\cdot\tfrac13 = \tfrac16$.,Somme et produit des pôles.,Multiple choice,,
+"Quelles équations aux différences décrivent le système $H(z) = \dfrac{1}{1-0{,}5z^{-1}}$ (au repos) ?","1. $y[k] - 0{,}5\,y[k-1] = u[k]$
+2. $y[k+1] - 0{,}5\,y[k] = u[k+1]$
+3. $y[k] + 0{,}5\,y[k-1] = u[k]$
+4. $y[k+1] - 0{,}5\,y[k] = u[k]$","$y[k] - 0{,}5\,y[k-1] = u[k]$
+$y[k+1] - 0{,}5\,y[k] = u[k+1]$","$(1-0{,}5z^{-1})Y = U$ donne la forme 1 (retards). En multipliant par $z$ : $(z-0{,}5)Y = zU$, d'où la forme 2 (avances), qui est la même équation décalée d'un pas. La forme 4 correspond à $\dfrac{1}{z-0{,}5}$, un système différent.",Multiplie numérateur et dénominateur par $z$.,Multiple select,,
+Quelle est la fonction de transfert du système $2y[k+1] - y[k] = 2u[k+1]$ (au repos) ?,"1. $\dfrac{2z}{2z-1}$
+2. $\dfrac{2}{2z-1}$
+3. $\dfrac{2z-1}{2z}$
+4. $\dfrac{2z}{2z+1}$",$\dfrac{2z}{2z-1}$,"$(2z-1)Y(z) = 2z\,U(z)$, donc $H(z) = \dfrac{2z}{2z-1} = \dfrac{1}{1-0{,}5z^{-1}}$.",,Multiple choice,,
+Quelle est la valeur de $\sum_{n=0}^{k} a^n$ pour $a \neq 1$ ?,"1. $\dfrac{1-a^{k}}{1-a}$
+2. $\dfrac{1-a^{k+1}}{1-a}$
+3. $\dfrac{a^{k+1}}{1-a}$
+4. $\dfrac{1}{1-a}$",$\dfrac{1-a^{k+1}}{1-a}$,"Il y a $k+1$ termes, d'où l'exposant $k+1$. La proposition 4 est la limite quand $k\to\infty$ avec $|a|<1$.",Compte le nombre de termes.,Multiple choice,,
+Quelle relation lie la réponse impulsionnelle $h[k]$ et la réponse indicielle $y[k]$ d'un système causal ?,"1. $y[k] = h[k] - h[k-1]$
+2. $h[k] = y[k] - y[k-1]$
+3. $y[k] = k\,h[k]$
+4. $h[k] = y[k] + y[k-1]$",$h[k] = y[k] - y[k-1]$,"L'échelon est la somme cumulée de l'impulsion, donc $y[k] = \sum_{n=0}^{k} h[n]$. Inversement, $h[k] = y[k] - y[k-1]$.",,Multiple choice,,
+"Pour $H(z) = \dfrac{1}{1-az^{-1}}$ avec $a = -0{,}5$, quelles affirmations sur la réponse indicielle sont vraies ?","1. $y[1] = 0{,}5$
+2. $y[2] = 0{,}75$
+3. La valeur finale vaut 2
+4. La convergence est monotone","$y[1] = 0{,}5$
+$y[2] = 0{,}75$","$y[k] = \sum_{n=0}^{k} a^n$ : 1 ; 0,5 ; 0,75 ; 0,625… La valeur finale est $\dfrac{1}{1-a} = \dfrac{1}{1{,}5} = \dfrac23$. La réponse oscille autour de cette valeur, donc elle n'est pas monotone.",Calcule les premiers termes de la somme cumulée.,Multiple select,,
+Un mode $p^k$ avec $p$ réel et $-1 < p < 0$ produit :,"1. Une convergence monotone vers 0
+2. Une convergence vers 0 avec alternance de signe
+3. Une divergence
+4. Une valeur constante",Une convergence vers 0 avec alternance de signe,"$|p|<1$ donne la convergence, et $p<0$ donne un signe alterné à chaque pas, c'est-à-dire une oscillation de période 2 échantillons.",,Multiple choice,,
+Quel est le module des pôles de $4z^2 - 2z + 1$ ?,"1. $\tfrac14$
+2. $\tfrac12$
+3. 1
+4. $\tfrac{\sqrt3}{4}$",$\tfrac12$,"$\Delta = 4-16 = -12$, donc $z = \dfrac{1\pm i\sqrt3}{4}$ et $|z| = \dfrac{\sqrt{1+3}}{4} = \dfrac12$. On peut aussi utiliser : pour des pôles conjugués, $|z|^2 = \text{produit} = \dfrac{c}{a} = \dfrac14$.","Pour deux pôles complexes conjugués, $|z|^2$ est le produit des racines.",Multiple choice,,
+Un système stable dont les pôles sont complexes conjugués a une réponse indicielle :,"1. Toujours monotone
+2. Pseudo-oscillante et amortie
+3. Oscillante non amortie
+4. Divergente",Pseudo-oscillante et amortie,"L'argument non nul des pôles crée une oscillation, et $|p|<1$ la fait s'amortir. C'est le cas de $H_3$.",,Multiple choice,,
+Quelle est la valeur initiale $y[0]$ de la réponse indicielle de $H(z) = \dfrac{z+1}{2z-1}$ ?,"1. 0
+2. $\tfrac12$
+3. 1
+4. 2",$\tfrac12$,"$y[0] = \lim_{z\to\infty} H(z)\,\dfrac{z}{z-1} = \lim_{z\to\infty}\dfrac{z+1}{2z-1} = \dfrac12$ (rapport des coefficients dominants).",Théorème de la valeur initiale.,Multiple choice,,
+"Pour $H(z) = \dfrac{z^2+z+1}{2z^2-z}$ (causal), quelles affirmations sur la réponse indicielle sont vraies ?","1. $y[0] = \tfrac12$
+2. $y[0] = 1$
+3. La valeur finale vaut 3
+4. La valeur finale vaut $\tfrac32$","$y[0] = \tfrac12$
+La valeur finale vaut 3","Pôles : $z(2z-1)=0$, donc 0 et $\tfrac12$ : le système est stable. $y[0] = H(\infty) = \tfrac12$. La valeur finale est $H(1) = \dfrac{3}{1} = 3$.",Vérifie d'abord la stabilité.,Multiple select,,
+"Quelle est la valeur finale de la réponse indicielle de $H(z) = \dfrac{1}{1-0{,}5z^{-1}}$ ?","1. 0,5
+2. 1
+3. 1,5
+4. 2",2,"Pôle 0,5, donc stable. $H(1) = \dfrac{1}{1-0{,}5} = 2$.",,Multiple choice,,
+Que vaut le gain statique $H_2(1)$ de $H_2(z) = \dfrac{1}{(1-\frac12 z^{-1})(1-\frac14 z^{-1})}$ ?,,8/3,$H_2(1) = \dfrac{1}{\frac12\cdot\frac34} = \dfrac{1}{3/8} = \dfrac83$.,,Short answer,"2.67; 2,67; 2.667; 2,667",z = 1; produit des facteurs
+"Si $Y(z)$ a un pôle simple en $z=1$, que vaut $\lim_{z\to1} z\,Y(z)$ ?","1. La valeur finale de $y[k]$
+2. $y[0]$
+3. 0
+4. Elle diverge",Elle diverge,"Le facteur $z$ vaut 1 en $z=1$ et ne compense pas le pôle. C'est pour cela que la justification de la proposition E était fausse, même si la valeur 8/3 était juste.",,Multiple choice,,

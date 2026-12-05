@@ -1,0 +1,103 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+"Dans un réseau de Petri synchronisé, quand une transition est-elle franchie ?","1. Dès qu'elle est sensibilisée
+2. Dès que son événement associé se produit
+3. Quand elle est sensibilisée et que son événement associé se produit
+4. Quand une de ses places de sortie est vide",Quand elle est sensibilisée et que son événement associé se produit,"Une transition est réceptive (donc franchie) si deux conditions sont vraies en même temps : elle est sensibilisée par le marquage courant, et son événement se produit.",Il y a deux conditions à réunir.,Multiple choice,,
+Une transition est sensibilisée si :,"1. Chacune de ses places d'entrée contient au moins un jeton (poids 1)
+2. Au moins une de ses places d'entrée contient un jeton
+3. Toutes ses places de sortie sont vides
+4. Son événement associé vient de se produire",Chacune de ses places d'entrée contient au moins un jeton (poids 1),"Avec des arcs de poids 1, chaque place d'entrée doit contenir au moins un jeton. Une seule place marquée ne suffit pas si la transition a plusieurs entrées.",,Multiple choice,,
+"Dans un réseau synchronisé, que signifie l'absence de franchissement en cascade ?","1. Une transition ne peut jamais être franchie deux fois
+2. Une transition qui devient sensibilisée suite à un franchissement doit attendre une nouvelle occurrence de son événement
+3. Deux transitions associées au même événement ne peuvent pas être franchies ensemble
+4. Le marquage ne change jamais",Une transition qui devient sensibilisée suite à un franchissement doit attendre une nouvelle occurrence de son événement,La sensibilisation est évaluée sur le marquage avant l'événement. Une transition sensibilisée juste après le franchissement ne sera franchie qu'à la prochaine occurrence de son événement.,,Multiple choice,,
+"Si un événement se produit alors qu'aucune transition associée n'est sensibilisée, que devient le marquage ?","1. Il revient au marquage initial
+2. Il reste inchangé
+3. Toutes les places sont vidées
+4. Le réseau est bloqué définitivement",Il reste inchangé,"Aucune transition n'est réceptive : rien n'est franchi, le marquage reste le même.",,Multiple choice,,
+"Figure 1 (t₁:α P₁→P₂, t₂:α P₂→P₃, t₃:β P₃→P₁, t₄:γ P₂→P₁). Depuis m₀ = (1,0,0), quel marquage obtient-on après une occurrence de α ?","1. (0,0,1)
+2. (0,1,0)
+3. (1,0,0)
+4. (0,1,1)","(0,1,0)","Seule t₁ est sensibilisée (P₁ = 1, P₂ = 0). Le jeton passe de P₁ à P₂. t₂ devient sensibilisée après, mais il n'y a pas de cascade.",Regarde quelles places d'entrée contiennent un jeton avant l'événement.,Multiple choice,,
+"Figure 1. Depuis m₀ = (1,0,0), quel marquage obtient-on après la séquence α, α ?","1. (0,1,0)
+2. (1,0,0)
+3. (0,0,1)
+4. (0,2,0)","(0,0,1)","Premier α : t₁ seule, on obtient (0,1,0). Second α : t₂ seule (P₁ = 0), on obtient (0,0,1).",Un α fait avancer le jeton d'une seule place.,Multiple choice,,
+"Figure 1. Depuis le marquage (0,1,0), quel marquage obtient-on après une occurrence de γ ? (répondre sous la forme (a,b,c))",,"(1,0,0)","t₄ (γ) a P₂ en entrée et P₁ en sortie. P₂ = 1, donc t₄ est franchie : le jeton revient dans P₁.",Quelle transition est associée à γ ?,Short answer,"1,0,0; (1, 0, 0); 1, 0, 0; marquage initial",t₄; P₂ vers P₁
+"Figure 1. Depuis m₀ = (1,0,0), quelles séquences ramènent le réseau à son marquage initial ?","1. α, α, β
+2. α, γ
+3. α, β
+4. α, α, γ","α, α, β
+α, γ","α,α,β : (0,1,0) puis (0,0,1) puis (1,0,0). α,γ : (0,1,0) puis (1,0,0). α,β : β ne fait rien car P₃ = 0, on reste en (0,1,0). α,α,γ : γ ne fait rien car P₂ = 0, on reste en (0,0,1).",Simule chaque séquence pas à pas.,Multiple select,,
+Figure 1. Quelles propriétés le réseau possède-t-il ?,"1. Vivant
+2. 1-borné
+3. Non borné
+4. Graphe d'états","Vivant
+1-borné
+Graphe d'états","Chaque transition a une seule entrée et une seule sortie : c'est un graphe d'états. Il est fortement connexe et marqué d'un seul jeton, donc vivant et 1-borné. (1 1 1) est un P-invariant.",,Multiple select,,
+Comment appelle-t-on un réseau de Petri où chaque transition a exactement une place d'entrée et une place de sortie ?,,graphe d'états,C'est un graphe d'états (ou machine à états). Le nombre de jetons y est conservé.,,Short answer,machine à états; graphe d'état; state machine,une entrée; une sortie; jetons conservés
+"Figure 2 (t₁:α P₁→P₂,P₃ ; t₂:α P₂,P₃→P₄ ; t₃:β P₄→P₁ ; t₄:γ P₂→P₁). Quelles sont les places d'entrée de t₂ ?","1. P₁
+2. P₂
+3. P₃
+4. P₄","P₂
+P₃","t₂ a deux arcs d'entrée, venant de P₂ et de P₃. Il faut un jeton dans chacune pour la sensibiliser.",,Multiple select,,
+"Figure 2. Depuis m₀ = (1,0,0,0), quel marquage obtient-on après une occurrence de α ?","1. (0,1,0,0)
+2. (0,1,1,0)
+3. (0,0,0,1)
+4. (0,0,1,0)","(0,1,1,0)",Seule t₁ est sensibilisée. Elle retire le jeton de P₁ et en ajoute un dans P₂ et un dans P₃.,,Multiple choice,,
+"Figure 2. Depuis le marquage (1,0,1,0), quelles transitions sont réceptives à l'occurrence de α ?","1. t₁ seulement
+2. t₂ seulement
+3. t₁ et t₂
+4. Aucune",t₁ seulement,"t₁ : P₁ = 1, sensibilisée. t₂ : il faut P₂ ≥ 1 et P₃ ≥ 1 ; P₂ = 0, donc non sensibilisée, même si P₃ = 1.",t₂ a besoin d'un jeton dans deux places.,Multiple choice,,
+"Figure 2. Depuis le marquage (0,1,2,0), quel marquage obtient-on après une occurrence de α ?","1. (0,0,2,1)
+2. (0,0,1,1)
+3. (1,0,2,0)
+4. (0,1,2,0)","(0,0,1,1)","t₁ n'est pas sensibilisée (P₁ = 0). t₂ l'est (P₂ = 1, P₃ = 2). Elle retire un jeton de P₂ et un de P₃, et en ajoute un dans P₄.",,Multiple choice,,
+"Figure 2. Depuis m₀ = (1,0,0,0), quel marquage final donne la séquence α, γ, α, α ? (répondre sous la forme (a,b,c,d))",,"(0,0,1,1)","α : (0,1,1,0). γ : (1,0,1,0). α : t₁ seule, (0,1,2,0). α : t₂ seule, (0,0,1,1).",Fais un tableau marquage avant / transitions réceptives / marquage après.,Short answer,"0,0,1,1; (0, 0, 1, 1); 0, 0, 1, 1",t₂ non réceptive au 3e événement; P₂ vide
+Figure 2. Quel est l'effet du franchissement de t₁ sur le nombre total de jetons du réseau ?,"1. Il diminue de 1
+2. Il reste le même
+3. Il augmente de 1
+4. Il double toujours",Il augmente de 1,t₁ retire 1 jeton (P₁) et en ajoute 2 (P₂ et P₃). Bilan : +1. Le total de jetons n'est pas conservé en général.,Compte les arcs d'entrée et de sortie.,Multiple choice,,
+Figure 2. Quelles transitions conservent le nombre total de jetons ?,"1. t₁
+2. t₂
+3. t₃
+4. t₄","t₃
+t₄","t₃ et t₄ ont une entrée et une sortie (bilan 0). t₁ crée un jeton (+1), t₂ en détruit un (−1).",,Multiple select,,
+"Quelle est la définition du coefficient $W(i,j)$ de la matrice d'incidence ?","1. $Pre(P_i,t_j) - Post(P_i,t_j)$
+2. $Post(P_i,t_j) - Pre(P_i,t_j)$
+3. $Post(P_i,t_j) + Pre(P_i,t_j)$
+4. Le nombre de jetons dans $P_i$","$Post(P_i,t_j) - Pre(P_i,t_j)$","W(i,j) est le gain net de jetons dans Pᵢ quand on franchit tⱼ : ce qui est ajouté moins ce qui est retiré.",,Multiple choice,,
+Figure 2. Quelle est la colonne de W correspondant à t₁ (lignes P₁ à P₄) ?,"1. (−1, 1, 1, 0)ᵀ
+2. (1, −1, −1, 0)ᵀ
+3. (−1, 1, 0, 0)ᵀ
+4. (0, 1, 1, −1)ᵀ","(−1, 1, 1, 0)ᵀ","t₁ retire un jeton de P₁ (−1) et en ajoute un dans P₂ et P₃ (+1, +1). P₄ n'est pas concernée (0).",,Multiple choice,,
+"Figure 2. Que vaut le coefficient $W(P_2, t_4)$ ?",,-1,"t₄ prend son jeton dans P₂ (entrée) et n'en remet pas dans P₂. Donc W(P₂,t₄) = 0 − 1 = −1.",P₂ est-elle une entrée ou une sortie de t₄ ?,Short answer,−1; moins 1,P₂ entrée de t₄; Post − Pre
+"Quelle est l'équation d'état d'un réseau de Petri, pour une séquence franchissable σ de vecteur caractéristique $\bar\sigma$ ?","1. $m = m_0 \cdot W \cdot \bar\sigma$
+2. $m = m_0 - W \bar\sigma$
+3. $m = m_0 + W \bar\sigma$
+4. $m = W m_0 + \bar\sigma$",$m = m_0 + W \bar\sigma$,"Le marquage final est le marquage initial plus la somme des effets de chaque franchissement, ce que donne W multiplié par le vecteur des nombres de franchissements.",,Multiple choice,,
+Un vecteur ligne f ≥ 0 est un P-invariant si :,"1. $W f = 0$
+2. $f W = 0$
+3. $f m_0 = 0$
+4. $f W = 1$",$f W = 0$,f·W = 0 implique f·m = f·m₀ pour tout marquage accessible (d'après l'équation d'état) : la somme pondérée des jetons est conservée.,,Multiple choice,,
+"Figure 2. Avec le P-invariant f = (1 1 0 1), que vaut $m(P_1)+m(P_2)+m(P_4)$ pour tout marquage accessible depuis m₀ = (1,0,0,0) ?","1. 0
+2. 1
+3. 2
+4. Cela dépend du marquage",1,"f·m = f·m₀ = 1 + 0 + 0 = 1, quelle que soit la séquence franchie.",,Multiple choice,,
+"Figure 2. Le marquage (0,0,2,0) est-il accessible depuis m₀ = (1,0,0,0) ?","1. Oui, avec la séquence α, γ, α, α
+2. Non, car m(P₁)+m(P₂)+m(P₄) vaudrait 0 au lieu de 1
+3. Non, car P₃ ne peut jamais contenir plus d'un jeton
+4. On ne peut pas conclure","Non, car m(P₁)+m(P₂)+m(P₄) vaudrait 0 au lieu de 1","Le P-invariant impose m(P₁)+m(P₂)+m(P₄) = 1. Pour (0,0,2,0) cette somme vaut 0 : le marquage est inaccessible. P₃ peut pourtant contenir plusieurs jetons.",Utilise le P-invariant.,Multiple choice,,
+"Figure 2. Depuis m₀ = (1,0,0,0), on répète k fois la séquence (α, γ). Quel marquage obtient-on ?","1. (1,0,0,k)
+2. (0,k,k,0)
+3. (1,0,k,0)
+4. (1,0,0,0)","(1,0,k,0)","Chaque cycle : α franchit t₁ seule, (0,1,1,0) ; γ franchit t₄, le jeton de P₂ revient dans P₁. Le jeton de P₃ reste : +1 dans P₃ à chaque cycle.",,Multiple choice,,
+Figure 2. Quelle place n'est pas bornée ?,"1. P₁
+2. P₂
+3. P₃
+4. P₄",P₃,"Le cycle t₁ t₄ donne W·(1,0,0,1)ᵀ = (0,0,1,0)ᵀ : un jeton de plus dans P₃ à chaque fois. P₁, P₂, P₄ sont bornées par le P-invariant (somme = 1).",Quelle place n'apparaît pas dans le P-invariant (1 1 0 1) ?,Multiple choice,,
+Qu'appelle-t-on un réseau 1-borné (ou sauf) ?,,aucune place ne contient plus d'un jeton,"Dans tout marquage accessible, chaque place contient au plus 1 jeton.",,Short answer,au plus un jeton par place; chaque place a au plus 1 jeton; réseau sauf,marquage accessible; au plus 1 jeton; chaque place
+Figure 2. Le franchissement de t₁ est souvent vu comme :,"1. Une synchronisation de deux tâches
+2. Le lancement de deux tâches en parallèle
+3. Un choix entre deux tâches
+4. Un retour à l'état initial",Le lancement de deux tâches en parallèle,"t₁ a deux places de sortie : elle lance deux activités en parallèle (P₂ et P₃). t₂, avec deux entrées, est la synchronisation.",,Multiple choice,,
