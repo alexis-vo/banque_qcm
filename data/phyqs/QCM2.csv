@@ -1,0 +1,24 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+Les fonctions suivantes peuvent représenter l'état physique d'une particule libre en 3 dimensions,"1. $\propto \exp[-(k\,r - \omega\,t)^2]$
+2. $\propto \exp[-(k\,x - \omega\,t)]$
+3. $\propto \exp[i k\,r - i \omega\,t]$","$\propto \exp[-(k\,r - \omega\,t)^2]$",Doit être de carré sommable !,,Multiple choice,,
+"Les fonctions suivantes peuvent représenter l'état physique d'une particule confinée dans un puits infini en une dimension (segment $[0, a]$) (il y a ici 2 réponses)","1. $\propto \cos^2(3\pi\,x/a)$
+2. $\propto \sin^2(3\pi\,x/a)$
+3. $\propto (x - a/2)^2$
+4. $\propto x(x - a)$","$\propto \sin^2(3\pi\,x/a)$
+$\propto x(x - a)$","doit s'annuler sur les bord du puits, car la discontinuité du potentiel est infini !",,Multiple select,,
+"La fonction d'onde suivante : $\psi = A\,\exp[i(\mathbf{p}\cdot\mathbf{r} - E\,t)/\hbar]$ (il y a ici 2 réponses)","1. ne peut représenter l'état d'une particule
+2. représente l'état d'une particule
+3. représente un faisceau de particules","ne peut représenter l'état d'une particule
+représente un faisceau de particules",La densité de probabilité est uniforme dans tout l'espace. La fonction d'onde n'est pas de carré sommable !,,Multiple select,,
+L'équation suivante correspond à l'équation des états propres,"1. $-\frac{\hbar^2}{2m}\Delta\psi(\mathbf{r},t) + V(\mathbf{r},t)\psi(\mathbf{r},t) = \varepsilon\,\psi(\mathbf{r},t)$
+2. $-\frac{\hbar^2}{2m}\Delta\psi(\mathbf{r}) + V(\mathbf{r})\psi(\mathbf{r}) = \varepsilon\,\psi(\mathbf{r})$
+3. $-\frac{\hbar^2}{2m}\Delta\psi(\mathbf{r},t) + V(\mathbf{r},t)\psi(\mathbf{r},t) = i\hbar\partial_t\psi(\mathbf{r},t)$","$-\frac{\hbar^2}{2m}\Delta\psi(\mathbf{r}) + V(\mathbf{r})\psi(\mathbf{r}) = \varepsilon\,\psi(\mathbf{r})$",Les états propres de $H$ ou les états dits stationnaires n'existent que si $V$ est indépendant du temps ! La dépendance temporelle des états stationnaires est sous la forme $\exp(-i epsilon t/\hbar)$,,Multiple choice,,
+L'équation suivante correspond à l'équation de Schrödinger,"1. $-\frac{\hbar^2}{2m}\Delta\psi(\mathbf{r},t) + V(\mathbf{r})\psi(\mathbf{r},t) = \varepsilon\,\psi(\mathbf{r},t)$
+2. $-\frac{\hbar^2}{2m}\Delta\psi(\mathbf{r},t) + V(\mathbf{r},t)\psi(\mathbf{r},t) = \varepsilon\,\psi(\mathbf{r},t)$
+3. $-\frac{\hbar^2}{2m}\Delta\psi(\mathbf{r},t) + V(\mathbf{r},t)\psi(\mathbf{r},t) = i\hbar\partial_t\psi(\mathbf{r},t)$","$-\frac{\hbar^2}{2m}\Delta\psi(\mathbf{r},t) + V(\mathbf{r},t)\psi(\mathbf{r},t) = i\hbar\partial_t\psi(\mathbf{r},t)$",C'est l'équation d'évolution de n'importe quelle fonction d'onde d'une particule.,,Multiple choice,,
+"Une particule dans un état décrit par la fonction $\psi(\mathbf{r},t)$, les densités de probabilité et de courant de probabilité vérifient les relations suivantes (il y a ici 3 réponses)","1. $\operatorname{div}\mathbf{j} + \partial_t\rho = 0$
+2. $\mathbf{j} = \operatorname{Re}[-i\hbar\psi^*\nabla\psi]/m$
+3. $\rho = \psi^*\psi$","$\operatorname{div}\mathbf{j} + \partial_t\rho = 0$
+$\mathbf{j} = \operatorname{Re}[-i\hbar\psi^*\nabla\psi]/m$
+$\rho = \psi^*\psi$",L'équation de conservation se déduit de l'équation de Schrödinger.,,Multiple select,,

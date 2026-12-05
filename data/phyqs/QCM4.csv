@@ -1,0 +1,49 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+"En une dimension, la quantité de mouvement moyenne d'une particule dont l'état est représenté par la fonction d'onde $\psi(x) = A/\sqrt{a^2 + x^2}$ est donnée par l'expression suivante :","1. $\hbar \int \psi^* k\,\psi\,\mathrm{d}x$
+2. $m\frac{\int \psi^*(\mathrm{d}x/\mathrm{d}t)\psi\,\mathrm{d}x}{\int \psi^*\psi\,\mathrm{d}x}$
+3. aucune de ces propositions
+4. $\hbar\frac{\int \psi^* k\,\psi\,\mathrm{d}x}{\int \psi^*\psi\,\mathrm{d}x}$
+5. $m \int \psi^*(\mathrm{d}x/\mathrm{d}t)\psi\,\mathrm{d}x$",aucune de ces propositions,Appliquer le concept d'opérateur associé à une observable pour calculer une moyenne avec une fonction d'onde dont on ne sait pas si elle est normée !,,Multiple choice,,
+"L'opérateur quantité de mouvement $\hat{p}$ en mécanique quantique, pour une particule se déplaçant sur l'axe $x$, est donné par :","1. $-i\hbar\frac{\partial}{\partial x}$
+2. $\hbar\frac{\partial}{\partial x}$
+3. $-\hbar\frac{\partial}{\partial x}$
+4. Aucune de ces propositions
+5. $i\hbar\frac{\partial}{\partial x}$",$-i\hbar\frac{\partial}{\partial x}$,L'un des opérateurs de base indispensable à connaître !,,Multiple choice,,
+"On considère une barrière de potentiel rectangulaire $V(x)$ égale à $V_0$ sur $[0, a]$ et nulle ailleurs. Un faisceau de particules, de masse $m$ et d'énergie $E$, se déplaçant dans le sens $x > 0$ venant de $x = -\infty$. Le coefficient de transmission en flux $T$","1. peut-être égal à $0$ sous une certaine condition sur $E$
+2. Aucune des réponses n'est correcte
+3. est toujours égal à $1$ dans le cas où $E > V_0$
+4. est toujours non nul pour $E > 0$",est toujours non nul pour $E > 0$,Du bon sens « quantique » !,,Multiple choice,,
+"Une particule de masse $m$ est contrainte de se déplacer en une dimension ($x \ge 0$, avec un mur infini en $x = 0$, $V(x) = 0$ sur $]0, a[$, $V(x) = V_1$ sur $[a, b]$ et $V(x) = V_0$ sur $]b, +\infty[$, où $V_1 > V_0 > 0$). Il existe (il y a ici 2 réponses)","1. des états stationnaires libres d'énergies comprises entre $V_0$ et $V_1$
+2. des états stationnaires liés d'énergies comprises entre $V_0$ et $V_1$
+3. des états stationnaires liés d'énergies inférieures à $V_0$ sous certaines conditions
+4. des états stationnaires libres d'énergies inférieures à $V_0$ sous certaines conditions","des états stationnaires libres d'énergies comprises entre $V_0$ et $V_1$
+des états stationnaires liés d'énergies inférieures à $V_0$ sous certaines conditions",Étudier si la solution générale est de carré sommable selon la valeur de $E$.,,Multiple select,,
+"Pour ce même potentiel ($V(x) = V_0$ pour $x \in [b; +\infty[$), on considère une fonction d'onde d'un état stationnaire d'énergie $E > V_0$. Cocher les bonnes relations qui correspondent à la solution dans l'intervalle $[b; +\infty[$ et qui sont compatibles avec les conditions aux limites, $\beta$ et $k$ étant des réels (il y a ici 2 réponses).","1. $V_0 - E = \frac{\hbar^2}{2m}k^2$
+2. $E - V_0 = \frac{\hbar^2}{2m}\beta^2$
+3. $A\exp(ik\,x)$
+4. $A\exp(-\beta\,x)$
+5. $E = \frac{\hbar^2}{2m}\beta^2$
+6. $A\exp(-ik\,x)$
+7. $V_0 - E = \frac{\hbar^2}{2m}\beta^2$
+8. $A\exp(ik\,x) + B\exp(-ik\,x)$
+9. $E - V_0 = \frac{\hbar^2}{2m}k^2$
+10. $E = \frac{\hbar^2}{2m}k^2$
+11. $A\exp(\beta\,x) + B\exp(-\beta\,x)$
+12. $A\exp(\beta\,x)$","$A\exp(ik\,x) + B\exp(-ik\,x)$
+$E - V_0 = \frac{\hbar^2}{2m}k^2$","La fonction d'onde est définie par intervalle, il suffit de regarder sur quel intervalle on vous pose la question et répondre en fonction du signe de $E - V(x)$.",,Multiple select,,
+"Une particule de masse $m$ est contrainte de se déplacer en une dimension dans le même potentiel ($V(0^-) = +\infty$, $V(x) = 0$ sur $]0, a[$, $V(x) = V_1$ sur $[a, b]$ et $V(x) = V_0$ sur $]b, +\infty[$). La dérivée, $\Phi'(x)$, de la fonction d'onde d'un état propre (il y a ici 3 réponses)","1. est toujours égale à zéro en $x = b$
+2. est continue en $x = 0$
+3. peut être discontinue en $x = a$
+4. peut être discontinue en $x = 0$
+5. est toujours non nulle en $x = b$
+6. est continue en $x = a$","peut être discontinue en $x = 0$
+est toujours non nulle en $x = b$
+est continue en $x = a$",Appliquer la règle de continuité de $\Phi'$ dans le cas où la discontinuité du potentiel est finie.,,Multiple select,,
+"En une dimension, la fonction d'onde suivante : $\psi(x, t=0) = A\,e^{ikx}e^{-\frac{x^2}{2\sigma^2}}$","1. ne peut représenter l'état d'une particule
+2. peut représenter un faisceau de particules
+3. peut représenter l'état d'une particule
+4. Aucune des réponses n'est correcte",peut représenter l'état d'une particule,La fonction est-elle de carré sommable ?,,Multiple choice,,
+"On considère une particule de masse $m$ se trouvant confinée dans un puits de potentiel en une dimension, $V(x)$ dans l'intervalle $[0; a]$. L'énergie de l'état stationnaire fondamental est de l'ordre de","1. $\frac{2m}{\hbar^2}\frac{a^2}{\pi^2}$
+2. $\frac{\hbar^2}{2m}\frac{\pi^2}{a^2}$
+3. $\frac{\hbar^2}{2m}\frac{a^2}{\pi^2}$
+4. $\frac{2m}{\hbar^2}\frac{\pi^2}{a^2}$",$\frac{\hbar^2}{2m}\frac{\pi^2}{a^2}$,L'un des ordres de grandeur à connaître absolument !,,Multiple choice,,

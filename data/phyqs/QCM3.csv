@@ -1,0 +1,53 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+Les grandeurs suivantes ont un sens physique,"1. aucune des trois propositions
+2. $\psi^*\psi$
+3. $\psi$
+4. $-i\hbar\nabla\psi$",$\psi^*\psi$,"La fonction d'onde et ses dérivées n'ont pas de sens physique, elles ne peuvent pas être mesurées.",,Multiple choice,,
+L'état d'une particule est décrit par une fonction d'onde $\psi$. Cet état peut être aussi décrit par les fonctions suivantes (il y a ici 2 réponses),"1. $i\frac{\sqrt{2}}{2}\psi$
+2. $\frac{\sqrt{2}}{2}\psi$
+3. $i\psi$
+4. $\frac{1}{\sqrt{3}}(2+i)\psi$
+5. aucune des cinq propositions
+6. $\frac{\sqrt{2}}{2}(1-i)\psi$","$i\psi$
+$\frac{\sqrt{2}}{2}(1-i)\psi$","La fonction d'onde qui décrit l'état d'une particule doit impérativement être normée ; elle est définie à un facteur de phase près : $\int \psi^*\psi\,\mathrm{d}^3r = 1$ ; $e^{i\theta}\psi$.",,Multiple select,,
+"Une particule est dans un état décrit par la fonction $\psi(\mathbf{r},t)$ ; les densités de probabilité et de courant de probabilité vérifient les relations suivantes (il y a ici 3 réponses) :","1. $\rho = \psi^*\psi$
+2. $\mathbf{j} = \operatorname{Re}[-i\hbar\psi^*\nabla\psi]/m$
+3. $\operatorname{div}\mathbf{j} + \partial_t\rho = 0$
+4. $\mathbf{j} = \operatorname{Re}[-i\hbar\psi^*\nabla\psi]$","$\rho = \psi^*\psi$
+$\mathbf{j} = \operatorname{Re}[-i\hbar\psi^*\nabla\psi]/m$
+$\operatorname{div}\mathbf{j} + \partial_t\rho = 0$","L'équation de conservation locale doit être vérifiée. La seule ambiguïté concerne l'expression de $\mathbf{j}$. Pour cela, il suffit de se rappeler que l'équation de conservation découle de l'équation de Schrödinger et, par conséquent, la masse doit apparaître.",,Multiple select,,
+La quantité $\hbar\psi^*\partial_t\psi$ est homogène à,"1. $\mathrm{J\cdot s^{-1}\cdot m^{-3/2}}$
+2. $\mathrm{J\cdot m^{-3}}$
+3. $\mathrm{J}$
+4. $\mathrm{J\cdot m^{-3/2}}$
+5. $\mathrm{J\cdot s^{-1}}$
+6. $\mathrm{J\cdot s^{-1}\cdot m^{-3}}$",$\mathrm{J\cdot m^{-3}}$,"D'après l'équation de Schrödinger, $\hbar\psi^*\partial_t\psi$ est homogène à $\psi^*V\psi$. $V$ et $\psi^*\psi$ sont respectivement homogènes à des joules ($\mathrm{J}$) et des $\mathrm{m^{-3}}$.",,Multiple choice,,
+La quantité $\hbar\psi^*\nabla\psi/m$ est homogène à,"1. $\mathrm{m\cdot s^{-1}}$
+2. $\mathrm{m^{-3}\cdot s}$
+3. $\mathrm{m^{-2}\cdot s^{-1}}$
+4. $\mathrm{J\cdot s\cdot kg^{-1}}$
+5. $\mathrm{J\cdot s\cdot kg^{-1}\cdot m^{-2}}$",$\mathrm{m^{-2}\cdot s^{-1}}$,"Deux méthodes : 1) partir de l'expression de la quantité de mouvement moyenne $\langle p\rangle = \int \psi^*(-i\hbar\nabla\psi)\,\mathrm{d}^3r$ pour déduire que $\psi^*(-i\hbar\nabla\psi)$ est homogène à une quantité de mouvement par unité de volume. Divisée par la masse $m$, on obtient une vitesse par unité de volume ($\mathrm{m\cdot s^{-1}\cdot m^{-3}} = \mathrm{m^{-2}\cdot s^{-1}}$). 2) $\hbar$ en $\mathrm{J\cdot s}$, $\psi^*\psi$ en $\mathrm{m^{-3}}$, $\nabla$ en $\mathrm{m^{-1}}$, $m$ en $\mathrm{kg}$, et $\mathrm{J} \equiv \mathrm{kg\cdot m^2\cdot s^{-2}}$.",,Multiple choice,,
+La quantité $\frac{\hbar^2}{2m}\psi^*\nabla^2\psi$ est homogène à,"1. $\mathrm{J\cdot m^{-3}}$
+2. $\mathrm{J\cdot s^{-1}\cdot m^{-3}}$
+3. $\mathrm{J\cdot m^{-3/2}}$
+4. $\mathrm{J\cdot s^{-1}\cdot m^{-3/2}}$
+5. $\mathrm{J}$
+6. $\mathrm{J\cdot s^{-1}}$",$\mathrm{J\cdot m^{-3}}$,"Idem, utiliser l'équation de Schrödinger pour trouver l'unité !",,Multiple choice,,
+"En une dimension, la position moyenne d'une particule dont l'état est représenté par la fonction d'onde $\psi(x) = A\,e^{-x^2/a^2}$ est donnée par l'expression suivante","1. $\int x\psi\,\mathrm{d}x$
+2. aucune de ces quatre propositions
+3. $\int \psi^* x\psi\,\mathrm{d}x$
+4. $\frac{\int \psi^* x\psi\,\mathrm{d}x}{\int \psi^*\psi\,\mathrm{d}x}$
+5. $\frac{\int x\psi\,\mathrm{d}x}{\int \psi\,\mathrm{d}x}$","$\frac{\int \psi^* x\psi\,\mathrm{d}x}{\int \psi^*\psi\,\mathrm{d}x}$","La moyenne d'une observable $a$ est toujours calculée à l'aide de l'opérateur hermitien $\hat{A}$ associé à l'observable : $\langle a\rangle = \int \psi^*(\hat{A}\psi)\,\mathrm{d}^3r$ lorsque $\psi$ est normée (et divisée par $\int \psi^*\psi\,\mathrm{d}x$ sinon).",,Multiple choice,,
+"En une dimension, la quantité de mouvement moyenne d'une particule dont l'état est représenté par la fonction d'onde $\psi(x) = A/\sqrt{1+x^2}$ est donnée par l'expression suivante :","1. aucune de ces quatre propositions
+2. $m\int \psi(\mathrm{d}x/\mathrm{d}t)\psi^*\,\mathrm{d}x$
+3. $m\frac{\int \psi^*\frac{\mathrm{d}x}{\mathrm{d}t}\psi\,\mathrm{d}x}{\int \psi^*\psi\,\mathrm{d}x}$
+4. $-i\hbar\int \psi^*\partial_x\psi\,\mathrm{d}x$
+5. $-i\hbar\frac{\int \psi^*\partial_x\psi\,\mathrm{d}x}{\int \psi^*\psi\,\mathrm{d}x}$","$-i\hbar\frac{\int \psi^*\partial_x\psi\,\mathrm{d}x}{\int \psi^*\psi\,\mathrm{d}x}$","L'opérateur impulsion en 1D est $\hat{p}_x = -i\hbar\partial_x$. Comme la fonction d'onde n'est pas supposée normée, on divise par $\int \psi^*\psi\,\mathrm{d}x$.",,Multiple choice,,
+L'expression de l'opérateur Hamiltonien est,"1. aucune de ces trois propositions
+2. $-\frac{\hbar^2}{2m}\Delta$
+3. $-\frac{\hbar^2}{2m}\Delta + V$
+4. $i\hbar\partial_t$",$-\frac{\hbar^2}{2m}\Delta + V$,L'opérateur Hamiltonien correspond à l'énergie mécanique totale : énergie cinétique ($-\frac{\hbar^2}{2m}\Delta$) plus énergie potentielle ($V$).,,Multiple choice,,
+La fonction d'onde représentant l'état d'une particule,"1. peut être discontinue
+2. est toujours continue",est toujours continue,La fonction d'onde d'une particule doit toujours être continue partout dans l'espace (même en présence d'un saut infini de potentiel).,,Multiple choice,,
+Les dérivées premières (composantes du gradient) d'une fonction d'onde représentant l'état d'une particule,"1. peuvent être discontinues
+2. sont toujours continues",peuvent être discontinues,Les dérivées premières de la fonction d'onde peuvent présenter une discontinuité aux points où le potentiel subit une discontinuité infinie (par exemple aux parois d'un puits de potentiel infini).,,Multiple choice,,
