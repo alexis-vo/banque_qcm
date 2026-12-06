@@ -12,6 +12,7 @@
       "nom": "Physique Quantique et Statistique",
       "dossier": "phyqs",
       "chapitres": [
+        {"titre": "CC1", "fichier": "CC1.csv"},
         {"titre": "QCM1 - Dualité", "fichier": "QCM1.csv"},
         {"titre": "QCM2 - Schrodinger", "fichier": "QCM2.csv"},
         {"titre": "QCM3 - Fonction d'onde", "fichier": "QCM3.csv"},
