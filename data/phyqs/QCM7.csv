@@ -1,0 +1,30 @@
+Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+"Le commutateur $[L_z, L_y]$ est égal à / The commutator $[L_z, L_y]$ is equal to","1. $-i\hbar L_x$
+2. $i\hbar L_x$
+3. 0",$-i\hbar L_x$,"Se rappeler la relation vectorielle générale de l'opérateur moment cinétique (orbital ou spin) $\hat{\mathbf{L}} \times \hat{\mathbf{L}} = i\hbar\hat{\mathbf{L}}$, ce qui revient à écrire $[\hat{L}_x, \hat{L}_y] = i\hbar\,\hat{L}_z$ et obtenir les deux autres relations par rotation directe en passant de l'ordre $xyz$ à $yzx$ puis à $zxy$ Recall the general vector relation of the angular momentum operator (orbital or spin) $\hat{\mathbf{L}} \times \hat{\mathbf{L}} = i\hbar\hat{\mathbf{L}}$, which can be written as $[\hat{L}_x, \hat{L}_y] = i\hbar\hat{L}_z$ and obtain the other two relations by direct rotation, changing the order from $xyz$ to $yzx$ and then to $zxy$.",,Multiple choice,,
+"$\langle\psi|\hat{L}_z|\psi\rangle$ peut prendre l'une des valeurs suivantes :
+A particle is in a state described by the wave function $\psi(\mathbf{r}) = f(r), Y(\theta, \varphi)$ such that $\hat{\mathbf{L}}^2 \left|\psi\right\rangle = 12\hbar^2 \left|\psi\right\rangle$. The expectation value $\langle\psi|\hat{L}_z|\psi\rangle$ can take one of the following values:","1. 0
+2. $-3\hbar$
+3. $12\hbar$
+4. $-4\hbar$
+5. $6\hbar$
+6. $2\hbar$
+7. $8\hbar$","0
+$-3\hbar$
+$2\hbar$","Rappeler les valeurs propres de $\hat{\mathbf{L}}^2$, pour trouver $\ell$, ainsi que les valeurs propres de $\hat{L}_z$ à l'aide du nombre quantique $m_\ell$. Recall the eigenvalues of $\hat{\mathbf{L}}^2$ to find $\ell$, as well as the eigenvalues of $\hat{L}_z$ using the quantum number $m_\ell$.
+Rappeler les valeurs propres de $\hat{\mathbf{L}}^2$, pour trouver $\ell$, ainsi que les valeurs propres de $\hat{L}_z$ à l'aide du nombre quantique $m_\ell$. Recall the eigenvalues of $\hat{\mathbf{L}}^2$ to find $\ell$, as well as the eigenvalues of $\hat{L}_z$ using the quantum number $m_\ell$.
+Rappeler les valeurs propres de $\hat{\mathbf{L}}^2$, pour trouver $\ell$, ainsi que les valeurs propres de $\hat{L}_z$ à l'aide du nombre quantique $m_\ell$. Recall the eigenvalues of $\hat{\mathbf{L}}^2$ to find $\ell$, as well as the eigenvalues of $\hat{L}_z$ using the quantum number $m_\ell$.",,Multiple select,,
+"Une particule en une dimension est soumise à un potentiel $V(x)$.
+Lorsque la particule occupe un état stationnaire lié, la moyenne $\langle x\rangle$/ When the particle occupies a bound stationary state, the expectation value $\langle x\rangle$","1. est nulle / is zero.
+2. est constante au cours du temps / est constante au cours du temps
+3. aucune de ces propositions / None of these options
+4. oscille au cours du temps / oscillates over time.",est constante au cours du temps / est constante au cours du temps,The probability density is time independent for a stationary state,,Multiple choice,,
+"Une particule en une dimension est soumise à un potentiel $V(x)$.
+Lorsque la particule occupe un état stationnaire lié, la moyenne $\langle p\rangle$/ When the particle occupies a bound stationary state, the expectation value $\langle p\rangle$","1. oscille au cours du temps / oscillates over time.
+2. est constante au cours du temps / est constante au cours du temps
+3. est nulle / is zero.",est nulle / is zero.,"The particle is bound, it cannot escape the well. The probability density is time independent for a stationary state. $\langle x\rangle$ is thus time independant and $\langle p\rangle = m\,\mathrm{d}\langle x\rangle/\mathrm{d}t = 0$.",,Multiple choice,,
+"Une particule en une dimension est soumise à un potentiel $V(x)$.
+Lorsque la particule occupe un état $\psi(\mathbf{r}, t)$ quelconque, le théorème d'Ehrenfest permet d'établir l'équation du mouvement suivante
+When the particle occupies an arbitrary state $\psi(\mathbf{r}, t)$, Ehrenfest's theorem allows us to establish the following equation of motion","1. $m\frac{\mathrm{d}\langle p\rangle}{\mathrm{d}t} = -\frac{\mathrm{d}\langle V\rangle}{\mathrm{d}x}$
+2. $m\frac{\mathrm{d}\langle p\rangle}{\mathrm{d}t} = 0$
+3. $m\frac{\mathrm{d}\langle p\rangle}{\mathrm{d}t} = -\langle \frac{\mathrm{d}V}{\mathrm{d}x} \rangle$",$m\frac{\mathrm{d}\langle p\rangle}{\mathrm{d}t} = -\langle \frac{\mathrm{d}V}{\mathrm{d}x} \rangle$,"Une moyenne est une intégrale sur tout l'espace, donc $\langle V\rangle$ ne dépend plus que du temps ! / An expectation value is an integral over all space, so $\langle V\rangle$ depends only on time!",,Multiple choice,,

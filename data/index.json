@@ -17,7 +17,10 @@
         {"titre": "QCM2 - Schrodinger", "fichier": "QCM2.csv"},
         {"titre": "QCM3 - Fonction d'onde", "fichier": "QCM3.csv"},
         {"titre": "QCM4 - Onde Schrodinger", "fichier": "QCM4.csv"},
-        {"titre": "QCM5 - Formalisme", "fichier": "QCM5.csv"}
+        {"titre": "QCM5 - Formalisme", "fichier": "QCM5.csv"},
+        {"titre": "QCM6 - Harmonique", "fichier": "QCM6.csv"},
+        {"titre": "QCM7 - Moment cinétique", "fichier": "QCM7.csv"},
+        {"titre": "QCM8 - Atome H", "fichier": "QCM8.csv"}
       ]
     },
     {

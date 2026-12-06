@@ -30,12 +30,12 @@ $p = h/\lambda$","Pour un photon, $E = h\nu = hc/\lambda$ et $p = E/c = h/\lambd
 5. $0,25\text{ eV}$
 6. $25\text{ eV}$","$25\text{ meV}$
 $\frac{1}{40}\text{ eV}$","À $T = 300\text{ K}$, $k_B T \approx \frac{1,38 \times 10^{-23} \times 300}{1,6 \times 10^{-19}} \approx 0,0258\text{ eV}$, soit environ $25\text{ meV}$ ou $\frac{1}{40}\text{ eV}$.",,Multiple select,,
-"Pour l'équivalence longueur d'onde d'un photon et énergie, on retiendra que l'énergie d'un photon de $1\text{ \AA}$ est égale à environ","1. $12,4\text{ keV}$
+"Pour l'équivalence longueur d'onde d'un photon et énergie, on retiendra que l'énergie d'un photon de $1 \mathring{A}$ est égale à environ","1. $12,4\text{ keV}$
 2. $12,4\text{ eV}$
-3. $12,4\text{ meV}$","$12,4\text{ keV}$","En utilisant $\lambda(\text{\AA}) = \frac{12,4}{E(\text{keV})}$, un photon de longueur d'onde $\lambda = 1\text{ \AA}$ possède une énergie $E \approx 12,4\text{ keV}$.",,Multiple choice,,
-"Pour l'équivalence longueur d'onde de de Broglie et énergie d'une particule de masse non nulle, on retiendra que la longueur d'onde de de Broglie d'un proton de $80\text{ meV}$ est de l'ordre de","1. $10\text{ \AA}$
-2. $100\text{ \AA}$
-3. $1\text{ \AA}$ (angström)",$1\text{ \AA}$ (angström),"Avec $\lambda = \frac{h}{\sqrt{2m_p E}}$ pour un proton ($m_p \approx 1,67 \times 10^{-27}\text{ kg}$) d'énergie $E = 80\text{ meV}$, on obtient $\lambda \approx 1,01 \times 10^{-10}\text{ m} \approx 1\text{ \AA}$.",,Multiple choice,,
+3. $12,4\text{ meV}$","$12,4\text{ keV}$","En utilisant $\lambda(\mathring{A}) = \frac{12,4}{E(\text{keV})}$, un photon de longueur d'onde $\lambda = 1\mathring{A}$ possède une énergie $E \approx 12,4\text{ keV}$.",,Multiple choice,,
+"Pour l'équivalence longueur d'onde de de Broglie et énergie d'une particule de masse non nulle, on retiendra que la longueur d'onde de de Broglie d'un proton de $80\text{ meV}$ est de l'ordre de","1. $10\mathring{A}$
+2. $100\mathring{A}$
+3. $1\mathring{A}$ (angström)",$1\mathring{A}$ (angström),"Avec $\lambda = \frac{h}{\sqrt{2m_p E}}$ pour un proton ($m_p \approx 1,67 \times 10^{-27}\text{ kg}$) d'énergie $E = 80\text{ meV}$, on obtient $\lambda \approx 1,01 \times 10^{-10}\text{ m} \approx 1\mathring{A}$.",,Multiple choice,,
 Qui a résolu le problème de la catastrophe ultraviolette ?,"1. Lord Rayleigh
 2. Wilhelm Wien
 3. Max Planck

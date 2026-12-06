@@ -1,0 +1,95 @@
+Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+"Fonction d'onde Gaussienne
+On rappelle les égalités suivantes (We recall the following equalities): $\int_{-\infty}^{+\infty} \frac{1}{\sigma\sqrt{2\pi}} \exp(-\frac{x^2}{2\sigma^2})dx = 1$; $\int_{-\infty}^{+\infty} \frac{x^2}{\sigma\sqrt{2\pi}} \exp(-\frac{x^2}{2\sigma^2})dx = \sigma^2$.
+La fonction d'onde d'une particule de masse $m$ en une dimension est (The wavefunction of a particle of mass $m$ in one dimension is) $\psi(x,t) = Ae^{-x^2/a^2}e^{-i\omega t}$
+1)","1. On ne peut pas connaître l'énergie car on ne connaît pas le hamiltonien (We cannot determine the energy because the Hamiltonian is not known.)
+2. Toutes les affirmations sont fausses (All statements are false.)
+3. La quantité de mouvement moyenne de la particule est égale à zéro (The expectation value of the particle's momentum is equal to zero.)
+4. La position moyenne de la particule est égale à zéro (The expectation value of the particle's position is equal to zero)
+5. L'énergie moyenne de la particule est égale à (The expectation value of the particle's energy is equal to) $\hbar\omega$","La quantité de mouvement moyenne de la particule est égale à zéro (The expectation value of the particle's momentum is equal to zero.)
+La position moyenne de la particule est égale à zéro (The expectation value of the particle's position is equal to zero)
+L'énergie moyenne de la particule est égale à (The expectation value of the particle's energy is equal to) $\hbar\omega$","ne pas oublier que la fonction d'onde est solution de l'équation de Schrödinger. Comme il y a séparation des variables $x$ et $t$, alors elle est fonction propre du Hamiltonien en identifiant $E/\hbar$ à $\omega$. Prendre en compte le fait que la probabilité de présence est symétrique (fonction paire). $\langle p\rangle = \int_{-\infty}^{+\infty} \psi^*(-i\hbar\,\partial\psi/\partial x)\mathrm{d}x$
+Do not forget that the wavefunction is a solution of the Schrödinger equation. Since the variables $x$ and $t$separate, it is therefore an eigenfunction of the Hamiltonian by identifying $E/\hbar$ with $\omega$.
+Take into account the fact that the probability density is symmetric (an even function).$\langle p\rangle = \int_{-\infty}^{+\infty} \psi^*(-i\hbar\,\partial\psi/\partial x)\mathrm{d}x$",,Multiple select,,
+"Fonction d'onde Gaussienne
+On rappelle les égalités suivantes (We recall the following equalities): $\int_{-\infty}^{+\infty} \frac{1}{\sigma\sqrt{2\pi}} \exp(-\frac{x^2}{2\sigma^2})dx = 1$; $\int_{-\infty}^{+\infty} \frac{x^2}{\sigma\sqrt{2\pi}} \exp(-\frac{x^2}{2\sigma^2})dx = \sigma^2$.
+La fonction d'onde d'une particule de masse $m$ en une dimension est (The wavefunction of a particle of mass $m$ in one dimension is) $\psi(x,t) = Ae^{-x^2/a^2}e^{-i\omega t}$
+2) Cette fonction d'onde est celle de l'état fondamental dans le cas d'un potentiel sous la forme (This wavefunction is that of the ground state in the case of a potential of the form)","1. Toutes les affirmations sont fausses (All statements are false).
+2. $\frac{1}{2}m\omega^2x^2 - \frac{1}{2}\hbar\omega$
+3. $\frac{1}{2}m\omega^2x^2$
+4. $\frac{1}{2}m\omega^2x^2 + \frac{1}{2}\hbar\omega$",$\frac{1}{2}m\omega^2x^2 + \frac{1}{2}\hbar\omega$,"Se rappeler que la fonction gaussienne représente l'état fondamental d'un potentiel harmonique. Se rappeler de l'énergie de l'état fondamental d'un O.H. tel que $V(x) = \frac{1}{2}m\omega^2x^2$ et chercher la constante qu'il faut ajouter pour trouver l'énergie, $\hbar\omega$, de la particule dans cet état.
+Recall that the Gaussian function represents the ground state of a harmonic potential. Remember the energy of the ground state of a harmonic oscillator, namely $V(x) = \frac{1}{2}m\omega^2x^2$, and determine the constant that must be added in order to obtain the energy, $\hbar\omega$, of the particle in this state.",,Multiple choice,,
+"Fonction d'onde Gaussienne
+On rappelle les égalités suivantes (We recall the following equalities): $\int_{-\infty}^{+\infty} \frac{1}{\sigma\sqrt{2\pi}} \exp(-\frac{x^2}{2\sigma^2})dx = 1$; $\int_{-\infty}^{+\infty} \frac{x^2}{\sigma\sqrt{2\pi}} \exp(-\frac{x^2}{2\sigma^2})dx = \sigma^2$.
+La fonction d'onde d'une particule de masse $m$ en une dimension est (The wavefunction of a particle of mass $m$ in one dimension is) $\psi(x,t) = Ae^{-x^2/a^2}e^{-i\omega t}$
+3) L'écart quadratique moyen de $x$, $\sigma_x$, est égal à ...
+The root-mean-square deviation of $x$, $\sigma_x$, is equal to ...","1. $a$
+2. $a/2$
+3. Toutes les réponses sont fausses (All statements are false).
+4. $2a$",$a/2$,"utiliser les intégrales fournies ou mémoriser que l'écart quadratique moyen d'une distribution Gaussienne sous la forme $\exp[-x^2/(2\sigma^2)]$ est justement $\sigma$. Il faut l'appliquer ici à $\psi^*\psi \propto \exp[-2x^2/a^2]$.
+Use the provided integrals, or remember that the root-mean-square deviation of a Gaussian distribution of the form $\exp[-x^2/(2\sigma^2)]$ is precisely $\sigma$. Apply this here to identify $\sigma$.",,Multiple choice,,
+"Fonction d'onde Gaussienne
+On rappelle les égalités suivantes (We recall the following equalities): $\int_{-\infty}^{+\infty} \frac{1}{\sigma\sqrt{2\pi}} \exp(-\frac{x^2}{2\sigma^2})dx = 1$; $\int_{-\infty}^{+\infty} \frac{x^2}{\sigma\sqrt{2\pi}} \exp(-\frac{x^2}{2\sigma^2})dx = \sigma^2$.
+La fonction d'onde d'une particule de masse $m$ en une dimension est (The wavefunction of a particle of mass $m$ in one dimension is) $\psi(x,t) = Ae^{-x^2/a^2}e^{-i\omega t}$
+4) L'écart quadratique moyen de $p$, $\sigma_p$, est égal à ...
+The root-mean-square deviation of $p$, $\sigma_p$, is equal to ...","1. $\hbar/(2a)$
+2. $\hbar/a$
+3. Toutes les réponses sont fausses (All statements are false).
+4. $2\hbar/a$",$\hbar/a$,"Utiliser les intégrales fournies ou le fait que la Gaussienne permet d'atteindre le minimum du produit (Use the provided integrals, or the fact that the Gaussian function saturates the minimum of the uncertainty product)$\sigma_x^0\sigma_p^0 = \hbar/2$.",,Multiple choice,,
+"Montrer que dans le cas d'une particule de masse $m$ dans un puits de potentiel harmonique $V(x) = 0,5m\omega^2x^2$, on peut trouver un état propre dont la fonction d'onde est $\Phi(x) = Ae^{-x^2/(4a^2)}$. Déterminer alors $a$ et l'énergie propre correspondante, $E_0$. Pourquoi cet état est-il forcément l'état fondamental dans ce cas ? Calculer l'énergie potentielle moyenne. En déduire l'énergie cinétique moyenne.
+Show that, for a particle of mass $m$ in a harmonic potential well $V(x) = 0,5m\omega^2x^2$, one can find an eigenstate whose wavefunction is $\Phi(x) = Ae^{-x^2/(4a^2)}$. Determine $a$ and the corresponding eigenenergy $E_0$. Why is this state necessarily the ground state in this case? Compute the mean kinetic energy.",,"$a = \sqrt{\hbar/(2m\omega)}$, $E_0 = \hbar\omega/2$, $\langle V\rangle = \langle T\rangle = \hbar\omega/4$","$\Phi(x)$ doit vérifier l'équation aux valeurs propres pour tout $x$ ! Elle est forcément l'état fondamental, car en 1D, la fonction d'onde de l'état fondamental ne s'annule pas, et tous les états sont non dégénérés.
+$\Phi(x)$ must satisfy the eigenvalue equation for all $x$. It is necessarily the ground state, because in one dimension the ground-state wavefunction never vanishes, and all states are non-degenerate.",,Short answer,,
+"Les opérateurs importants de l'O.H.
+$\sigma_x^0$ et $\sigma_p^0$ sont les écarts quadratiques moyens de $x$ et de $p$ pour létat fondamental de l'O.H.. L'opérateur annihilation est défini par $\hat{\mathrm{a}} = \frac{1}{2}\left(\frac{\hat{\mathrm{x}}}{\sigma_x^0} + i\,\frac{\hat{\mathrm{p}}}{\sigma_p^0}\right)$. L'opérateur Hamiltonien peut alors s'écrire sous la forme $\hat{\mathrm{H}} = \hbar\omega\left(\hat{\mathrm{N}} + \frac{1}{2}\right)$ où $\hat{\mathrm{N}} = \hat{\mathrm{a}}^\dagger\hat{\mathrm{a}}$. $|n\rangle$ est un état propre de $\hat{\mathrm{N}}$.
+$\sigma_x^0$ et $\sigma_p^0$ are the root-mean-square deviations of $x$ and $p$ for the ground state of the harmonic oscillator.
+The annihilation operator is defined by $\hat{\mathrm{a}} = \frac{1}{2}\left(\frac{\hat{\mathrm{x}}}{\sigma_x^0} + i\,\frac{\hat{\mathrm{p}}}{\sigma_p^0}\right)$. The Hamiltonian operator can then be written in the form $\hat{\mathrm{H}} = \hbar\omega\left(\hat{\mathrm{N}} + \frac{1}{2}\right)$ where $\hat{\mathrm{N}} = \hat{\mathrm{a}}^\dagger\hat{\mathrm{a}}$. $|n\rangle$ is an eigenstate of $\hat{\mathrm{N}}$.
+Les valeurs propres de $\hat{\mathrm{N}}$ appartiennent à (The eigenvalues of $\hat{\mathrm{N}}$ belong to) ...","1. $\mathbb{R}^+$
+2. ${\mathbb{R}^+}^*$
+3. $\mathbb{N}$
+4. $\mathbb{N}^*$",$\mathbb{N}$,,,Multiple choice,,
+"Les opérateurs importants de l'O.H.
+$\sigma_x^0$ et $\sigma_p^0$ sont les écarts quadratiques moyens de $x$ et de $p$ pour létat fondamental de l'O.H.. L'opérateur annihilation est défini par $\hat{\mathrm{a}} = \frac{1}{2}\left(\frac{\hat{\mathrm{x}}}{\sigma_x^0} + i\,\frac{\hat{\mathrm{p}}}{\sigma_p^0}\right)$. L'opérateur Hamiltonien peut alors s'écrire sous la forme $\hat{\mathrm{H}} = \hbar\omega\left(\hat{\mathrm{N}} + \frac{1}{2}\right)$ où $\hat{\mathrm{N}} = \hat{\mathrm{a}}^\dagger\hat{\mathrm{a}}$. $|n\rangle$ est un état propre de $\hat{\mathrm{N}}$.
+$\sigma_x^0$ et $\sigma_p^0$ are the root-mean-square deviations of $x$ and $p$ for the ground state of the harmonic oscillator.
+The annihilation operator is defined by $\hat{\mathrm{a}} = \frac{1}{2}\left(\frac{\hat{\mathrm{x}}}{\sigma_x^0} + i\,\frac{\hat{\mathrm{p}}}{\sigma_p^0}\right)$. The Hamiltonian operator can then be written in the form $\hat{\mathrm{H}} = \hbar\omega\left(\hat{\mathrm{N}} + \frac{1}{2}\right)$ where $\hat{\mathrm{N}} = \hat{\mathrm{a}}^\dagger\hat{\mathrm{a}}$. $|n\rangle$ is an eigenstate of $\hat{\mathrm{N}}$.
+$\hat{\mathrm{a}}\,|n\rangle =$","1. $\sqrt{n}\,|n+1\rangle$
+2. $\sqrt{n-1}\,|n-1\rangle$
+3. $\sqrt{n-1}\,|n+1\rangle$
+4. $\sqrt{n}\,|n-1\rangle$","$\sqrt{n}\,|n-1\rangle$",,,Multiple choice,,
+"Les opérateurs importants de l'O.H.
+$\sigma_x^0$ et $\sigma_p^0$ sont les écarts quadratiques moyens de $x$ et de $p$ pour létat fondamental de l'O.H.. L'opérateur annihilation est défini par $\hat{\mathrm{a}} = \frac{1}{2}\left(\frac{\hat{\mathrm{x}}}{\sigma_x^0} + i\,\frac{\hat{\mathrm{p}}}{\sigma_p^0}\right)$. L'opérateur Hamiltonien peut alors s'écrire sous la forme $\hat{\mathrm{H}} = \hbar\omega\left(\hat{\mathrm{N}} + \frac{1}{2}\right)$ où $\hat{\mathrm{N}} = \hat{\mathrm{a}}^\dagger\hat{\mathrm{a}}$. $|n\rangle$ est un état propre de $\hat{\mathrm{N}}$.
+$\sigma_x^0$ et $\sigma_p^0$ are the root-mean-square deviations of $x$ and $p$ for the ground state of the harmonic oscillator.
+The annihilation operator is defined by $\hat{\mathrm{a}} = \frac{1}{2}\left(\frac{\hat{\mathrm{x}}}{\sigma_x^0} + i\,\frac{\hat{\mathrm{p}}}{\sigma_p^0}\right)$. The Hamiltonian operator can then be written in the form $\hat{\mathrm{H}} = \hbar\omega\left(\hat{\mathrm{N}} + \frac{1}{2}\right)$ where $\hat{\mathrm{N}} = \hat{\mathrm{a}}^\dagger\hat{\mathrm{a}}$. $|n\rangle$ is an eigenstate of $\hat{\mathrm{N}}$.
+$\hat{\mathrm{a}}^\dagger\,|n\rangle =$","1. $\sqrt{n}\,|n+1\rangle$
+2. $\sqrt{n-1}\,|n-1\rangle$
+3. $\sqrt{n+1}\,|n+1\rangle$
+4. $\sqrt{n}\,|n-1\rangle$","$\sqrt{n+1}\,|n+1\rangle$",,,Multiple choice,,
+"Les opérateurs importants de l'O.H.
+$\sigma_x^0$ et $\sigma_p^0$ sont les écarts quadratiques moyens de $x$ et de $p$ pour létat fondamental de l'O.H.. L'opérateur annihilation est défini par $\hat{\mathrm{a}} = \frac{1}{2}\left(\frac{\hat{\mathrm{x}}}{\sigma_x^0} + i\,\frac{\hat{\mathrm{p}}}{\sigma_p^0}\right)$. L'opérateur Hamiltonien peut alors s'écrire sous la forme $\hat{\mathrm{H}} = \hbar\omega\left(\hat{\mathrm{N}} + \frac{1}{2}\right)$ où $\hat{\mathrm{N}} = \hat{\mathrm{a}}^\dagger\hat{\mathrm{a}}$. $|n\rangle$ est un état propre de $\hat{\mathrm{N}}$.
+$\sigma_x^0$ et $\sigma_p^0$ are the root-mean-square deviations of $x$ and $p$ for the ground state of the harmonic oscillator.
+The annihilation operator is defined by $\hat{\mathrm{a}} = \frac{1}{2}\left(\frac{\hat{\mathrm{x}}}{\sigma_x^0} + i\,\frac{\hat{\mathrm{p}}}{\sigma_p^0}\right)$. The Hamiltonian operator can then be written in the form $\hat{\mathrm{H}} = \hbar\omega\left(\hat{\mathrm{N}} + \frac{1}{2}\right)$ where $\hat{\mathrm{N}} = \hat{\mathrm{a}}^\dagger\hat{\mathrm{a}}$. $|n\rangle$ is an eigenstate of $\hat{\mathrm{N}}$.
+$\langle n|\,\hat{\mathrm{H}}\,|n\rangle$","1. 0
+2. $\hbar\omega(n-\frac{1}{2})$
+3. $\hbar\omega n$
+4. $\hbar\omega(n+\frac{1}{2})$",$\hbar\omega(n+\frac{1}{2})$,$|n\rangle$ est un vecteur propre du Hamiltonien (is an eigenvector of the Hamiltonian).,,Multiple choice,,
+"Les opérateurs importants de l'O.H.
+$\sigma_x^0$ et $\sigma_p^0$ sont les écarts quadratiques moyens de $x$ et de $p$ pour létat fondamental de l'O.H.. L'opérateur annihilation est défini par $\hat{\mathrm{a}} = \frac{1}{2}\left(\frac{\hat{\mathrm{x}}}{\sigma_x^0} + i\,\frac{\hat{\mathrm{p}}}{\sigma_p^0}\right)$. L'opérateur Hamiltonien peut alors s'écrire sous la forme $\hat{\mathrm{H}} = \hbar\omega\left(\hat{\mathrm{N}} + \frac{1}{2}\right)$ où $\hat{\mathrm{N}} = \hat{\mathrm{a}}^\dagger\hat{\mathrm{a}}$. $|n\rangle$ est un état propre de $\hat{\mathrm{N}}$.
+$\sigma_x^0$ et $\sigma_p^0$ are the root-mean-square deviations of $x$ and $p$ for the ground state of the harmonic oscillator.
+The annihilation operator is defined by $\hat{\mathrm{a}} = \frac{1}{2}\left(\frac{\hat{\mathrm{x}}}{\sigma_x^0} + i\,\frac{\hat{\mathrm{p}}}{\sigma_p^0}\right)$. The Hamiltonian operator can then be written in the form $\hat{\mathrm{H}} = \hbar\omega\left(\hat{\mathrm{N}} + \frac{1}{2}\right)$ where $\hat{\mathrm{N}} = \hat{\mathrm{a}}^\dagger\hat{\mathrm{a}}$. $|n\rangle$ is an eigenstate of $\hat{\mathrm{N}}$.
+$\langle n|\,\hat{\mathrm{H}}\,|n+1\rangle$","1. $\hbar\omega n$
+2. $\hbar\omega(n+\frac{3}{2})$
+3. 0",0,Les $|n\rangle$ forment une base orthonormée! (The $|n\rangle$vectors form an orthonormal basis),,Multiple choice,,
+"Les opérateurs importants de l'O.H.
+$\sigma_x^0$ et $\sigma_p^0$ sont les écarts quadratiques moyens de $x$ et de $p$ pour létat fondamental de l'O.H.. L'opérateur annihilation est défini par $\hat{\mathrm{a}} = \frac{1}{2}\left(\frac{\hat{\mathrm{x}}}{\sigma_x^0} + i\,\frac{\hat{\mathrm{p}}}{\sigma_p^0}\right)$. L'opérateur Hamiltonien peut alors s'écrire sous la forme $\hat{\mathrm{H}} = \hbar\omega\left(\hat{\mathrm{N}} + \frac{1}{2}\right)$ où $\hat{\mathrm{N}} = \hat{\mathrm{a}}^\dagger\hat{\mathrm{a}}$. $|n\rangle$ est un état propre de $\hat{\mathrm{N}}$.
+$\sigma_x^0$ et $\sigma_p^0$ are the root-mean-square deviations of $x$ and $p$ for the ground state of the harmonic oscillator.
+The annihilation operator is defined by $\hat{\mathrm{a}} = \frac{1}{2}\left(\frac{\hat{\mathrm{x}}}{\sigma_x^0} + i\,\frac{\hat{\mathrm{p}}}{\sigma_p^0}\right)$. The Hamiltonian operator can then be written in the form $\hat{\mathrm{H}} = \hbar\omega\left(\hat{\mathrm{N}} + \frac{1}{2}\right)$ where $\hat{\mathrm{N}} = \hat{\mathrm{a}}^\dagger\hat{\mathrm{a}}$. $|n\rangle$ is an eigenstate of $\hat{\mathrm{N}}$.
+$\langle n|\,\hat{\mathrm{x}}\,|n\rangle$","1. 0
+2. $\sigma_x^0(2n+1)$
+3. $\sigma_x^0(n+\frac{1}{2})$",0,En accord avec la symétrie du potentiel harmonique (In accordance with the symmetry of the harmonic potential),,Multiple choice,,
+"Les opérateurs importants de l'O.H.
+$\sigma_x^0$ et $\sigma_p^0$ sont les écarts quadratiques moyens de $x$ et de $p$ pour létat fondamental de l'O.H.. L'opérateur annihilation est défini par $\hat{\mathrm{a}} = \frac{1}{2}\left(\frac{\hat{\mathrm{x}}}{\sigma_x^0} + i\,\frac{\hat{\mathrm{p}}}{\sigma_p^0}\right)$. L'opérateur Hamiltonien peut alors s'écrire sous la forme $\hat{\mathrm{H}} = \hbar\omega\left(\hat{\mathrm{N}} + \frac{1}{2}\right)$ où $\hat{\mathrm{N}} = \hat{\mathrm{a}}^\dagger\hat{\mathrm{a}}$. $|n\rangle$ est un état propre de $\hat{\mathrm{N}}$.
+$\sigma_x^0$ et $\sigma_p^0$ are the root-mean-square deviations of $x$ and $p$ for the ground state of the harmonic oscillator.
+The annihilation operator is defined by $\hat{\mathrm{a}} = \frac{1}{2}\left(\frac{\hat{\mathrm{x}}}{\sigma_x^0} + i\,\frac{\hat{\mathrm{p}}}{\sigma_p^0}\right)$. The Hamiltonian operator can then be written in the form $\hat{\mathrm{H}} = \hbar\omega\left(\hat{\mathrm{N}} + \frac{1}{2}\right)$ where $\hat{\mathrm{N}} = \hat{\mathrm{a}}^\dagger\hat{\mathrm{a}}$. $|n\rangle$ is an eigenstate of $\hat{\mathrm{N}}$.
+$\langle n|\,\hat{\mathrm{x}}^2\,|n\rangle$","1. 0
+2. ${\sigma_x^0}^2(n+\frac{1}{2})$
+3. ${\sigma_x^0}^2(2n+1)$",${\sigma_x^0}^2(2n+1)$,"pour $n=0$ on retrouve ${\sigma_x^0}^2$. Exprimer $\hat{\mathrm{x}}$ à l'aide de $\hat{\mathrm{a}}$ et de son adjoint. Appliquer $\hat{\mathrm{x}}$ deux fois sur $|n\rangle$ ou utiliser la propriété $\langle n|\,\hat{A}^\dagger\hat{A}\,|n\rangle = ||\hat{A}\,|n\rangle\,||^2$ et le fait que $\hat{\mathrm{x}}$ est hermitien.
+For $n=0$, we recover ${\sigma_x^0}^2$. Express $\hat{\mathrm{x}}$ using $\hat{\mathrm{a}}$ and its adjoint. Apply $\hat{\mathrm{x}}$ twice on $|n\rangle$ , or use the property $\langle n|\,\hat{A}^\dagger\hat{A}\,|n\rangle = ||\hat{A}\,|n\rangle\,||^2$ and the fact that $\hat{\mathrm{x}}$ is Hermitian.",,Multiple choice,,

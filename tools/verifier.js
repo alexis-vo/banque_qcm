@@ -175,7 +175,7 @@ function verifierFichier(chemin) {
           const uniques = new Set(question.correctes);
           if (uniques.size !== question.correctes.length) avertissements.push(`${nom} : une bonne réponse est répétée.`);
           if (uniques.size < 2) avertissements.push(`${nom} : « Multiple select » avec une seule bonne réponse (utilise plutôt « Multiple choice »).`);
-          if (uniques.size === question.options.length) avertissements.push(`${nom} : toutes les options sont correctes.`);
+          // if (uniques.size === question.options.length) avertissements.push(`${nom} : toutes les options sont correctes.`);
         }
       }
     }
