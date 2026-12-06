@@ -48,7 +48,7 @@ $(c,d) \xrightarrow{\beta} (b,e)$","$(a,d) \xrightarrow{\alpha} (b,e)$ car $a \x
 6. $(c,e)$","$(a,e)$
 $(b,d)$
 $(c,e)$","On a le cycle $(a,e) \xrightarrow{\alpha} (b,d) \xrightarrow{\alpha} (c,e) \xrightarrow{\gamma} (a,e)$, sans aucune sortie vers $\{(a,d), (b,e), (c,d)\}$.",,Multiple select,,
-"Le chemin $(a,e) \xrightarrow{\alpha} (b,d) \xrightarrow{\alpha} (c,e)$ fait apparaître les lettres $a, b, c, d, e$. Combien d'états de $Q_1 \times Q_2$ a-t-il visités ?","1. 2
+"Soit $Q_1 = \{a, b, c\}$ et $Q_2 = \{d, e\}$ les ensembles d'états de deux automates $G_1$ et $G_2$. Dans leur parallélisation $G_1 \parallel G_2$, le chemin $(a,e) \xrightarrow{\alpha} (b,d) \xrightarrow{\alpha} (c,e)$ fait apparaître les lettres a, b, c, d, e. Combien d'états de $Q_1 \times Q_2$ a-t-il visités ?","1. 2
 2. 3
 3. 5
 4. 6",3,"Les états de $Q_1 \times Q_2$ sont des couples. Ce chemin visite $(a,e)$, $(b,d)$, $(c,e)$. Les couples $(a,d)$, $(b,e)$, $(c,d)$ ne sont jamais vus.",,Multiple choice,,
@@ -60,7 +60,7 @@ $(c,e)$","On a le cycle $(a,e) \xrightarrow{\alpha} (b,d) \xrightarrow{\alpha} (
 2. $p_1 \oplus p_2$ (ou exclusif)
 3. $p_1$ seul
 4. $p_2$ seul",$p_1 \oplus p_2$ (ou exclusif),"$\alpha$ et $\beta$ font basculer les deux parités à la fois, $\gamma$ n'en fait basculer aucune : $p_1 \oplus p_2$ est invariant, d'où les deux composantes.",,Multiple choice,,
-"Soient $G_1$ ($a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$) et $G_2$ ($d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$). Quelles modifications créeraient une transition entre les deux groupes de la parallélisation (il y a ici 3 réponses) ?","1. Ajouter la boucle $e \xrightarrow{\beta} e$ dans $G_2$
+"$G_1$ : $a \xrightarrow{\alpha} b$, $b \xrightarrow{\alpha} c$, $c \xrightarrow{\beta} b$, $c \xrightarrow{\gamma} a$ avec $\Sigma_1 = \{\alpha, \beta, \gamma\}$ ; $G_2$ : $d \xrightarrow{\alpha} e$, $d \xrightarrow{\beta} e$, $e \xrightarrow{\alpha} d$ avec $\Sigma_2 = \{\alpha, \beta\}$. Le graphe de $G_1 \parallel G_2$ se coupe en deux groupes sans transition entre eux : $C_0 = \{(a,d), (b,e), (c,d)\}$ et $C_1 = \{(a,e), (b,d), (c,e)\}$. Quelles modifications créeraient une transition entre $C_0$ et $C_1$ ?","1. Ajouter la boucle $e \xrightarrow{\beta} e$ dans $G_2$
 2. Remplacer $c \xrightarrow{\gamma} a$ par $c \xrightarrow{\gamma} b$
 3. Ajouter un événement $\delta$ privé à $G_2$ avec $d \xrightarrow{\delta} e$
 4. Ajouter la boucle $c \xrightarrow{\gamma} c$ dans $G_1$","Ajouter la boucle $e \xrightarrow{\beta} e$ dans $G_2$
@@ -119,7 +119,7 @@ Un cycle d'états est-il toujours un livelock ?,"1. Oui, par définition
 $(1,y)$
 $(2,x)$
 $(2,y)$","$a$ et $b$ sont privés : $(1,x) \xrightarrow{a} (2,x)$, $(1,x) \xrightarrow{b} (1,y)$, puis $ab$ ou $ba$ mène en $(2,y)$. $s$ (commun) ramène ensuite en $(1,x)$.",,Multiple select,,
-"Mêmes automates ($\Sigma_1 = \{a, s\}$, $\Sigma_2 = \{b, s\}$). Dans le produit synchrone strict depuis $(1,x)$, que peut-on atteindre ?","1. Les 4 états
+"$G_1$ : $1 \xrightarrow{a} 2$, $2 \xrightarrow{s} 1$ avec $\Sigma_1 = \{a, s\}$ ; $G_2$ : $x \xrightarrow{b} y$, $y \xrightarrow{s} x$ avec $\Sigma_2 = \{b, s\}$. Dans le produit synchrone strict $G_1 \times G_2$ depuis l'état $(1,x)$, que peut-on atteindre ?","1. Les 4 états
 2. Seulement $(1,x)$ : aucune transition n'en part
 3. $(1,x)$ et $(2,y)$
 4. $(2,x)$ et $(1,y)$","Seulement $(1,x)$ : aucune transition n'en part","Le produit strict ne garde que $s$, et $1$ n'a pas de $s$ : $(1,x)$ n'a aucune transition. La seule transition du produit est $(2,y) \xrightarrow{s} (1,x)$.",,Multiple choice,,

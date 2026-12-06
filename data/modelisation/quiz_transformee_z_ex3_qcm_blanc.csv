@@ -6,7 +6,7 @@ Quelle est la transformée en z de l'échelon unitaire $\mathbb{1}[k]$ ?,"1. $\d
 "Quelle est la transformée en z du signal causal $h[k] = a^k\,\mathbb{1}[k]$ ?","1. $\dfrac{1}{1-az^{-1}}$
 2. $\dfrac{1}{1-az}$
 3. $\dfrac{a}{z-a}$
-4. $\dfrac{z^{-1}}{1-az^{-1}}$",$\dfrac{1}{1-az^{-1}}$,$\sum_{k\geq0} a^k z^{-k} = \dfrac{1}{1-az^{-1}}$ pour $|z|>|a|$. C'est la réponse impulsionnelle de $H_1$.,Série géométrique de raison $az^{-1}$.,Multiple choice,,
+4. $\dfrac{z^{-1}}{1-az^{-1}}$","$\dfrac{1}{1-az^{-1}}$","$\sum_{k\geq0} a^k z^{-k} = \dfrac{1}{1-az^{-1}}$ pour $|z|>|a|$. C'est donc la réponse impulsionnelle du système de fonction de transfert $\dfrac{1}{1-az^{-1}}$.",Série géométrique de raison $az^{-1}$.,Multiple choice,,
 "Si $H(z)$ est la fonction de transfert d'un système au repos, quelle est la transformée en z de sa réponse indicielle ?","1. $H(z)\,(1-z^{-1})$
 2. $\dfrac{H(z)}{1-z^{-1}}$
 3. $H(z)\,z^{-1}$
@@ -25,7 +25,7 @@ $\dfrac{1}{1+0{,}5z^{-1}}$","Pôles : 0,9 (stable), 1,2 (instable), $\pm 0{,}5i$
 Quel est l'énoncé correct du théorème de la valeur finale en temps discret ?,"1. $\lim_{k\to\infty} x[k] = \lim_{z\to1} z\,X(z)$
 2. $\lim_{k\to\infty} x[k] = \lim_{z\to0} (1-z^{-1})X(z)$
 3. $\lim_{k\to\infty} x[k] = \lim_{z\to1} (1-z^{-1})X(z)$
-4. $\lim_{k\to\infty} x[k] = \lim_{z\to\infty} X(z)$",$\lim_{k\to\infty} x[k] = \lim_{z\to1} (1-z^{-1})X(z)$,"On multiplie par $(1-z^{-1})$ (ou $z-1$) puis on fait $z\to1$, à condition que $(1-z^{-1})X(z)$ n'ait que des pôles dans le disque unité. La proposition 1 est le piège de la question E. La proposition 4 est le théorème de la valeur initiale.",Le facteur sert à compenser le pôle en $z=1$ de l'échelon.,Multiple choice,,
+4. $\lim_{k\to\infty} x[k] = \lim_{z\to\infty} X(z)$",$\lim_{k\to\infty} x[k] = \lim_{z\to1} (1-z^{-1})X(z)$,"On multiplie par $(1-z^{-1})$ (ou $z-1$) puis on fait $z\to1$, à condition que $(1-z^{-1})X(z)$ n'ait que des pôles dans le disque unité. La proposition 1 est un piège classique : multiplier par $z$ ne compense pas le pôle en $z=1$, et la limite diverge. La proposition 4 est le théorème de la valeur initiale.",Le facteur sert à compenser le pôle en $z=1$ de l'échelon.,Multiple choice,,
 "Dans le théorème de la valeur finale en temps discret, par quel facteur multiplie-t-on $X(z)$ avant de faire tendre $z$ vers 1 ?",,1-z^-1,"On calcule $\lim_{z\to1}(1-z^{-1})X(z)$, ce qui est équivalent à $\lim_{z\to1}(z-1)X(z)$ puisque $z\to1$. Multiplier par $z$ est une erreur : la limite diverge si $X$ a un pôle en 1.",,Short answer,1-z^{-1}; z-1; 1-1/z; (z-1)/z,z tend vers 1; pôles dans le disque unité
 Quel est l'énoncé du théorème de la valeur initiale pour un signal causal $x[k]$ ?,"1. $x[0] = \lim_{z\to0} X(z)$
 2. $x[0] = \lim_{z\to1} X(z)$
@@ -70,7 +70,7 @@ Quel est le module des pôles de $4z^2 - 2z + 1$ ?,"1. $\tfrac14$
 Un système stable dont les pôles sont complexes conjugués a une réponse indicielle :,"1. Toujours monotone
 2. Pseudo-oscillante et amortie
 3. Oscillante non amortie
-4. Divergente",Pseudo-oscillante et amortie,"L'argument non nul des pôles crée une oscillation, et $|p|<1$ la fait s'amortir. C'est le cas de $H_3$.",,Multiple choice,,
+4. Divergente",Pseudo-oscillante et amortie,"L'argument non nul des pôles crée une oscillation, et $|p|<1$ la fait s'amortir. Exemple : les pôles de $4z^2-2z+1$ sont $\dfrac{1\pm i\sqrt3}{4}$, de module $\dfrac12$.",,Multiple choice,,
 Quelle est la valeur initiale $y[0]$ de la réponse indicielle de $H(z) = \dfrac{z+1}{2z-1}$ ?,"1. 0
 2. $\tfrac12$
 3. 1
@@ -88,4 +88,4 @@ Que vaut le gain statique $H_2(1)$ de $H_2(z) = \dfrac{1}{(1-\frac12 z^{-1})(1-\
 "Si $Y(z)$ a un pôle simple en $z=1$, que vaut $\lim_{z\to1} z\,Y(z)$ ?","1. La valeur finale de $y[k]$
 2. $y[0]$
 3. 0
-4. Elle diverge",Elle diverge,"Le facteur $z$ vaut 1 en $z=1$ et ne compense pas le pôle. C'est pour cela que la justification de la proposition E était fausse, même si la valeur 8/3 était juste.",,Multiple choice,,
+4. Elle diverge",Elle diverge,"Le facteur $z$ vaut 1 en $z=1$ et ne compense pas le pôle. : la limite diverge. Pour obtenir la valeur finale, il faut multiplier par $(1-z^{-1})$ et non par $z$.",,Multiple choice,,

@@ -70,7 +70,7 @@ Comment calcule-t-on le gain statique d'un système de fonction de transfert $H(
 2. $\lim_{p \to \infty} H(p)$
 3. $H(1)$
 4. $\lim_{p \to \infty} pH(p)$",$H(0)$,"En régime permanent, toutes les dérivées sont nulles, ce qui revient à prendre $p = 0$.","Dériver = multiplier par $p$. En régime permanent, que valent les dérivées ?",Multiple choice,,
-"Quel est le gain statique du système de l'exercice, $H(p) = \frac{p + 3}{(p + \beta)(p + 2)}$, pour $\beta \neq 0$ ?",,3/(2β),"$H(0) = \frac{3}{\beta \cdot 2} = \frac{3}{2\beta}$. La proposition F proposait $\frac{2}{3\beta}$, ce qui est faux.",Remplace $p$ par 0.,Short answer,"3/(2beta); 3/(2*β); 1,5/β; 1.5/β",H(0); 3/(2β)
+"Quel est le gain statique du système de fonction de transfert $H(p) = \frac{p + 3}{(p + \beta)(p + 2)}$, pour $\beta \neq 0$ ?",,3/(2β),"$H(0) = \frac{3}{\beta \cdot 2} = \frac{3}{2\beta}$.",Remplace $p$ par 0.,Short answer,"3/(2beta); 3/(2*β); 1,5/β; 1.5/β",H(0); 3/(2β)
 Soit $H(p) = \frac{2}{p + 4}$. Vers quelle valeur converge la réponse à un échelon unitaire ?,"1. 2
 2. 1/2
 3. 4
@@ -79,7 +79,7 @@ Soit $H(p) = \frac{2}{p + 4}$. Vers quelle valeur converge la réponse à un éc
 2. Si tous les pôles de $pY(p)$ ont une partie réelle strictement négative
 3. Si $x(0) = 0$
 4. Si $H(p)$ a autant de zéros que de pôles",Si tous les pôles de $pY(p)$ ont une partie réelle strictement négative,"Il faut que $y(t)$ converge. Sinon, le calcul donne un nombre qui n'a aucun sens.",,Multiple choice,,
-Pour quelles valeurs de $\beta$ la réponse indicielle du système de l'exercice converge-t-elle ?,"1. $\beta = -1$
+"Soit le système de fonction de transfert $H(p) = \frac{p + 3}{(p + \beta)(p + 2)}$, avec $\beta$ réel. Pour quelles valeurs de $\beta$ sa réponse indicielle converge-t-elle ?","1. $\beta = -1$
 2. $\beta = 0$
 3. $\beta = 1$
 4. $\beta = 5$","$\beta = 1$
@@ -92,7 +92,7 @@ Quelles sont les valeurs propres de $A = \begin{pmatrix}-1 & 5 \\ 0 & -4\end{pma
 2. $5$ et $0$
 3. $-1$ et $5$
 4. $1$ et $4$",$-1$ et $-4$,$A$ est triangulaire : ses valeurs propres sont ses termes diagonaux. Ce sont aussi les pôles de la fonction de transfert (sauf simplification).,Que remarques-tu sur la forme de $A$ ?,Multiple choice,,
-"Dans l'exercice, si $\beta = 3$, quels sont les pôles de $H(p)$ après simplification ?","1. $-3$ et $-2$
+"Soit $H(p) = \frac{p + 3}{(p + \beta)(p + 2)}$. Si $\beta = 3$, quels sont les pôles de $H(p)$ après simplification ?","1. $-3$ et $-2$
 2. $-2$ seulement
 3. $-3$ seulement
 4. Aucun",$-2$ seulement,$H(p) = \frac{p + 3}{(p + 3)(p + 2)} = \frac{1}{p + 2}$ : le pôle $-3$ se simplifie avec le zéro $-3$.,Compare le zéro et les pôles.,Multiple choice,,
@@ -100,11 +100,11 @@ Quelles sont les valeurs propres de $A = \begin{pmatrix}-1 & 5 \\ 0 & -4\end{pma
 2. $A\bar x = \bar u$
 3. $C\bar x = 0$
 4. $\bar x = B\bar u$",$A\bar x + B\bar u = 0$,"À l'équilibre, l'état ne varie plus : $\dot x = 0$, donc $A\bar x + B\bar u = 0$.","À l'équilibre, que vaut $\dot x$ ?",Multiple choice,,
-"Dans l'exercice avec $\beta = 0$ et $\bar u = 2$, combien le système a-t-il d'états d'équilibre ?","1. Aucun
+"Soit le système $\dot x = \begin{pmatrix}-\beta & 1 \\ 0 & -2\end{pmatrix} x + \begin{pmatrix}1 \\ 1\end{pmatrix} u$. Pour $\beta = 0$ et une entrée constante $\bar u = 2$, combien le système a-t-il d'états d'équilibre ?","1. Aucun
 2. Un seul
 3. Deux
 4. Une infinité",Aucun,"La première équation devient $0 \cdot \bar x_1 = \bar x_2 + \bar u = 3$, ce qui est impossible.",Écris les deux équations de $A\bar x + B\bar u = 0$.,Multiple choice,,
-"Dans l'exercice avec $\beta = 0$ et $\bar u = 0$, combien le système a-t-il d'états d'équilibre ?","1. Aucun
+"Soit le système $\dot x = \begin{pmatrix}-\beta & 1 \\ 0 & -2\end{pmatrix} x + \begin{pmatrix}1 \\ 1\end{pmatrix} u$. Pour $\beta = 0$ et une entrée constante $\bar u = 0$, combien le système a-t-il d'états d'équilibre ?","1. Aucun
 2. Un seul
 3. Deux
 4. Une infinité",Une infinité,"On obtient $\bar x_2 = 0$ et $0 \cdot \bar x_1 = 0$ : $\bar x_1$ est quelconque, donc il y a une infinité d'équilibres.",,Multiple choice,,

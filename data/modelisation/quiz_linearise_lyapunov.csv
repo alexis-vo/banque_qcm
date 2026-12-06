@@ -36,7 +36,7 @@ $\begin{pmatrix} -2 & 1 \\ 0 & -2 \end{pmatrix}$","(1) tr = −2, det = 5 : Hurw
 2. un nœud stable
 3. une selle
 4. un centre",une selle,"$\det A = \lambda_1 \lambda_2 < 0$ : deux valeurs propres réelles de signes opposés, donc une selle, instable.",,Multiple choice,,
-"Pour le pendule amorti, $f_2(\theta, \omega) = -\gamma \omega - \frac{g}{\ell} \sin\theta$. Que vaut $\frac{\partial f_2}{\partial \theta}$ ?","1. $-\frac{g}{\ell} \cos\theta$
+"Pour le pendule amorti mis sous forme d'état $x = (\theta, \omega)$, on a $f_2(\theta, \omega) = -\gamma \omega - \frac{g}{\ell} \sin\theta$. Que vaut $\frac{\partial f_2}{\partial \omega}$ ?","1. $-\frac{g}{\ell} \cos\theta$
 2. $\frac{g}{\ell} \cos\theta$
 3. $-\gamma$
 4. $-\frac{g}{\ell} \sin\theta$",$-\frac{g}{\ell} \cos\theta$,On dérive par rapport à θ en gardant ω constant : $-\gamma\omega$ donne 0 et $-\frac{g}{\ell}\sin\theta$ donne $-\frac{g}{\ell}\cos\theta$.,,Multiple choice,,
@@ -48,11 +48,11 @@ $\begin{pmatrix} -2 & 1 \\ 0 & -2 \end{pmatrix}$","(1) tr = −2, det = 5 : Hurw
 2. $\frac{\partial f_j}{\partial x_i}$
 3. $\frac{\partial^2 f}{\partial x_i \partial x_j}$
 4. $f_i(x_j)$",$\frac{\partial f_i}{\partial x_j}$,"Une ligne par équation, une colonne par variable.",,Multiple choice,,
-"Que vaut le déterminant de la jacobienne du pendule en $(\pi, 0)$ ?","1. $\frac{g}{\ell}$
+"Le pendule amorti s'écrit $\dot\theta = \omega,\ \dot\omega = -\gamma\omega - \frac{g}{\ell}\sin\theta$, de jacobienne $J(\theta,\omega) = \begin{pmatrix} 0 & 1 \\ -\frac{g}{\ell}\cos\theta & -\gamma \end{pmatrix}$. Que vaut $\det J(\pi, 0)$ ?","1. $\frac{g}{\ell}$
 2. $-\frac{g}{\ell}$
 3. $-\gamma$
 4. 0",$-\frac{g}{\ell}$,"$J(\pi,0) = \begin{pmatrix} 0 & 1 \\ \frac{g}{\ell} & -\gamma \end{pmatrix}$ car $\cos\pi = -1$, donc $\det = 0 \cdot (-\gamma) - 1 \cdot \frac{g}{\ell} = -\frac{g}{\ell}$.",,Multiple choice,,
-"Que peut-on dire de l'équilibre $(\pi, 0)$ du pendule amorti (position haute) (il y a ici 2 réponses) ?","1. Son déterminant est négatif
+"Le pendule amorti $\dot\theta = \omega,\ \dot\omega = -\gamma\omega - \frac{g}{\ell}\sin\theta$ ($ \gamma, g, \ell > 0 $) a pour jacobienne en $(\pi, 0)$ : $J = \begin{pmatrix} 0 & 1 \\ \frac{g}{\ell} & -\gamma \end{pmatrix}$. Que peut-on dire de cet équilibre (position haute) ?","1. Son déterminant est négatif
 2. C'est une selle
 3. C'est un foyer stable
 4. Il est asymptotiquement stable","Son déterminant est négatif
@@ -63,7 +63,7 @@ C'est une selle","$\det J(\pi,0) = -g/\ell < 0$ : selle, donc instable. Le pendu
 4. $(3,0)$","$(0,0)$
 $(1,1)$
 $(3,0)$","On vérifie que les deux seconds membres s'annulent. Pour $(2,1)$ : $2 \cdot (3 - 2 - 2) = -2 \neq 0$.",,Multiple select,,
-"Pour trouver les équilibres de $\dot x = x(3 - x - 2y),\ \dot y = y(2 - x - y)$, chaque équation donne deux possibilités. Combien de combinaisons faut-il examiner ?","1. $2$
+"On cherche les équilibres de $\dot x = x(3 - x - 2y),\ \dot y = y(2 - x - y)$. Chaque équation donne deux possibilités. Combien de combinaisons faut-il examiner ?","1. $2$
 2. $3$
 3. $4$
 4. $6$",$4$,Chaque équation est un produit nul (2 possibilités chacune) : $2 \times 2 = 4$ combinaisons.,,Multiple choice,,

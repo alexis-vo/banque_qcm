@@ -11,11 +11,11 @@
 2. $\dot V = f(t,x)^\top f(t,x)$
 3. $\dot V = \nabla V(x)^\top x$
 4. $\dot V = \partial V / \partial t$","$\dot V = \nabla V(x)^\top f(t,x)$",Par dérivation composée : $\dot V = \sum_i \frac{\partial V}{\partial x_i}\dot x_i = \nabla V^\top f$.,,Multiple choice,,
-"Pour $\beta = 0$ et $u = 0$, que vaut $\dot V$ le long des trajectoires ?","1. $-(x_1+x_2)^4 - x_2^2$
+"Soit le système $\dot x_1 = x_2-(x_1+x_2)^3+\beta\sin(t)(x_1+x_2)+u$, $\dot x_2=-x_2$, et $V(x_1,x_2) = \tfrac12 x_1^2 + x_1x_2 + x_2^2$. Pour $\beta = 0$ et $u = 0$, que vaut $\dot V$ le long des trajectoires ?","1. $-(x_1+x_2)^4 - x_2^2$
 2. $-(x_1+x_2)^4 + x_2^2$
 3. $-(x_1+x_2)^3 - x_2^2$
 4. $-(x_1+x_2)^4$",$-(x_1+x_2)^4 - x_2^2$,$\dot V = (x_1+x_2)[x_2 - (x_1+x_2)^3] - (x_1+2x_2)x_2 = -(x_1+x_2)^4 - x_2^2$ : les termes $x_1x_2$ se simplifient.,,Multiple choice,,
-"Pour $\beta = 0$, quelles propriétés $\dot V = -(x_1+x_2)^4 - x_2^2$ vérifie-t-elle (il y a ici 2 réponses) ?","1. Semi-définie négative
+"On considère $\dot V = -(x_1+x_2)^4 - x_2^2$, où $x=(x_1,x_2)\in\mathbb{R}^2$. Quelles propriétés $\dot V$ vérifie-t-elle ?","1. Semi-définie négative
 2. Définie négative
 3. Définie positive
 4. Indéfinie","Semi-définie négative
@@ -28,7 +28,7 @@ Que donne le développement de $\tfrac12(x_1+x_2)^2 + \tfrac12 x_1^2$ ?,"1. $\tf
 2. $x_1^2 + x_1x_2 + \tfrac12 x_2^2$
 3. $x_1^2 + 2x_1x_2 + x_2^2$
 4. $x_1^2 + \tfrac12 x_2^2$",$x_1^2 + x_1x_2 + \tfrac12 x_2^2$,$\tfrac12 x_1^2 + x_1x_2 + \tfrac12 x_2^2 + \tfrac12 x_1^2 = x_1^2 + x_1x_2 + \tfrac12 x_2^2 \neq V$.,,Multiple choice,,
-On écrit $V = x^\top P x$ avec $P = \begin{pmatrix} 1/2 & 1/2 \\ 1/2 & 1 \end{pmatrix}$. Que vaut $\det P$ ?,"1. $1/4$
+"Soit $V(x_1,x_2) = \tfrac12 x_1^2 + x_1x_2 + x_2^2$, que l'on écrit $V = x^\top P x$ avec $P = \begin{pmatrix} 1/2 & 1/2 \\ 1/2 & 1 \end{pmatrix}$. Que vaut $\det P$ ?","1. $1/4$
 2. $1/2$
 3. $3/4$
 4. $0$",$1/4$,"$\det P = \tfrac12 \cdot 1 - \tfrac12 \cdot \tfrac12 = \tfrac14 > 0$. Avec $\operatorname{tr} P > 0$, $P$ est définie positive.",,Multiple choice,,
@@ -46,7 +46,7 @@ Que signifie que $V$ est radialement non bornée ?,"1. $V(x) \to +\infty$ quand 
 2. $V$ n'est pas bornée sur un voisinage de 0
 3. $V(x) > 0$ pour tout $x \neq 0$
 4. $\dot V(x) \to -\infty$ quand $\|x\| \to +\infty$",$V(x) \to +\infty$ quand $\|x\| \to +\infty$,"Cette propriété garantit que les ensembles de niveau $\{V \le c\}$ sont bornés, ce qui permet de conclure globalement.",,Multiple choice,,
-"Pour $\beta = 0$ et $u = 0$, combien le système a-t-il de points d'équilibre ?","1. $0$
+"Soit le système $\dot x_1 = x_2-(x_1+x_2)^3+\beta\sin(t)(x_1+x_2)+u$, $\dot x_2=-x_2$. Pour $\beta = 0$ et $u = 0$, combien le système a-t-il de points d'équilibre ?","1. $0$
 2. $1$
 3. $2$
 4. Une infinité",$1$,"$\dot x_2 = 0 \Rightarrow x_2 = 0$, puis $\dot x_1 = -x_1^3 = 0 \Rightarrow x_1 = 0$. L'origine est l'unique équilibre.",,Multiple choice,,
@@ -54,7 +54,7 @@ Un système GAS peut-il avoir plusieurs points d'équilibre ?,"1. Oui, toujours
 2. Non, l'équilibre GAS est forcément unique
 3. Oui, si le système est non linéaire
 4. Oui, si les équilibres sont isolés","Non, l'équilibre GAS est forcément unique","Toutes les trajectoires convergent vers l'origine, y compris celles issues d'un autre équilibre, qui resteraient pourtant immobiles : contradiction.",,Multiple choice,,
-"Pour $\beta = 0$, quelle est la jacobienne $A = \frac{\partial f}{\partial x}(0)$ ?","1. $\begin{pmatrix} 0 & 1 \\ 0 & -1 \end{pmatrix}$
+"Soit le système $\dot x_1 = x_2-(x_1+x_2)^3+\beta\sin(t)(x_1+x_2)+u$, $\dot x_2=-x_2$. Pour $\beta = 0$ et $u = 0$, quelle est la jacobienne $A = \frac{\partial f}{\partial x}(0)$ ?","1. $\begin{pmatrix} 0 & 1 \\ 0 & -1 \end{pmatrix}$
 2. $\begin{pmatrix} -3 & -2 \\ 0 & -1 \end{pmatrix}$
 3. $\begin{pmatrix} 0 & 0 \\ 0 & -1 \end{pmatrix}$
 4. $\begin{pmatrix} 1 & 1 \\ 0 & -1 \end{pmatrix}$",$\begin{pmatrix} 0 & 1 \\ 0 & -1 \end{pmatrix}$,"$\partial f_1/\partial x_1 = -3(x_1+x_2)^2 \to 0$, $\partial f_1/\partial x_2 = 1 - 3(x_1+x_2)^2 \to 1$, et la seconde ligne vaut $(0,\,-1)$.",,Multiple choice,,
@@ -71,34 +71,27 @@ Quelles sont les valeurs propres de $A = \begin{pmatrix} 0 & 1 \\ 0 & -1 \end{pm
 2. Stabilité asymptotique locale
 3. Simple stabilité
 4. Rien",Stabilité asymptotique locale,"La méthode indirecte de Lyapunov donne uniquement des conclusions locales, jamais globales.",,Multiple choice,,
-"Pour $\beta = 0$, quel terme assure la convergence vers l'origine alors que le linéarisé ne le voit pas ?","1. $x_2$ dans $\dot x_1$
+"Soit le système $\dot x_1 = x_2-(x_1+x_2)^3$, $\dot x_2=-x_2$ (cas $\beta=0$, $u=0$). Son linéarisé en 0 a pour valeurs propres $\{0,-1\}$, mais $V = \tfrac12 x_1^2 + x_1x_2 + x_2^2$ donne $\dot V = -(x_1+x_2)^4 - x_2^2$. Quel terme assure la convergence vers l'origine alors que le linéarisé ne le voit pas ?","1. $x_2$ dans $\dot x_1$
 2. $-(x_1+x_2)^3$ dans $\dot x_1$
 3. $-x_2$ dans $\dot x_2$
 4. $u(t)$",$-(x_1+x_2)^3$ dans $\dot x_1$,"Le terme cubique disparaît dans la jacobienne à l'origine mais rend $\dot V$ strictement négative, via $-(x_1+x_2)^4$.",,Multiple choice,,
-"Dans le linéarisé tangent ($\beta$ quelconque), que vaut le coefficient $a_{12}(t)$ de $A(t)$ ?","1. 1
+"Soit le système $\dot x_1 = x_2-(x_1+x_2)^3+\beta\sin(t)(x_1+x_2)+u$, $\dot x_2=-x_2$, linéarisé autour de $(x,u)=(0,0)$ pour $\beta$ quelconque. Que vaut le coefficient $a_{12}(t)$ de la matrice $A(t)$ ?","1. 1
 2. $\beta\sin t$
 3. $1 + \beta\sin t$
 4. $1 - 3\beta$",$1 + \beta\sin t$,$\partial f_1/\partial x_2 = 1 - 3(x_1+x_2)^2 + \beta\sin t \to 1 + \beta\sin t$ à l'origine.,,Multiple choice,,
-"Dans le linéarisé tangent, quelle est la matrice $C$ associée à $y = (x_1+x_2)^2 + \beta x_2 + u$ ?","1. $(0 \ \ \beta)$
+"Soit la sortie $y = (x_1+x_2)^2 + \beta x_2 + u$ d'un système d'état $(x_1,x_2)$. On linéarise autour de $(x,u)=(0,0)$. Quelle est la matrice $C = \frac{\partial y}{\partial x}(0,0)$ ?","1. $(0 \ \ \beta)$
 2. $(2 \ \ 2+\beta)$
 3. $(1 \ \ \beta)$
 4. $(0 \ \ 0)$",$(0 \ \ \beta)$,$\partial h/\partial x_1 = 2(x_1+x_2) \to 0$ et $\partial h/\partial x_2 = 2(x_1+x_2) + \beta \to \beta$.,,Multiple choice,,
-"Dans le linéarisé tangent, que vaut $D = \partial h/\partial u$ ?","1. $0$
+"Soit la sortie $y = h(x,u) = (x_1+x_2)^2 + \beta x_2 + u$. Dans le linéarisé tangent autour de $(x,u)=(0,0)$, que vaut $D = \partial h/\partial u$ ?","1. $0$
 2. $1$
 3. $\beta$
 4. $2$",$1$,"La sortie contient $+u$, donc $\partial h/\partial u = 1$ : transmission directe.",,Multiple choice,,
-Pourquoi le linéarisé tangent est-il en général variant dans le temps ?,"1. Parce que $f$ dépend explicitement de $t$ via $\beta\sin t$
+"Soit le système $\dot x_1 = x_2-(x_1+x_2)^3+\beta\sin(t)(x_1+x_2)+u$, $\dot x_2=-x_2$, $y=(x_1+x_2)^2+\beta x_2+u$. Pourquoi son linéarisé tangent autour de l'origine est-il en général variant dans le temps ?","1. Parce que $f$ dépend explicitement de $t$ via $\beta\sin t$
 2. Parce que le système est non linéaire
 3. Parce que $u$ dépend du temps
 4. Parce que $V$ dépend du temps",Parce que $f$ dépend explicitement de $t$ via $\beta\sin t$,"La jacobienne hérite de la dépendance explicite en $t$. Pour $\beta = 0$, le linéarisé redevient invariant.",,Multiple choice,,
-"Pour $\beta \neq 0$ et $u = 0$, $\dot V$ est-elle négative pour tout $(t,x)$ ?","1. Oui, toujours
+"Soit le système $\dot x_1 = x_2-(x_1+x_2)^3+\beta\sin(t)(x_1+x_2)$, $\dot x_2=-x_2$ (avec $u=0$) et $V = \tfrac12 x_1^2 + x_1x_2 + x_2^2$, pour laquelle $\dot V = -(x_1+x_2)^4 - x_2^2 + \beta\sin(t)(x_1+x_2)^2$. Pour $\beta \neq 0$, $\dot V$ est-elle négative pour tout $(t,x)$ ?","1. Oui, toujours
 2. Non : avec $x_2 = 0$, $\sin t > 0$ et $x_1$ petit, $\dot V = -x_1^4 + \beta\sin t\, x_1^2$ peut être positive (pour $\beta > 0$)
 3. Oui, car $\sin t$ est borné
 4. Oui, dès que $|\beta| < 1$","Non : avec $x_2 = 0$, $\sin t > 0$ et $x_1$ petit, $\dot V = -x_1^4 + \beta\sin t\, x_1^2$ peut être positive (pour $\beta > 0$)","Près de l'origine, le terme quadratique $\beta\sin t\,(x_1+x_2)^2$ domine le terme d'ordre 4 et peut être positif.",,Multiple choice,,
-"Dans l'exercice 6, quelles affirmations étaient entièrement exactes (il y a ici 3 réponses) ?","1. A (expression de $\dot V$)
-2. B (unicité de l'équilibre)
-3. C (GAS par $V$ et par le linéarisé)
-4. E (matrices du linéarisé tangent)
-5. F (décomposition de $V$)","A (expression de $\dot V$)
-B (unicité de l'équilibre)
-E (matrices du linéarisé tangent)",C est fausse car la linéarisation est non concluante (valeur propre nulle) et ne donne jamais de conclusion globale. F est fausse car la décomposition proposée n'est pas égale à $V$.,,Multiple select,,

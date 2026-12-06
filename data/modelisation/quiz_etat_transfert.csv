@@ -7,7 +7,7 @@
 2. $1 \times 3$
 3. $3 \times 3$
 4. $2 \times 2$",$3 \times 3$,"$\dot x = Ax$ transforme un vecteur de taille 3 en un vecteur de taille 3, donc $A$ est $n \times n = 3 \times 3$.",,Multiple choice,,
-"Toujours avec 3 états, 1 entrée et 1 sortie : quelles tailles sont correctes (il y a ici 3 réponses) ?","1. $B$ est $3 \times 1$
+"Un système possède 3 variables d'état, 1 entrée et 1 sortie, et s'écrit $\dot x = Ax + Bu,\; y = Cx + Du$. Quelles tailles sont correctes ?","1. $B$ est $3 \times 1$
 2. $C$ est $1 \times 3$
 3. $D$ est $1 \times 1$
 4. $H(s)$ est $3 \times 3$","$B$ est $3 \times 1$

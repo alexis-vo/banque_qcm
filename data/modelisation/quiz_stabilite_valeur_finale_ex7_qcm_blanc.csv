@@ -41,7 +41,7 @@ Les pôles sont complexes conjugués","$H_2(0) = 1/2$ est un simple calcul, mais
 "Pour $P(z) = z^2 + a_1 z + a_0$, quelles conditions (critère de Jury) garantissent que les deux racines sont dans le disque unité ouvert ?","1. $a_0 > 0$ et $a_1 > 0$
 2. $|a_0| < 1$, $P(1) > 0$ et $P(-1) > 0$
 3. $P(0) = 0$
-4. $|a_1| < 1$ seulement","$|a_0| < 1$, $P(1) > 0$ et $P(-1) > 0$","Critère de Jury à l'ordre 2 : $|a_0| < 1$, $P(1) > 0$, $P(-1) > 0$. Pour $H_4$ : $|0{,}06| < 1$, $P(1) = 0{,}56$, $P(-1) = 1{,}56$. Pour $H_5$ : $P(1) = 0$, le critère échoue.",,Multiple choice,,
+4. $|a_1| < 1$ seulement","$|a_0| < 1$, $P(1) > 0$ et $P(-1) > 0$","Critère de Jury à l'ordre 2 : $|a_0| < 1$, $P(1) > 0$, $P(-1) > 0$. Exemple : pour $z^2 - 0{,}5z + 0{,}06$, on a $|0{,}06| < 1$, $P(1) = 0{,}56 > 0$ et $P(-1) = 1{,}56 > 0$ : stable. Pour $z^2 - 1{,}4z + 0{,}4$, $P(1) = 0$ : le critère échoue.","","Multiple choice","",""
 "Que vaut la limite de la réponse indicielle du système discret $H_4(z) = \dfrac{z+1}{z^2 - 0{,}5z + 0{,}06}$ ?","1. $\dfrac{1}{0{,}28}$
 2. $2$
 3. $0$
@@ -57,8 +57,8 @@ Les pôles sont complexes conjugués","$H_2(0) = 1/2$ est un simple calcul, mais
 Quelle suite a pour transformée en $z$ : $\dfrac{z}{(z-1)^2}$ ?,"1. $1$ (échelon)
 2. $n$ (rampe)
 3. $n^2$
-4. $a^n$",$n$ (rampe),$\mathcal{Z}\{n\} = \dfrac{z}{(z-1)^2}$. Un pôle double en $z = 1$ dans $Y(z)$ produit donc une croissance linéaire : c'est pourquoi la réponse indicielle de $H_5$ se comporte comme $5n$.,,Multiple choice,,
-"Pour une entrée échelon, la sortie du système $H_5$ se comporte asymptotiquement comme :","1. Une constante égale à $H_5(1)$
+4. $a^n$","$n$ (rampe)","$\mathcal{Z}\{n\} = \dfrac{z}{(z-1)^2}$. Un pôle double en $z = 1$ dans $Y(z)$ produit donc une croissance linéaire : par exemple, la réponse indicielle de $H(z) = \dfrac{z+2}{z^2 - 1{,}4z + 0{,}4}$ (pôle simple en 1, plus celui de l'échelon) se comporte comme $5n$.","","Multiple choice","",""
+"Pour une entrée échelon unité et des conditions initiales nulles, la sortie du système discret $H_5(z) = \dfrac{z+2}{z^2 - 1{,}4z + 0{,}4}$ se comporte asymptotiquement comme :","1. Une constante égale à $H_5(1)$
 2. $5n$
 3. 0
 4. Une oscillation bornée",$5n$,"$Y(z) = \dfrac{z(z+2)}{(z-1)^2(z-0{,}4)}$. Le terme dominant est $A\dfrac{z}{(z-1)^2}$ avec $A = \dfrac{z+2}{z-0{,}4}\Big|_{z=1} = \dfrac{3}{0{,}6} = 5$, donc $y[n] \sim 5n \to \infty$. Une entrée bornée donne une sortie non bornée.",,Multiple choice,,
