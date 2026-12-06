@@ -1,0 +1,74 @@
+Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+L'opérateur suivant est Hermitien : / The following operator is Hermitian:,"1. $\hat{p}_x \hat{y}$
+2. $\frac{\hat{x}}{a} + i \frac{\hat{p}_x}{b}$ ($a$ et $b$ étant réels positifs homogènes respectivement à une position et une quantité de mouvement) ($a$ and $b$ being positive real numbers, respectively homogeneous to a position and a quantity of motion.)
+3. $\hat{V} \hat{p}_x + \hat{p}_x \hat{V}$
+4. $\hat{y} \hat{p}_y$
+5. $\hat{V} \hat{p}_x$","$\hat{p}_x \hat{y}$
+$\hat{V} \hat{p}_x + \hat{p}_x \hat{V}$","$\hat{p}_x$ et $\hat{y}$ sont hermitiens et commutent ($[\hat{y}, \hat{p}_x] = 0$), donc $(\hat{p}_x \hat{y})^\dagger = \hat{y} \hat{p}_x = \hat{p}_x \hat{y}$ : le produit est hermitien.
+$(\hat{V} \hat{p}_x)^\dagger = \hat{p}_x \hat{V}$, donc la somme symétrisée $\hat{V} \hat{p}_x + \hat{p}_x \hat{V}$ est égale à son adjoint. En revanche $\hat{V} \hat{p}_x$ seul et $\hat{y} \hat{p}_y$ ne le sont pas (opérateurs qui ne commutent pas), et $(\frac{\hat{x}}{a} + i \frac{\hat{p}_x}{b})^\dagger = \frac{\hat{x}}{a} - i \frac{\hat{p}_x}{b}$.",,Multiple select,,
+"La longueur d'onde de de Broglie d'un atome d'hydrogène $^1\text{H}$ d'énergie cinétique $E_1 = 5\,\text{meV}$ est $\lambda_1 = 0{,}4\,\text{nm}$. Quelle est la longueur d'onde de de Broglie d'un atome d'hélium $^4\text{He}$ dont l'énergie cinétique est $E_2 = 5\,\text{meV}$ ?
+The de Broglie wavelength of a hydrogen atom $^1\text{H}$ with kinetic energy $E_1 = 5\,\text{meV}$ is $\lambda_1 = 0.4\,\text{nm}$. What is the de Broglie wavelength of a helium atom $^4\text{He}$ with kinetic energy $E_2 = 5\,\text{meV}$?","1. $1.6\,\text{nm}$
+2. $0.4\,\text{nm}$
+3. $0.1\,\text{nm}$
+4. Aucune de ces propositions / None of these proposals
+5. $0.8\,\text{nm}$",Aucune de ces propositions / None of these proposals,"$\lambda = \frac{h}{\sqrt{2mE}}$ : à énergie égale, $\lambda \propto 1/\sqrt{m}$. Avec $m_{\text{He}} \approx 4 m_{\text{H}}$, $\lambda_2 = \lambda_1/2 = 0.2\,\text{nm}$, valeur absente des propositions.",,Multiple choice,,
+"A $t = 0$, un oscillateur harmonique est dans l'état $|\Phi\rangle = A \left( |1\rangle + \sqrt{2} \, |2\rangle \right)$, où $|1\rangle$ et $|2\rangle$ sont les états stationnaires d'énergies respectives $E_1$ et $E_2$. Son état, $|\Psi(t)\rangle$, au cours du temps est donné par la relation suivante :
+At $t = 0$, a harmonic oscillator is in the state $|\Phi\rangle = A \left( |1\rangle + \sqrt{2} \, |2\rangle \right)$, where $|1\rangle$ and $|2\rangle$ are the stationary states with respective energies $E_1$ and $E_2$. Its state, $|\Psi(t)\rangle$, over time is given by the following relation:","1. $A \exp(i \frac{E_1 + 2E_2}{3\hbar} t) \left[ |1\rangle + \sqrt{2} \, |2\rangle \right]$
+2. $A \left[ \exp(-i \frac{E_1}{\hbar} t) \, |1\rangle + \sqrt{2} \exp(-i \frac{E_2}{\hbar} t) \, |2\rangle \right]$
+3. $A \left[ \exp(i \frac{E_1}{\hbar} t) \, |1\rangle + \sqrt{2} \exp(i \frac{E_2}{\hbar} t) \, |2\rangle \right]$
+4. Aucune de ces propositions / None of these options
+5. $A \exp(-i \frac{E_1 + 2E_2}{3\hbar} t) \left[ |1\rangle + \sqrt{2} \, |2\rangle \right]$","$A \left[ \exp(-i \frac{E_1}{\hbar} t) \, |1\rangle + \sqrt{2} \exp(-i \frac{E_2}{\hbar} t) \, |2\rangle \right]$","Chaque état stationnaire $|n\rangle$ évolue avec sa propre phase $\exp(-i E_n t/\hbar)$ (signe moins, d'après l'équation de Schrödinger). Une phase globale commune n'est pas correcte car $E_1 \neq E_2$.",,Multiple choice,,
+"[Figure : $V(x) = +\infty$ pour $x < 0$, $V(x) = 0$ pour $0 < x < a$, $V(x) = V_0$ pour $a < x < b$, $V(x) = +\infty$ pour $x > b$]
+Une particule de masse $m$ est contrainte à se déplacer en une dimension. La courbe de l'énergie potentielle $V(x)$ est donnée sur la figure ci-dessus. La dérivée, $\Phi'(x)$, de la fonction d'onde d'un état propre
+A particle of mass $m$ is constrained to move in one dimension. The potential energy curve $V(x)$ is given in the figure above. The derivative, $\Phi'(x)$, of the wave function of an eigenstate","1. est toujours égale à zéro en $x = 0^+$ / is always equal to zero at $x = 0^+$
+2. est discontinue en $x = a$ / is discontinuous at $x = a$
+3. est continue en $x = b$ / is continuous at $x = b$
+4. est non nulle en $x = 0^+$ / is non-zero at $x = 0^+$
+5. est discontinue en $x = b$ / is discontinuous at $x = b$
+6. est continue en $x = a$ / is continuous at $x = a$","est non nulle en $x = 0^+$ / is non-zero at $x = 0^+$
+est discontinue en $x = b$ / is discontinuous at $x = b$
+est continue en $x = a$ / is continuous at $x = a$","En $x = 0$ (mur infini), $\Phi(0) = 0$ ; si on avait aussi $\Phi'(0^+) = 0$, l'équation de Schrödinger (d'ordre 2) imposerait $\Phi \equiv 0$. Donc $\Phi'(0^+) \neq 0$.
+En $x = b$ (mur infini), $\Phi = 0$ pour $x > b$ donc $\Phi'(b^+) = 0$, alors que $\Phi'(b^-) \neq 0$ : la dérivée est discontinue.
+En $x = a$, la marche de potentiel est finie : $\Phi$ et $\Phi'$ sont continues.",,Multiple select,,
+"En une dimension, l'énergie cinétique moyenne d'une particule dont l'état est représenté par la fonction d'onde $\phi(x) = A/\sqrt{a^2 + x^2}$, ($a > 0$) est donnée par l'expression suivante :
+In one dimension, the average kinetic energy of a particle whose state is represented by the wave function $\phi(x) = A/\sqrt{a^2 + x^2}$, ($a > 0$) is given by the following expression:","1. $\frac{1}{2m} \frac{\int |\hat{p}\phi|^2 \, dx}{\int \phi^* \phi \, dx}$
+2. Aucune de ces propositions / none of these propositions
+3. $\frac{\hbar^2 k^2}{2m}$, $k$ est le vecteur d'onde de la particule / $k$ is the wave vector of the particle
+4. $\frac{\hbar^2}{2m} \frac{\int \phi^* \partial_x^2 \phi \, dx}{\int \phi^* \phi \, dx}$
+5. $\frac{m}{2} \frac{\int \phi^* \, (dx/dt)^2 \phi \, dx}{\int \phi^* \, \phi dx}$
+6. $\frac{m}{2} \frac{\int \phi^* \, (dx/dt)^2 \phi \, dx}{\int \phi^* \phi \, dx}$","$\frac{1}{2m} \frac{\int |\hat{p}\phi|^2 \, dx}{\int \phi^* \phi \, dx}$","$\langle T \rangle = \frac{\langle \hat{p}^2 \rangle}{2m}$ et, $\hat{p}$ étant hermitien, $\langle \phi | \hat{p}^2 | \phi \rangle = \int |\hat{p}\phi|^2 dx$. L'expression avec $\partial_x^2$ a le mauvais signe (il manque un $-$), $\phi$ n'est pas une onde plane (pas de $k$ unique) et $dx/dt$ n'est pas un opérateur quantique.",,Multiple choice,,
+"Si un photon d'énergie $E_1 = 5\ \text{eV}$ a une longueur d'onde $\lambda_1 = 248\ \text{nm}$, quelle serait la longueur d'onde d'un photon d'énergie $E_2 = 1.25\ \text{eV}$ ?
+If a photon of energy $E_1 = 5\ \text{eV}$ has a wavelength $\lambda_1 = 248\ \text{nm}$, what would be the wavelength of a photon of energy $E_2 = 1.25\,\text{eV}$?","1. $124\,\text{nm}$
+2. $992\,\text{nm}$
+3. $496\,\text{nm}$
+4. $62\,\text{nm}$
+5. Aucune de ces propositions / None of these proposals","$992\,\text{nm}$","Pour un photon $E = \frac{hc}{\lambda}$, donc $\lambda \propto 1/E$ : $E$ divisée par 4 donne $\lambda_2 = 4 \times 248 = 992\,\text{nm}$.",,Multiple choice,,
+"La longueur d'onde de de Broglie d'un électron ayant une énergie $E_1 = 15\,\text{meV}$ est $\lambda_1 = 10\,\text{nm}$. Quelle est la longueur d'onde de de Broglie d'un électron dont l'énergie est $E_2 = 60\,\text{meV}$ ? The de Broglie wavelength of an electron with energy $E_1 = 15\,\text{meV}$ is $\lambda_1 = 10\,\text{nm}$. What is the de Broglie wavelength of an electron with energy $E_2 = 60\,\text{meV}$?","1. $1.25\,\text{nm}$
+2. $2.5\,\text{nm}$
+3. Aucune de ces propositions / None of these proposals
+4. $40\,\text{nm}$
+5. $5\,\text{nm}$","$5\,\text{nm}$","Pour une particule massive non relativiste $\lambda = \frac{h}{\sqrt{2mE}} \propto 1/\sqrt{E}$ : $E$ multipliée par 4 donne $\lambda_2 = \lambda_1/2 = 5\,\text{nm}$.",,Multiple choice,,
+"Considérons un système quantique en deux dimensions : particule de masse $m$ dans un potentiel quelconque $V(x, y)$. Le commutateur $[\hat{x}, \hat{p}_y]$ est égal à
+Consider a two-dimensional quantum system: a particle of mass $m$ in an arbitrary potential $V(x, y)$. The commutator $[\hat{x}, \hat{p}_y]$ is equal to","1. $i\hbar \cdot$
+2. $-\hbar \cdot$
+3. $\hbar \cdot$
+4. $-i\hbar \cdot$
+5. Aucune de ces propositions / None of these options",Aucune de ces propositions / None of these options,"$\hat{x}$ et $\hat{p}_y$ agissent sur des degrés de liberté différents, donc ils commutent : $[\hat{x}, \hat{p}_y] = 0$ (seul $[\hat{x}, \hat{p}_x] = i\hbar$ est non nul).",,Multiple choice,,
+"Pour une particule en deux dimensions, les relations suivantes sont toujours vérifiées
+For a particle in two dimensions, the following relations are always verified","1. $\sigma_x \cdot \sigma_{p_x} \geq h$
+2. $\sigma_x \cdot \sigma_{p_x} \geq \hbar/2$
+3. $\sigma_x \cdot \sigma_{p_y} = 0$
+4. $\sigma_x \cdot \sigma_{p_y} \geq 0$
+5. $\sigma_x \cdot \sigma_{p_y} \geq \hbar/2$","$\sigma_x \cdot \sigma_{p_x} \geq \hbar/2$
+$\sigma_x \cdot \sigma_{p_y} \geq 0$","Relation d'incertitude de Heisenberg : $[\hat{x}, \hat{p}_x] = i\hbar$ donne $\sigma_x \sigma_{p_x} \geq \hbar/2$ (la borne $h$ est trop forte et pas toujours vérifiée).
+$[\hat{x}, \hat{p}_y] = 0$ : aucune borne inférieure non triviale, seulement $\sigma_x \sigma_{p_y} \geq 0$ (produit d'écarts-types). Il n'est pas nul en général.",,Multiple select,,
+"[Figure : $V(x) = +\infty$ pour $x < 0$, $V(x) = 0$ pour $0 < x < a$, $V(x) = V_0$ pour $a < x < b$, $V(x) = +\infty$ pour $x > b$]
+On considère une fonction d'onde d'un état stationnaire d'énergie $E > V_0$. Cocher les bonnes relations correspondant à la solution dans l'intervalle $[a\,;\,b]$ et compatibles avec les conditions aux limites. $\beta$ et $k$ étant des réels.
+Consider a wave function of a stationary state with energy $E > V_0$. Check the correct relations corresponding to the solution in the interval $[a\,;\,b]$, and are compatible with the boundary conditions. $\beta$ and $k$ being real numbers.","1. $E = \frac{\hbar^2}{2m} k^2$
+2. $A \left[ \exp(-\beta (x - b)) - \exp(\beta (x - b)) \right]$
+3. $E - V_0 = \frac{\hbar^2}{2m} k^2$
+4. $A \sin(k \, x)$
+5. $A \sin(k \, (x - b))$
+6. $E - V_0 = \frac{\hbar^2}{2m} \beta^2$","$E - V_0 = \frac{\hbar^2}{2m} k^2$
+$A \sin(k \, (x - b))$","Sur $[a\,;\,b]$, $V = V_0 < E$ : la solution est oscillante avec $E - V_0 = \frac{\hbar^2 k^2}{2m}$ ($k$ réel).
+Le mur infini en $x = b$ impose $\psi(b) = 0$, ce que vérifie $A \sin(k (x - b))$ (et non $A \sin(k x)$, qui s'annule en $0$, hors de l'intervalle). Les exponentielles réelles en $\beta$ correspondent au cas $E < V_0$.",,Multiple select,,
