@@ -38,6 +38,30 @@
         {"titre": "Automates produit parallélisation (Quizz blanc, ex5)", "fichier": "quiz_automates_produit_parallelisation_ex5_qcm_blanc.csv"},
         {"titre": "Stabilité valeur finale (Quizz blanc, ex7)", "fichier": "quiz_stabilite_valeur_finale_ex7_qcm_blanc.csv"}
       ]
+    },
+    {
+      "nom": "Réseaux & Sécurité",
+      "dossier": "reseaux",
+      "chapitres": [
+        { "titre": "Cours 1 - Architectures réseau, modèle OSI et protocoles", "fichier": "cours1.csv" },
+        { "titre": "Cours 2 - Couche liaison, Ethernet, Wi-Fi et commutation", "fichier": "cours2.csv" },
+        { "titre": "Cours 3 - Réseaux informatiques et protocoles TCP/IP", "fichier": "cours3.csv" },
+        { "titre": "QCM 24", "fichier": "quizz_24.csv" },
+        { "titre": "QCM 21", "fichier": "quizz_21.csv" },
+        { "titre": "QCM 20", "fichier": "quizz_20.csv" },
+        { "titre": "QCM 23", "fichier": "quizz_23.csv" }
+      ]
+    },
+    {
+      "nom": "Limites planétaires et biodiversités",
+      "dossier": "climat",
+      "chapitres": [
+        {"titre": "Concepts, Histoire et observation du climat", "fichier": "1_Concepts_Histoire_Observation_Climat.csv"},
+        {"titre": "Bilan radiatif & effet de serre", "fichier": "2_Physique_Bilan_Radiatif_Effet_Serre.csv"},
+        {"titre": "Astronomie, Cryosphère, Circulation océanique", "fichier": "3_Astronomie_Cryosphere_Circulation_Oceanique.csv"},
+        {"titre": "Paléoclimats & Histoire géologique", "fichier": "4_Paleoclimats_Histoire_Geologique.csv"},
+        {"titre": "Cycle carbone, chimie, océan", "fichier": "5_Cycle_Carbone_Chimie_Ocean_Limites_Planetaires.csv"}
+      ]
     }
   ]
 }

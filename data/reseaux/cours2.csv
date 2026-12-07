@@ -1,0 +1,66 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+Cochez les phrases vraies concernant les réseaux 802.11 :,"1. Dans un réseau 802.11 en mode infrastructure, la station doit obligatoirement émettre des trames de découverte (PROBE REQUEST).
+2. Dans un réseau 802.11, le destinataire peut s'assurer de l'absence d'erreurs de transmission dans une trame reçue en vérifiant son CRC.
+3. Le mode de contrôle d'accès au support CSMA/CD (détection de collision) est utilisé dans les réseaux 802.11.
+4. Dans un réseau 802.11, l'émetteur retransmet les données tant que le destinataire ne les a pas acquittées.","Dans un réseau 802.11, le destinataire peut s'assurer de l'absence d'erreurs de transmission dans une trame reçue en vérifiant son CRC.
+Dans un réseau 802.11, l'émetteur retransmet les données tant que le destinataire ne les a pas acquittées.",Les stations peuvent faire de l'écoute passive (Beacons) sans Probe Request (a faux). Le CRC permet de détecter les erreurs (b vrai). Le Wi-Fi utilise CSMA/CA et non CSMA/CD (c faux). L'acquittement (ACK) est obligatoire et déclenche une retransmission en cas d'absence (d vrai).,,Multiple select,,
+"Dans un réseau filaire Ethernet, quels sont les types d'équipement qui doivent mettre en oeuvre le protocole Ethernet ?","1. Les commutateurs.
+2. Les routeurs.
+3. Les postes de travail (PC).","Les commutateurs.
+Les routeurs.
+Les postes de travail (PC).","Tous ces équipements mettent en œuvre Ethernet : les commutateurs au niveau 2, les routeurs via leurs interfaces physiques connectées au réseau local, et les postes de travail via leurs cartes réseau.",,Multiple select,,
+Dans quel cas un routeur transfèrera-t-il une trame de niveau 2 sans modification d'un réseau au réseau voisin ?,"1. En aucun cas.
+2. Si l'émetteur et le destinataire sont sur le même réseau.
+3. Si l'adresse MAC de destination est l'adresse de diffusion (FF:FF:FF:FF:FF:FF).
+4. Si la trame provient d'un autre routeur.
+5. Si la trame encapsule un datagramme IP destiné à un réseau distant.",En aucun cas.,Un routeur termine systématiquement la couche 2 : il désencapsule le paquet IP et crée une toute nouvelle trame pour le réseau suivant. Il ne transfère jamais une trame de niveau 2 telle quelle.,,Multiple choice,,
+Cochez les phrases correctes concernant les adresses MAC :,"1. Pour envoyer un paquet à une machine B sur un réseau distant, la source A doit obtenir l'adresse MAC de B via ARP.
+2. Une adresse MAC peut identifier un groupe de multi-diffusion.
+3. En Ethernet, l'adresse MAC du destinataire est transmise avant celle de la source.
+4. Les trois premiers octets d'une adresse MAC correspondent toujours au code unique (OUI) d'un fabricant.
+5. Un adaptateur Ethernet ou Wi-Fi n'a qu'une seule adresse MAC, définie à sa construction, qui ne peut être modifiée.
+6. Une adresse MAC peut être sur 48 ou 64 bits.","Une adresse MAC peut identifier un groupe de multi-diffusion.
+En Ethernet, l'adresse MAC du destinataire est transmise avant celle de la source.
+Une adresse MAC peut être sur 48 ou 64 bits.","Les adresses MAC gèrent le multicast (b vrai), le destinataire est placé avant la source dans l'en-tête (c vrai), et les formats existent en 48 bits (EUI-48) ou 64 bits (EUI-64, f vrai). Les autres propositions sont fausses (ARP cible la passerelle pour le distant, l'OUI n'est pas universel à cause du MAC randomizing, et une MAC est modifiable).",,Multiple select,,
+Cochez les phrases correctes concernant les codes détecteurs ou correcteurs d'erreur :,"1. La détection d'erreur dans la couche 2 se fait à l'aide d'un bit de parité.
+2. Le code de détection d'erreur utilisé dans la couche 2 est le code de Hamming.
+3. Le code de détection d'erreur utilisé dans la couche 2 est le contrôle de redondance cyclique.
+4. Si un code est capable de détecter une erreur, alors il est capable de la corriger.
+5. La détection d'erreur dans la couche 2 est conçue pour détecter plus efficacement les erreurs sur des bits consécutifs.","Le code de détection d'erreur utilisé dans la couche 2 est le contrôle de redondance cyclique.
+La détection d'erreur dans la couche 2 est conçue pour détecter plus efficacement les erreurs sur des bits consécutifs.",Le contrôle de redondance cyclique (CRC) est le standard de la couche 2 (c vrai) et est particulièrement efficace contre les erreurs en rafale sur des bits consécutifs (e vrai).,,Multiple select,,
+Cochez les supports physiques sur lesquels Ethernet peut fonctionner :,"1. Câble HDMI.
+2. Câble DVI.
+3. Câble à paires de cuivre torsadées.
+4. Câble série (RS232).
+5. Fibre optique.
+6. Câble coaxial.
+7. Câble console Cisco.","Câble HDMI.
+Câble à paires de cuivre torsadées.
+Fibre optique.
+Câble coaxial.","Ethernet fonctionne historiquement et traditionnellement sur paires torsadées (c), fibre optique (e) et câble coaxial (f). De plus, depuis la norme HDMI 1.4 (HEC - HDMI Ethernet Channel), un canal Ethernet peut également être transporté sur un câble HDMI (a).",,Multiple select,,
+Cochez les affirmations correctes concernant le protocole Ethernet :,"1. Une trame Ethernet encapsule toujours un datagramme IPv4 ou IPv6.
+2. Le mécanisme CSMA/CD est inutile sur un réseau commuté en full-duplex.
+3. Le champ EtherType permet de savoir quel est le protocole de couche 3 utilisé.
+4. Les protocoles Ethernet II (DIX II) et Ethernet 802.3 ont des formats de trame identiques.
+5. Avec CSMA/CD, un équipement n'envoie de données que lorsqu'il a reçu un message CTS.
+6. Les domaines de collision sont plus étendus sur un réseau avec concentrateurs que sur un réseau avec commutateurs.
+7. Lorsque personne n'émet sur une liaison Ethernet, une succession de 1 et de 0 est diffusée en permanence.","Le mécanisme CSMA/CD est inutile sur un réseau commuté en full-duplex.
+Le champ EtherType permet de savoir quel est le protocole de couche 3 utilisé.
+Les domaines de collision sont plus étendus sur un réseau avec concentrateurs que sur un réseau avec commutateurs.","Le CSMA/CD est inutile en full-duplex (b vrai), le champ EtherType identifie le protocole de niveau supérieur (c vrai), et les concentrateurs (hubs) étendent le domaine de collision à l'inverse des commutateurs (f vrai).",,Multiple select,,
+Cochez les affirmations correctes concernant le fonctionnement d'un commutateur :,"1. Lorsque l'adresse MAC de destination est une adresse de diffusion ou de multi-diffusion, le commutateur l'envoie sur tous ses ports actifs à l'exclusion du port d'origine.
+2. Lorsqu'on configure une adresse IP sur un commutateur, cela doit nécessairement être la même adresse IP que la passerelle par défaut.
+3. Lorsqu'un commutateur doit transmettre une trame à une adresse MAC absente de sa table CAM, il l'envoie sur tous ses ports actifs à l'exclusion du port d'origine.
+4. Lorsqu'un commutateur a enregistré un couple adresse MAC / port dans sa table CAM, aucune adresse MAC ne sera plus autorisée sur ce port.
+5. Un commutateur ne peut pas avoir d'adresse IP, sauf si un routeur est présent sur le réseau.
+6. Un commutateur envoie des messages ARP pour savoir quelles adresses MAC sont accessibles via quels ports.
+7. La table CAM d'un commutateur est renseignée en s'appuyant sur les adresses MAC source, et non destination.","Lorsque l'adresse MAC de destination est une adresse de diffusion ou de multi-diffusion, le commutateur l'envoie sur tous ses ports actifs à l'exclusion du port d'origine.
+Lorsqu'un commutateur doit transmettre une trame à une adresse MAC absente de sa table CAM, il l'envoie sur tous ses ports actifs à l'exclusion du port d'origine.
+La table CAM d'un commutateur est renseignée en s'appuyant sur les adresses MAC source, et non destination.",Diffusion/Multicast et adresses inconnues provoquent une inondation (flooding) sur tous les ports sauf l'origine (a et c vrais). La table CAM s'apprend à partir des adresses MAC source (g vrai).,,Multiple select,,
+Cochez les affirmations exactes concernant les réseaux Wi-Fi :,"1. Les trames RTS/CTS constituent un protocole distinct, avec un format de trames différent.
+2. Dans un réseau Wi-Fi, il peut y avoir une collision sans que la source d'aucune des trames ne puisse le détecter.
+3. À la différence d'Ethernet, le Wi-Fi inclut un mécanisme d'acquittement des trames.
+4. Le mécanisme RTS/CTS permet d'empêcher toute collision.
+5. Le BSSID identifie un point d'accès unique, associé à un nom de réseau (SSID) unique sur une fréquence et un canal donnés.
+6. Le mécanisme CSMA/CD est utilisé pour détecter les collisions sur un réseau Wi-Fi.
+7. Un réseau Wi-Fi comporte nécessairement un point d'accès.","Dans un réseau Wi-Fi, il peut y avoir une collision sans que la source d'aucune des trames ne puisse le détecter.
+Le BSSID identifie un point d'accès unique, associé à un nom de réseau (SSID) unique sur une fréquence et un canal donnés.",Le problème des nœuds cachés peut provoquer des collisions indétectables par les sources (b vrai). Le BSSID identifie de manière unique l'interface radio du point d'accès (e vrai).,,Multiple select,,

@@ -1,0 +1,291 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+Cochez les mauvaises réponses.,"1. La commutation de paquets garantit par défaut les performances.
+2. La commutation de paquets établit un circuit avant que les nœuds puissent communiquer.
+3. La commutation de paquets optimise l'utilisation de la capacité des liens.
+4. La commutation de paquets permet de partager des liens de communication entre plusieurs émetteurs.","La commutation de paquets garantit par défaut les performances.
+La commutation de paquets établit un circuit avant que les nœuds puissent communiquer.",La commutation de paquets fonctionne en mode non connecté (sans établissement préalable de circuit) et offre un service « best-effort » sans garantie de performances par défaut.,,Multiple select,,
+"On effectue un ping de Rennes à New York avec les caractéristiques suivantes :
+- Lien PC → Box : $2\text{ ms}$ ; 802.11n ($450\text{ Mbit/s}$) ; $5\text{ m}$
+- Lien Box → serveur : $100\text{ ms}$ ; fibre ($200\text{ Mbit/s}$) ; $13000\text{ km}$
+- Paquet : ICMP echo request, $98\text{ bytes}$
+
+Entre PC et Box, quel délai est prépondérant ?","1. délai de traitement
+2. délai de transmission
+3. délai de propagation",délai de traitement,"Sur $5\text{ m}$, le délai de propagation est négligeable ($\approx 17\text{ ns}$), et pour $98\text{ octets}$ à $450\text{ Mbit/s}$, le délai de transmission vaut $\approx 1,7\,\mu\text{s}$. Les $2\text{ ms}$ proviennent donc principalement du délai de traitement (et d'accès au canal Wi-Fi).",,Multiple choice,,
+"On effectue un ping de Rennes à New York avec les caractéristiques suivantes :
+- Lien PC → Box : $2\text{ ms}$ ; 802.11n ($450\text{ Mbit/s}$) ; $5\text{ m}$
+- Lien Box → serveur : $100\text{ ms}$ ; fibre ($200\text{ Mbit/s}$) ; $13000\text{ km}$
+- Paquet : ICMP echo request, $98\text{ bytes}$
+
+Entre Box et serveur, quel délai est prépondérant ?","1. délai de traitement
+2. délai de transmission
+3. délai de propagation",délai de propagation,"Sur $13000\text{ km}$ de fibre (vitesse $\approx 2 \times 10^8\text{ m/s}$), le temps de propagation est d'environ $65\text{ ms}$, ce qui domine largement le délai de transmission ($\approx 3,9\,\mu\text{s}$).",,Multiple choice,,
+"On considère une topologie composée d'un switch avec 6 hôtes A, B, C, D, E, F et le trafic suivant :
+- A envoie la trame Ethernet 1 à C
+- B envoie la trame Ethernet 2 à C
+- D envoie la trame Ethernet 3 à A
+- E et F envoient les trames 4 et 5 à B en même temps
+
+Qui ne reçoit pas la trame 1 ?","1. A
+2. B
+3. C
+4. D
+5. E
+6. F
+7. Tout le monde reçoit",A,"Si le switch n'a pas encore appris l'adresse MAC de C dans sa table CAM, il diffuse la trame par inondation (flooding) sur tous les ports sauf celui d'entrée (A). C'est le seul cas où un hôte spécifique (l'émetteur A) ne la reçoit pas.",,Multiple choice,,
+"On considère une topologie composée d'un switch avec 6 hôtes A, B, C, D, E, F et le trafic suivant :
+- A envoie la trame Ethernet 1 à C
+- B envoie la trame Ethernet 2 à C
+- D envoie la trame Ethernet 3 à A
+- E et F envoient les trames 4 et 5 à B en même temps
+
+Qui ne reçoit pas la trame 2 ?","1. A
+2. B
+3. C
+4. D
+5. E
+6. F
+7. Tout le monde reçoit",B,"Lorsque la table du switch est vide (inondation), la trame envoyée par B est diffusée sur tous les ports excepté le port source associé à B.",,Multiple choice,,
+"On considère une topologie composée d'un switch avec 6 hôtes A, B, C, D, E, F et le trafic suivant :
+- A envoie la trame Ethernet 1 à C
+- B envoie la trame Ethernet 2 à C
+- D envoie la trame Ethernet 3 à A
+- E et F envoient les trames 4 et 5 à B en même temps
+
+Qui ne reçoit pas la trame 3 ?","1. A
+2. B
+3. C
+4. D
+5. E
+6. F
+7. Tout le monde reçoit",D,"Dans le cas d'une diffusion par inondation (adresse destination inconnue du switch), le switch renvoie la trame sur tous ses ports sauf celui par lequel D l'a émise.",,Multiple choice,,
+"On considère une topologie composée d'un switch avec 6 hôtes A, B, C, D, E, F et le trafic suivant :
+- A envoie la trame Ethernet 1 à C
+- B envoie la trame Ethernet 2 à C
+- D envoie la trame Ethernet 3 à A
+- E et F envoient les trames 4 et 5 à B en même temps
+
+Quels équipements sont capables de voir la collision entre 4 et 5 ?","1. A
+2. B
+3. C
+4. D
+5. E
+6. F
+7. Le switch",Le switch,Chaque port d'un switch isole un domaine de collision : E et F sont sur des liens point-à-point distincts et ne voient pas le trafic de l'autre. Seul le switch reçoit simultanément les trames 4 et 5 (et les met en file d'attente ou les arbitre).,,Multiple choice,,
+"On considère l'extrait de la commande `ip addr` suivant :
+```
+eth0
+  link/ether 9c:eb:e8:15:eb:da brd ff:ff:ff:ff:ff:ff
+  inet 10.11.70.10/16
+```
+Combien d'adresses IPv4 comporte le réseau de eth0 ?","1. $2^{24}$
+2. $2^{12}$
+3. $2^{14}$
+4. $2^{16}$
+5. $2^{8}$
+6. $2^{18}$",$2^{16}$,"Avec un préfixe `/16`, il reste $32 - 16 = 16$ bits pour la partie hôte, soit $2^{16}$ adresses IPv4 au total dans le sous-réseau.",,Multiple choice,,
+"On considère l'extrait de la commande `ip addr` suivant :
+```
+eth0
+  link/ether 9c:eb:e8:15:eb:da brd ff:ff:ff:ff:ff:ff
+  inet 10.11.70.10/16
+```
+Quel est le masque de sous-réseau correspondant ?","1. 255.255.1.0
+2. 255.255.128.0
+3. 255.0.0.0
+4. 255.255.255.0
+5. 255.255.252.0
+6. 255.252.0.0
+7. 255.255.0.0
+8. 255.255.192.0",255.255.0.0,"Un préfixe `/16` correspond à 16 bits à `1` suivis de 16 bits à `0`, soit `255.255.0.0` en notation décimale pointée.",,Multiple choice,,
+"On considère l'extrait de la commande `ip addr` suivant :
+```
+eth0
+  link/ether 9c:eb:e8:15:eb:da brd ff:ff:ff:ff:ff:ff
+  inet 10.11.70.10/16
+```
+Quelle est l'adresse de broadcast de ce réseau ?","1. 10.11.255.255
+2. 10.11.70.255",10.11.255.255,"Pour le réseau `10.11.0.0/16`, l'adresse de diffusion s'obtient en mettant les 16 bits de la partie hôte à `1`, ce qui donne `10.11.255.255`.",,Multiple choice,,
+"On considère l'extrait de la commande `ip addr` suivant :
+```
+eth0
+  link/ether 9c:eb:e8:15:eb:da brd ff:ff:ff:ff:ff:ff
+  inet 10.11.70.10/16
+```
+Quelles adresses peuvent être jointes directement ?","1. 10.10.235.10
+2. 10.11.10.10
+3. 10.11.140.20
+4. 10.11.118.218
+5. 10.9.10.30
+6. 10.16.17.18
+7. 10.7.15.30
+8. 10.12.30.40","10.11.10.10
+10.11.140.20
+10.11.118.218","Les hôtes joignables directement sans passerelle sont ceux appartenant au même sous-réseau `10.11.0.0/16`, c'est-à-dire toutes les adresses commençant par `10.11.`.",,Multiple select,,
+Quelles sont les caractéristiques d'un message DHCP DISCOVER (DHCPv4) ?,"1. Il est toujours précédé d'une requête ARP
+2. Message envoyé en multidiffusion (multicast)
+3. IP source: x.x.x.x
+4. IP destination: x.x.x.x
+5. IP source: 0.0.0.0
+6. IP destination: 0.0.0.0",IP source: 0.0.0.0,"Le client n'ayant pas encore d'adresse IPv4 lors de l'envoi du DHCP DISCOVER, il utilise l'adresse source `0.0.0.0` (et diffuse vers `255.255.255.255` en broadcast, et non en multicast).",,Multiple select,,
+Quelles informations sont utilisées par l'algorithme (couche 4) d'un PC recevant un segment TCP afin de déterminer à quel socket le segment correspond ?,"1. Adresse de destination (en-têtes IP)
+2. Port de destination (en-têtes TCP)
+3. Adresse source (en-têtes IP)
+4. Adresse de destination (en-têtes Ethernet)
+5. Port source (en-têtes TCP)
+6. Adresse de destination (en-têtes TCP)
+7. Adresse source (en-têtes Ethernet)","Adresse de destination (en-têtes IP)
+Port de destination (en-têtes TCP)
+Adresse source (en-têtes IP)
+Port source (en-têtes TCP)","Un socket TCP connecté est identifié de manière unique par le quadruplet : adresse IP source, port source, adresse IP destination et port destination.",,Multiple select,,
+Que contient un paquet TCP SYN envoyé de A à B ?,"1. Masque de A
+2. Taille fenêtre d'émission de B
+3. Taille fenêtre d'émission de A
+4. Des informations permettant d'authentifier B auprès de A
+5. Des informations permettant d'authentifier A auprès de B
+6. Taille fenêtre de réception de A
+7. Masque B
+8. Numéro de séquence initial","Taille fenêtre de réception de A
+Numéro de séquence initial","Lors de l'initialisation de la connexion TCP, A annonce son numéro de séquence initial (`ISN`) ainsi que la taille de sa fenêtre de réception (`Window Size`) pour le contrôle de flux.",,Multiple select,,
+Les numéros de séquence initiaux sont tirés aléatoirement par les 2 équipements. Ceci permet de :,"1. Limiter les risques qu'un attaquant se fasse passer pour quelqu'un
+2. Réduire la probabilité de collision de numéros de séquence avec d'autres connexions TCP initiées entre les deux mêmes PC
+3. Initialiser les clés de chiffrement utilisées par le protocole IPsec
+4. Réduire la probabilité de collision des numéros avec d'autres connexions TCP lors du routage sur Internet","Limiter les risques qu'un attaquant se fasse passer pour quelqu'un
+Réduire la probabilité de collision de numéros de séquence avec d'autres connexions TCP initiées entre les deux mêmes PC",Le tirage aléatoire des ISN protège contre l'usurpation de connexion (TCP sequence prediction) et évite le chevauchement avec d'anciens segments retardés d'une précédente connexion entre les mêmes hôtes.,,Multiple select,,
+Quelles sont les propriétés et garanties du protocole TCP ?,"1. Protocole « best-effort »
+2. Ordonnancement
+3. Détection des erreurs de transmission
+4. Garantie de latence maximale
+5. Mode connecté
+6. Mode non connecté
+7. Contrôle de flux
+8. Garantie de débit minimal","Ordonnancement
+Détection des erreurs de transmission
+Mode connecté
+Contrôle de flux","TCP est un protocole en mode connecté qui garantit la remise ordonnée des octets, détecte les erreurs via somme de contrôle et assure le contrôle de flux, mais n'offre aucune garantie de débit ni de latence.",,Multiple select,,
+"Parmi les protocoles, lesquels utilisent UDP sur un port well-known ?","1. DNS
+2. DHCP
+3. HTTPS
+4. TCP
+5. HTTP","DNS
+DHCP","DNS utilise le port UDP 53 et DHCP les ports UDP 67/68, qui font partie des ports réservés (« well-known ports », $0$ à $1023$).",,Multiple select,,
+Les enregistrements DNS qui permettent de lier IP → nom sont ?,"1. AAAA
+2. A
+3. MX
+4. TXT
+5. NS
+6. CNAME","AAAA
+A","Les enregistrements `A` (IPv4) et `AAAA` (IPv6) associent un nom de domaine à une adresse IP (la résolution inverse stricte IP → nom utilise `PTR`, non proposé ici).",,Multiple select,,
+TTL d'un enregistrement DNS :,"1. Borne le temps de réponse d'un serveur DNS
+2. Indique au client DNS un délai temporel minimal avant l'envoi d'une prochaine requête pour le même nom
+3. Définit si l'enregistrement DNS sera mis à jour après un certain temps
+4. Limite dans le temps la validité d'une réponse d'un serveur DNS",Limite dans le temps la validité d'une réponse d'un serveur DNS,Le TTL (Time To Live) indique la durée maximale pendant laquelle un résolveur peut conserver l'enregistrement en cache avant de devoir le rafraîchir.,,Multiple choice,,
+Un cookie ne permet pas :,"1. Sécuriser une requête DNS
+2. Tracer les utilisateurs
+3. Substituer HTTPS à HTTP
+4. Lier plusieurs requêtes HTTP
+5. Décrypter HTTP (requête)
+6. Crypter une requête HTTP","Sécuriser une requête DNS
+Substituer HTTPS à HTTP
+Décrypter HTTP (requête)
+Crypter une requête HTTP","Un cookie sert uniquement à maintenir un état entre plusieurs requêtes HTTP (suivi de session, traçage) et n'apporte ni chiffrement ni sécurité au niveau réseau ou DNS.",,Multiple select,,
+Un cookie :,"1. Est associé à un domaine
+2. Est chiffré lors de sa transmission
+3. Est généré par le client qui l'envoie au serveur HTTP pour la 1re requête
+4. A un temps d'existence limité
+5. Est authentifié par le navigateur grâce à un certificat","Est associé à un domaine
+A un temps d'existence limité","Un cookie est créé par le serveur HTTP (via `Set-Cookie`), rattaché à un domaine précis et possède une durée de vie limitée (session ou date d'expiration).",,Multiple select,,
+"On considère la configuration DNS suivante :
+[description de l'image : Extrait d'un fichier de zone DNS (Figure 1) contenant :
+- Ligne 3-8 : `@ IN SOA dns1.example.com. hostmaster.example.com. (2001062501 21600 3600 604800 86400)`
+- Ligne 10 : `IN NS dns1.example.com.`
+- Ligne 11 : `IN NS dns2.example.com.`
+- Ligne 13 : `IN MX 10 mx.example.com.`
+- Ligne 14 : `IN MX 20 mx.aws.com.`
+- Ligne 16 : `server1 IN A 10.0.1.5`
+- Ligne 17 : `server2 IN A 10.0.1.7`
+- Ligne 18 : `server3 IN A 10.0.1.9`
+- Ligne 19 : `dns1 IN A 10.0.1.2`
+- Ligne 20 : `dns2 IN A 10.0.1.3`
+- Ligne 22 : `ftp IN CNAME server2`
+- Ligne 23 : `mx IN CNAME server1`
+- Ligne 24 : `mail IN CNAME server2`
+- Ligne 25 : `webmail IN CNAME server3`
+- Ligne 26 : `www IN CNAME server2`]
+
+Cocher les phrases vraies (on suppose le fonctionnement nominal).","1. Le webmail se situe à 10.0.1.5
+2. Les emails peuvent être délivrés à 10.0.1.5
+3. Les emails peuvent être délivrés à 10.0.1.9
+4. L'autorité pour example.com est dns2
+5. Le webmail se situe à 10.0.1.9
+6. Les emails peuvent être délivrés à 10.0.1.7
+7. Le webmail se situe à 10.0.1.7
+8. L'autorité pour example.com est dns1","Les emails peuvent être délivrés à 10.0.1.5
+L'autorité pour example.com est dns2
+Le webmail se situe à 10.0.1.9
+L'autorité pour example.com est dns1","L'enregistrement `MX` principal pointe vers `mx`, qui est un alias (`CNAME`) de `server1` (`10.0.1.5`). `webmail` est un alias de `server3` (`10.0.1.9`). Enfin, `dns1` et `dns2` sont tous deux déclarés serveurs faisant autorité (`NS`).",,Multiple select,,
+"[description de l'image : Deux automates communicants (Figure 2) représentant un serveur et un client au-dessus de TCP.
+- Automate Serveur : démarre en `S1` ; sur réception de `CONN`, envoie `ACK` et passe en `S2` (`CONN / ACK`) ; depuis `S2`, sur réception de `Y`, si `res=false` envoie `NOK` et reste en `S2` (`Y / NOK [res=false]`), ou si `res=true` envoie `OK` et passe en `S3` (`Y / OK [res=true]`) ; depuis `S3`, sur réception de `FIN`, envoie `FIN` et retourne en `S1` (`FIN / FIN`).
+- Automate Client : démarre en `C1` ; envoie spontanément `CONN` et passe en `C2` (`ε / CONN`) ; depuis `C2`, sur réception de `ACK`, passe en `C3` ; depuis `C3`, envoie spontanément `Y` et passe en `C4` (`ε / Y`) ; depuis `C4`, sur réception de `NOK` retourne en `C3`, sur réception de `OK` renvoie `Y` et reste en `C4` (`OK / Y`), et sur réception de `Z` envoie `FIN` et passe en `C5` (`Z / FIN`) ; depuis `C5`, sur réception de `FIN` retourne en `C1`.]
+
+Ces deux automates représentent fidèlement la mise en œuvre d'un protocole applicatif sous la forme de deux programmes (client et serveur), exécutés sur deux machines différentes et communiquant entre eux. Ce protocole est utilisé au-dessus de TCP.
+Dans ce protocole : S1-S3 sont les états du serveur ; C1-C5 sont les états du client ; CONN, ACK, Y, Z, OK, NOK, FIN sont les messages échangés ; res est une variable interne au serveur, prenant une nouvelle valeur aléatoire à chaque fois qu'elle est évaluée.
+Lors de l'exécution, il arrive que les programmes ne se comportent pas correctement, à cause d'un problème dans la spécification du protocole.
+
+Quel est le problème survenu ?","1. Le client se bloque en attente d'un message Z qui n'arrive jamais
+2. Le serveur reçoit un message Y qu'il n'attend pas
+3. Le client reçoit un message FIN qu'il n'attend pas
+4. Le serveur reçoit un message Z qu'il n'attend pas
+5. Le serveur se bloque en attente d'un message ACK qui n'arrive jamais",Le serveur reçoit un message Y qu'il n'attend pas,"Lorsque le serveur évalue `res=true` en `S2`, il envoie `OK` et passe en `S3` (où il n'attend que `FIN`). Or, à la réception de `OK` en `C4`, le client exécute la transition `OK / Y` et renvoie un message `Y` inattendu au serveur en `S3`.",,Multiple choice,,
+"[description de l'image : Deux automates communicants (Figure 2) représentant un serveur et un client au-dessus de TCP.
+- Automate Serveur : démarre en `S1` ; sur réception de `CONN`, envoie `ACK` et passe en `S2` (`CONN / ACK`) ; depuis `S2`, sur réception de `Y`, si `res=false` envoie `NOK` et reste en `S2` (`Y / NOK [res=false]`), ou si `res=true` envoie `OK` et passe en `S3` (`Y / OK [res=true]`) ; depuis `S3`, sur réception de `FIN`, envoie `FIN` et retourne en `S1` (`FIN / FIN`).
+- Automate Client : démarre en `C1` ; envoie spontanément `CONN` et passe en `C2` (`ε / CONN`) ; depuis `C2`, sur réception de `ACK`, passe en `C3` ; depuis `C3`, envoie spontanément `Y` et passe en `C4` (`ε / Y`) ; depuis `C4`, sur réception de `NOK` retourne en `C3`, sur réception de `OK` renvoie `Y` et reste en `C4` (`OK / Y`), et sur réception de `Z` envoie `FIN` et passe en `C5` (`Z / FIN`) ; depuis `C5`, sur réception de `FIN` retourne en `C1`.]
+
+Ces deux automates représentent fidèlement la mise en œuvre d'un protocole applicatif sous la forme de deux programmes (client et serveur), exécutés sur deux machines différentes et communiquant entre eux. Ce protocole est utilisé au-dessus de TCP.
+Dans ce protocole : S1-S3 sont les états du serveur ; C1-C5 sont les états du client ; CONN, ACK, Y, Z, OK, NOK, FIN sont les messages échangés ; res est une variable interne au serveur, prenant une nouvelle valeur aléatoire à chaque fois qu'elle est évaluée.
+Lors de l'exécution, il arrive que les programmes ne se comportent pas correctement, à cause d'un problème dans la spécification du protocole.
+
+Dans quel état se trouve le client lorsque le problème survient ?","1. C1
+2. C2
+3. C3
+4. C4
+5. C5",C4,"Après avoir envoyé `Y` depuis `C3`, le client passe en `C4` où il reçoit le message `OK` du serveur, ce qui déclenche la boucle `OK / Y` et le maintient dans l'état `C4`.",,Multiple choice,,
+Cochez les phrases vraies concernant la hiérarchie des opérateurs Internet.,"1. Les opérateurs de niveau 1 vendent des liens de transit aux autres opérateurs.
+2. Les opérateurs de niveau 2 ne peuvent pas utiliser de lien de peering.
+3. Les opérateurs de niveau 1 communiquent entre eux via des liens de peering.
+4. Les opérateurs de niveau 2 et 3 achètent des liens de transit.","Les opérateurs de niveau 1 vendent des liens de transit aux autres opérateurs.
+Les opérateurs de niveau 1 communiquent entre eux via des liens de peering.
+Les opérateurs de niveau 2 et 3 achètent des liens de transit.","Les opérateurs Tier 1 n'achètent aucun transit, s'interconnectent entre eux en peering et vendent du transit aux opérateurs Tier 2 et Tier 3 (qui peuvent aussi faire du peering entre eux).",,Multiple select,,
+Cochez les phrases vraies concernant les couches réseau.,"1. La couche application s'occupe du multiplexage applicatif.
+2. La couche réseau utilise l'adressage IPv4.
+3. La couche liens de données s'occupe de la communication au sein d'un même réseau.
+4. La couche transport assure le contrôle de flux.","La couche réseau utilise l'adressage IPv4.
+La couche liens de données s'occupe de la communication au sein d'un même réseau.
+La couche transport assure le contrôle de flux.","Le multiplexage applicatif via les ports relève de la couche transport (et non application), tandis que l'adressage IP, la liaison locale et le contrôle de flux correspondent bien aux couches 3, 2 et 4.",,Multiple select,,
+Quels sont les avantages de l'IPv6 par rapport à l'IPv4 ?,"1. La taille de l'adresse du réseau est fixée.
+2. La communication est chiffrée via la norme IPsec.
+3. L'espace d'adressage est plus grand.
+4. L'en-tête a une taille fixe.
+5. Les paquets n'ont plus besoin d'être fragmentés.
+6. Le traitement du paquet par les routeurs est plus facile.","L'espace d'adressage est plus grand.
+L'en-tête a une taille fixe.
+Le traitement du paquet par les routeurs est plus facile.","IPv6 offre des adresses sur 128 bits et un en-tête fixe de 40 octets sans somme de contrôle ni fragmentation par les routeurs intermédiaires, ce qui accélère le routage (IPsec est supporté mais non obligatoire par défaut).",,Multiple select,,
+Lesquels sont des propriétés fondamentales de la sécurité ?,"1. Authentification
+2. Disponibilité
+3. Confidentialité
+4. Chiffrement
+5. Accessibilité","Authentification
+Disponibilité
+Confidentialité","Les propriétés fondamentales de la sécurité de l'information (modèle DIC/CIA + authentification) incluent la confidentialité, l'intégrité, la disponibilité et l'authentification (le chiffrement étant un mécanisme technique).",,Multiple select,,
+Quelle est la meilleure protection contre les injections SQL ?,"1. Filtrer les balises <script>
+2. Utiliser des requêtes pré-faites
+3. Filtrer les ; et les ""
+4. Utiliser le HTTPS",Utiliser des requêtes pré-faites,"Les requêtes préparées (paramétrées) séparent strictement le code SQL des données utilisateur, empêchant toute interprétation malveillante des paramètres.",,Multiple choice,,
+Cochez les affirmations vraies concernant les pare-feu.,"1. Un pare-feu peut filtrer les connexions en fonction des adresses IP source et destination.
+2. Pour être efficace, un pare-feu doit filtrer le trafic par états.
+3. Il est impossible de filtrer le trafic par états lorsqu'on utilise un protocole non connecté.
+4. Une bonne politique de sécurité est de filtrer le trafic illégitime, les flux légitimes peuvent passer par défaut.",Un pare-feu peut filtrer les connexions en fonction des adresses IP source et destination.,"Le filtrage par adresses IP est une fonction de base des pare-feu ; le filtrage avec états fonctionne aussi sur des flux UDP grâce à des tables de suivi temporel, et une bonne politique bloque tout par défaut.",,Multiple select,,
+Un algorithme de chiffrement doit garantir la diffusion : de quoi s'agit-il ?,"1. Une petite modification de la clé doit se traduire par une modification complète du message chiffré.
+2. Une petite modification du message clair doit se traduire par une modification complète du message chiffré.
+3. Une petite modification du message chiffré doit se traduire par une modification complète du message clair.
+4. Deux messages clairs différents doivent toujours donner un message chiffré différent.",Une petite modification du message clair doit se traduire par une modification complète du message chiffré.,"Au sens de Shannon, la diffusion (effet avalanche) consiste à répartir l'influence de chaque bit du texte clair sur l'ensemble des bits du texte chiffré (tandis que la confusion relie la clé au texte chiffré).",,Multiple select,,

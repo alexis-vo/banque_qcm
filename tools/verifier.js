@@ -61,6 +61,7 @@ function extraireFormules(texte) {
 
 function verifierLatex(texte, etiquette, erreurs, avertissements) {
   if (!texte) return;
+  texte = texte.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`\n]*`/g, ' ');
   const { formules, dollarsRestants } = extraireFormules(texte);
 
   if (dollarsRestants > 0) {

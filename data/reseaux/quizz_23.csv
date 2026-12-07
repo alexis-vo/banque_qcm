@@ -1,0 +1,50 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+La commutation de paquets :,"1. Utilise par défaut le multiplexage statistique
+2. Garantit par défaut les performances
+3. Optimise l'utilisation de la capacité des liaisons
+4. Établit un circuit avant que les nœuds ne puissent communiquer","Utilise par défaut le multiplexage statistique
+Optimise l'utilisation de la capacité des liaisons","La commutation de paquets partage dynamiquement les liens entre les flux selon la demande (multiplexage statistique), ce qui optimise l'utilisation de la bande passante sans établissement préalable de circuit ni garantie de performances par défaut.",,Multiple select,,
+Que contient un paquet TCP SYN envoyé de A vers B ?,"1. Des informations permettant d'authentifier A auprès de B
+2. Un numéro de séquence initial
+3. La taille de fenêtre de réception de A
+4. Le masque de sous-réseau de A
+5. La taille de fenêtre d'émission de A","Un numéro de séquence initial
+La taille de fenêtre de réception de A","Lors de l'initialisation d'une connexion TCP (segment SYN), l'émetteur A communique son numéro de séquence initial (ISN) ainsi que la taille de sa fenêtre de réception (Window Size) pour le contrôle de flux.",,Multiple select,,
+Quel est le rôle du champ checksum (somme de contrôle) d'un segment TCP ?,"1. Vérifier la présence d'erreurs survenues lors du transport du segment
+2. Corriger automatiquement les bits altérés pendant la transmission
+3. Garantir l'authenticité et l'intégrité cryptographique de l'émetteur
+4. Assurer l'ordonnancement des segments à la réception",Vérifier la présence d'erreurs survenues lors du transport du segment,"Le checksum TCP permet au récepteur de détecter toute altération de bits survenue durant le transport ; en cas d'erreur, le segment est simplement ignoré pour provoquer une retransmission (il ne corrige pas les erreurs et n'assure pas de sécurité cryptographique).",,Multiple choice,,
+Pourquoi le numéro de séquence TCP initial (ISN) est-il choisi aléatoirement ?,"1. Limiter le risque qu'un attaquant usurpe une connexion ou injecte des données malveillantes
+2. Éviter les collisions avec d'anciens segments retardés d'une précédente connexion entre les mêmes hôtes
+3. Initialiser les clés de chiffrement de la session TLS
+4. Réduire le temps de traitement dans les tables de routage des routeurs","Limiter le risque qu'un attaquant usurpe une connexion ou injecte des données malveillantes
+Éviter les collisions avec d'anciens segments retardés d'une précédente connexion entre les mêmes hôtes",Un ISN aléatoire empêche un attaquant aveugle de deviner la séquence pour injecter des segments (TCP sequence prediction) et évite toute confusion avec des paquets résiduels d'une connexion antérieure.,,Multiple select,,
+Cochez les affirmations vraies concernant le contrôle de congestion dans TCP :,"1. La fenêtre de congestion est réduite lorsque des pertes de paquets sont détectées
+2. Il permet d'adapter le débit d'émission à la capacité disponible du réseau
+3. Il sert uniquement à éviter de saturer la mémoire tampon du récepteur
+4. La fenêtre de congestion reste fixe pendant toute la durée de la connexion","La fenêtre de congestion est réduite lorsque des pertes de paquets sont détectées
+Il permet d'adapter le débit d'émission à la capacité disponible du réseau",Le contrôle de congestion ajuste dynamiquement la fenêtre de congestion (cwnd) selon l'état du réseau : il augmente progressivement le débit et réduit fortement cwnd dès qu'une perte (signe de congestion) survient.,,Multiple select,,
+Quels enregistrements DNS permettent de lier un nom de domaine à des adresses IP ?,"1. A
+2. MX
+3. NS
+4. AAAA
+5. CNAME
+6. TXT","A
+AAAA","L'enregistrement A associe un nom de domaine à une adresse IPv4 (32 bits), tandis que l'enregistrement AAAA l'associe à une adresse IPv6 (128 bits).",,Multiple select,,
+Cochez les affirmations vraies concernant l'utilisation du hash (empreinte) d'un mot de passe pour l'authentification :,"1. Si le client calcule le hash de son mot de passe et l'envoie au serveur qui le compare à celui enregistré, ce hash devient équivalent au mot de passe en clair en cas d'interception
+2. Le serveur doit stocker les mots de passe sous forme d'empreintes hachées (idéalement salées) plutôt qu'en clair
+3. Une fonction de hachage cryptographique permet au serveur de déchiffrer le mot de passe de l'utilisateur en cas d'oubli
+4. Deux mots de passe différents produisent systématiquement le même hash","Si le client calcule le hash de son mot de passe et l'envoie au serveur qui le compare à celui enregistré, ce hash devient équivalent au mot de passe en clair en cas d'interception
+Le serveur doit stocker les mots de passe sous forme d'empreintes hachées (idéalement salées) plutôt qu'en clair","Si le client transmet directement le hash statique sur le réseau, un attaquant qui l'intercepte peut le rejouer tel quel (attaque Pass-the-Hash). Par ailleurs, le hachage est à sens unique et protège la base de données du serveur en cas de fuite.",,Multiple select,,
+Une phase de reconnaissance en test d'intrusion (pentest) peut se faire avec :,"1. nmap
+2. iptables
+3. ssh
+4. telnet
+5. systemctl
+6. hydra
+7. dig","nmap
+dig","`nmap` (cartographie réseau, découverte d'hôtes et scan de ports) et `dig` (énumération DNS) sont des outils de reconnaissance, tandis que `hydra` sert à l'attaque par force brute et `iptables`/`systemctl` à l'administration système.",,Multiple select,,
+La vulnérabilité CVE-2015-7611 (affectant le serveur de messagerie Apache James 2.3.2) s'appuie sur :,"1. Un serveur SMTP vulnérable aux injections SQL
+2. L'absence de pare-feu protégeant le service de création d'utilisateur
+3. Un défaut de validation des entrées lors de la création d'utilisateur (traversée de répertoire / écriture arbitraire de fichiers)
+4. L'exécution du serveur James sous un compte non privilégié",Un défaut de validation des entrées lors de la création d'utilisateur (traversée de répertoire / écriture arbitraire de fichiers),"Dans Apache James 2.3.2 configuré avec un dépôt d'utilisateurs sur fichiers, l'absence de validation du nom d'utilisateur lors de sa création permet une traversée de répertoire (path traversal) et l'écriture de commandes arbitraires sur le système (notamment via cron ou bash_completion).",,Multiple choice,,

@@ -29,6 +29,20 @@ function escapeHtml(str) {
     .replaceAll('>', '&gt;');
 }
 
+// Texte affiché dans l'appli : échappe le HTML, puis reconnaît
+//   ```  bloc de code (plusieurs lignes) ```   et   `code en ligne`
+// Le contenu du code n'est jamais lu comme du HTML ni comme du LaTeX.
+function formaterTexte(str) {
+  const parties = String(str).split(/```[^\n]*\n?([\s\S]*?)\n?```\n?/);
+  // split avec groupe capturant : indices pairs = texte normal, impairs = contenu d'un bloc de code
+  return parties.map((morceau, i) => {
+    if (i % 2 === 1) return `<pre class="code"><code>${escapeHtml(morceau)}</code></pre>`;
+    // retire le retour à la ligne qui précède un bloc, pour ne pas laisser de ligne vide
+    const texte = i < parties.length - 1 ? morceau.replace(/\n$/, '') : morceau;
+    return escapeHtml(texte).replace(/`([^`\n]+)`/g, '<code class="inline">$1</code>');
+  }).join('');
+}
+
 // 0.6666 -> "0,67"
 function formaterScore(valeur) {
   return Number(valeur.toFixed(2)).toLocaleString('fr-FR');
@@ -265,7 +279,7 @@ function lancerQuizAvecConfigActuelle() {
 // ---------- Rendu d'une question (commun aux trois modes) ----------
 
 function titreQuestionHtml(libelle, q) {
-  return `<div class="question-title">${libelle} : ${escapeHtml(q.enonce)}</div>`;
+  return `<div class="question-title">${libelle} : ${formaterTexte(q.enonce)}</div>`;
 }
 
 // Zone de réponse : champ texte (short), cases à cocher (multiple) ou boutons radio (single)
@@ -278,7 +292,7 @@ function reponseHtml(q, name) {
   let html = q.type === 'multiple' ? `<p class="multi-hint">Plusieurs réponses possibles</p>` : '';
   html += `<div class="options">`;
   q.options.forEach((opt, oIndex) => {
-    html += `<label><input type="${type}" name="${name}" value="${oIndex}"> <span>${escapeHtml(opt)}</span></label>`;
+    html += `<label><input type="${type}" name="${name}" value="${oIndex}"> <span>${formaterTexte(opt)}</span></label>`;
   });
   html += `</div>`;
   return html;
@@ -299,7 +313,7 @@ function verrouillerReponses() {
 
 function explicationHtml(q) {
   if (!q.explication) return '';
-  return `<div class="rationale"><strong>Explication :</strong> <span class="multiline">${escapeHtml(q.explication)}</span></div>`;
+  return `<div class="rationale"><strong>Explication :</strong> <span class="multiline">${formaterTexte(q.explication)}</span></div>`;
 }
 
 // Retourne { score, html } pour la question q (index = position dans le quiz)
@@ -338,7 +352,7 @@ function evaluerCourte(q, saisie, index) {
   }
 
   const points = q.pointsCles.length ? q.pointsCles : ['Ma réponse est correcte'];
-  let html = `<div class="rationale"><strong>Réponse attendue :</strong> <span class="multiline">${escapeHtml(q.modele)}</span></div>`;
+  let html = `<div class="rationale"><strong>Réponse attendue :</strong> <span class="multiline">${formaterTexte(q.modele)}</span></div>`;
   html += `<div class="keypoints"><p class="keypoints-title">Auto-évaluation : cochez ce que contient votre réponse</p>`;
   points.forEach(point => {
     html += `<label><input type="checkbox" class="keypoint" data-q="${index}"> <span>${escapeHtml(point)}</span></label>`;
@@ -451,7 +465,7 @@ function renderRevision() {
     html += titreQuestionHtml(`Question ${qIndex + 1}`, q);
 
     if (q.type === 'short') {
-      html += `<div class="rationale"><strong>Réponse attendue :</strong> <span class="multiline">${escapeHtml(q.modele)}</span></div>`;
+      html += `<div class="rationale"><strong>Réponse attendue :</strong> <span class="multiline">${formaterTexte(q.modele)}</span></div>`;
       if (q.pointsCles.length) {
         const liste = q.pointsCles.map(p => `<li>${escapeHtml(p)}</li>`).join('');
         html += `<div class="rationale"><strong>Points clés :</strong><ul>${liste}</ul></div>`;
@@ -466,7 +480,7 @@ function renderRevision() {
         const estCorrecte = q.correctes.includes(oIndex);
         html += `<label class="${estCorrecte ? 'option-correcte' : ''}">
           <input type="${type}" disabled ${estCorrecte ? 'checked' : ''}>
-          <span>${escapeHtml(opt)}</span>
+          <span>${formaterTexte(opt)}</span>
           ${estCorrecte ? '<span class="badge-correcte">Réponse correcte</span>' : ''}
         </label>`;
       });

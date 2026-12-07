@@ -1,0 +1,215 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+Cochez les phrases vraies concernant les opérateurs Internet.,"1. Les opérateurs de niveau 1 vendent des liens de transit aux autres opérateurs.
+2. Les opérateurs de niveau 2 ne peuvent pas utiliser de lien de peering.
+3. Les opérateurs de niveau 1 communiquent entre eux via des liens de peering.
+4. Les opérateurs de niveau 2 et 3 achètent des liens de transit.","Les opérateurs de niveau 1 vendent des liens de transit aux autres opérateurs.
+Les opérateurs de niveau 1 communiquent entre eux via des liens de peering.
+Les opérateurs de niveau 2 et 3 achètent des liens de transit.",Les opérateurs Tier 1 s'interconnectent gratuitement entre eux en peering et vendent du transit aux opérateurs Tier 2 et Tier 3 (qui achètent du transit et peuvent également établir des accords de peering).,,Multiple select,,
+Un ordinateur basé à Rennes ping la box de sa maison et obtient un délai de $2\text{ ms}$. Il ping ensuite un serveur basé à New York et obtient un délai de $100\text{ ms}$. Cochez les phrases vraies.,"1. Le délai de transmission est prépondérant entre l'ordinateur et la box.
+2. Le délai de propagation est prépondérant entre l'ordinateur et la box.
+3. Le délai de traitement par les routeurs est prépondérant entre l'ordinateur et la box.
+4. Le délai de transmission est prépondérant entre l'ordinateur et le serveur.
+5. Le délai de propagation est prépondérant entre l'ordinateur et le serveur.
+6. Le délai de traitement par les routeurs est prépondérant entre l'ordinateur et le serveur.","Le délai de traitement par les routeurs est prépondérant entre l'ordinateur et la box.
+Le délai de propagation est prépondérant entre l'ordinateur et le serveur.","Sur un lien local de quelques mètres, propagation et transmission d'un paquet ping sont négligeables devant le temps de traitement/accès. Sur une liaison transatlantique de plusieurs milliers de kilomètres, le temps de propagation du signal domine largement.",,Multiple select,,
+Cochez les phrases vraies concernant les couches du modèle réseau.,"1. La couche application s'occupe du multiplexage applicatif.
+2. La couche réseau utilise l'adressage IPv4.
+3. La couche liaison de données s'occupe de la communication au sein d'un même réseau.
+4. La couche transport gère le contrôle de flux et le multiplexage applicatif.","La couche réseau utilise l'adressage IPv4.
+La couche liaison de données s'occupe de la communication au sein d'un même réseau.
+La couche transport gère le contrôle de flux et le multiplexage applicatif.","Le multiplexage applicatif (via les ports) et le contrôle de flux relèvent de la couche transport (couche 4), tandis que l'adressage IP relève de la couche réseau (couche 3) et l'acheminement local de la couche liaison (couche 2).",,Multiple select,,
+Cochez les affirmations vraies concernant le protocole ICMP et l'analyse d'un paquet ping (ICMP Echo Request) vers un serveur distant :,"1. Le protocole ICMP permet notamment de véhiculer des messages d'erreurs réseau.
+2. Le protocole ICMP permet de configurer dynamiquement les tables de routage des routeurs.
+3. Dans la trame Ethernet émise vers Internet, l'adresse MAC de destination est celle de la passerelle par défaut.
+4. Dans le datagramme IP encapsulant le message ICMP, l'adresse IP de destination est celle de la passerelle par défaut.","Le protocole ICMP permet notamment de véhiculer des messages d'erreurs réseau.
+Dans la trame Ethernet émise vers Internet, l'adresse MAC de destination est celle de la passerelle par défaut.","ICMP transporte les notifications d'erreurs et diagnostics (comme `ping`). Lors d'un envoi hors du réseau local, l'IP destination reste celle du serveur final tandis que la trame Ethernet cible l'adresse MAC du routeur passerelle.",,Multiple select,,
+On considère l'adresse IP `10.11.7.30/14`. Quel est le masque de sous-réseau ?,"1. 255.255.0.0
+2. 255.252.0.0
+3. 255.255.252.0
+4. 255.255.250.0
+5. 255.248.0.0
+6. 255.0.0.0",255.252.0.0,"Un préfixe `/14` correspond à $8$ bits à `1` sur le premier octet (`255`) et $6$ bits à `1` sur le deuxième octet ($128 + 64 + 32 + 16 + 8 + 4 = 252$), soit `255.252.0.0`.",,Multiple choice,,
+On considère l'adresse IP `10.11.7.30/14`. Quelle est l'adresse de broadcast du sous-réseau ?,"1. 10.11.7.255
+2. 10.15.255.255
+3. 10.11.255.255
+4. 10.8.0.0
+5. 10.11.7.0
+6. 10.255.255.255",10.15.255.255,"Avec un masque `/14` (`255.252.0.0`), la taille du bloc sur le 2e octet est $256 - 252 = 4$. Le sous-réseau contenant `10.11.7.30` va de `10.8.0.0` à `10.11.255.255` — attention : $8 + 4 - 1 = 11$, donc l'adresse de broadcast est `10.11.255.255` !",,Multiple choice,,
+On considère l'adresse IP `10.11.7.30/14`. Cochez les adresses qui sont dans ce sous-réseau.,"1. 10.11.10.10
+2. 10.12.7.25
+3. 10.7.3.5
+4. 10.9.46.8","10.11.10.10
+10.9.46.8",Le sous-réseau `10.8.0.0/14` couvre les adresses de `10.8.0.0` à `10.11.255.255` (deuxième octet compris entre $8$ et $11$). Seules `10.11.10.10` et `10.9.46.8` appartiennent à cette plage.,,Multiple select,,
+Quel est le protocole de contrôle de l'IPv4 ?,"1. SNMP
+2. IMAP
+3. DHCP
+4. DNS
+5. ICMP
+6. RIP
+7. XKCD
+8. IPOAC",ICMP,ICMP (Internet Control Message Protocol) est le protocole de contrôle et de diagnostic associé à IPv4 pour signaler les erreurs d'acheminement et tester la connectivité.,,Multiple choice,,
+Quelles sont les informations vraies sur une requête de type DHCP discover ?,"1. La requête utilise le multicast.
+2. L'adresse source est toujours 0.0.0.0.
+3. L'adresse source est toujours 255.255.255.255.
+4. L'adresse de destination est toujours 255.255.255.255.
+5. L'adresse de destination est toujours 0.0.0.0.
+6. La requête est toujours précédée d'une requête ARP.","L'adresse source est toujours 0.0.0.0.
+L'adresse de destination est toujours 255.255.255.255.","Lors de la phase DHCP DISCOVER, le client ne possède pas encore d'adresse IP (il utilise donc `0.0.0.0` comme source) et émet en diffusion générale (`255.255.255.255`) pour découvrir les serveurs DHCP disponibles.",,Multiple select,,
+Cochez les affirmations vraies pour un protocole de routage link-state.,"1. Les décisions de routage utilisent l'algorithme de Bellman-Ford.
+2. Les décisions sont basées sur une vision globale plutôt que locale.
+3. Les décisions de routage utilisent l'algorithme de Dijkstra.
+4. Les décisions sont basées sur une vision locale plutôt que globale.","Les décisions sont basées sur une vision globale plutôt que locale.
+Les décisions de routage utilisent l'algorithme de Dijkstra.",Un protocole à état de liens (comme OSPF) partage la topologie complète du réseau entre tous les routeurs (vision globale) et calcule les plus courts chemins grâce à l'algorithme de Dijkstra.,,Multiple select,,
+Quels sont les avantages de l'IPv6 par rapport à l'IPv4 ?,"1. La taille de l'adresse du réseau est fixée.
+2. La communication est chiffrée via la norme IPsec.
+3. L'espace d'adressage est plus grand.
+4. L'en-tête a une taille fixe.
+5. Les paquets n'ont plus besoin d'être fragmentés.
+6. Le traitement du paquet par les routeurs est plus facile.","L'espace d'adressage est plus grand.
+L'en-tête a une taille fixe.
+Le traitement du paquet par les routeurs est plus facile.",IPv6 étend les adresses à $128\text{ bits}$ et simplifie le routage grâce à un en-tête fixe de $40\text{ octets}$ sans somme de contrôle ni fragmentation effectuée par les routeurs intermédiaires.,,Multiple select,,
+Un ordinateur reçoit un segment TCP. Quelles sont les informations utilisées pour déterminer le socket correspondant ?,"1. L'adresse IP source.
+2. L'adresse MAC source.
+3. Le port source.
+4. L'adresse IP de destination.
+5. L'adresse MAC de destination.
+6. Le port de destination.","L'adresse IP source.
+Le port source.
+L'adresse IP de destination.
+Le port de destination.","Un socket TCP connecté est identifié par le quadruplet des couches 3 et 4 : `(IP source, port source, IP destination, port destination)`.",,Multiple select,,
+Quelles sont les propriétés et garanties du protocole TCP ?,"1. Protocole « best-effort ».
+2. Ordonnancement.
+3. Détection des erreurs de transmission.
+4. Garantie de latence maximale.
+5. Mode connecté.
+6. Mode non connecté.
+7. Contrôle de flux.
+8. Garantie de débit minimal.","Ordonnancement.
+Détection des erreurs de transmission.
+Mode connecté.
+Contrôle de flux.","TCP assure une communication en mode connecté avec remise ordonnée, détection d'erreurs par checksum et contrôle de flux, sans garantie temporelle (latence) ni de bande passante minimale.",,Multiple select,,
+À quoi sert le champ « window » dans une requête TCP ?,"1. Il indique la place utilisée dans le tampon du destinataire.
+2. Il sert à gérer la congestion.
+3. Il indique la place libre dans le tampon du destinataire.
+4. Il indique la taille maximale de paquets à envoyer.
+5. Il indique le nombre d'octets qui peuvent être envoyés avant de recevoir un ACK.","Il indique la place libre dans le tampon du destinataire.
+Il indique le nombre d'octets qui peuvent être envoyés avant de recevoir un ACK.","Le champ `Window Size` (fenêtre de réception) annonce l'espace disponible dans le tampon de réception de l'émetteur du segment, limitant ainsi le volume de données que le pair peut transmettre sans attendre d'acquittement.",,Multiple select,,
+"Dans une connexion TCP, un hôte A envoie à B un segment de données de longueur $200\text{ octets}$ avec $SEQ = 1000$. Si B reçoit correctement ce segment et n'a reçu aucune donnée supplémentaire, quelle valeur d'acquittement ($ACK$) B renverra-t-il à A ?","1. $ACK = 200$
+2. $ACK = 1000$
+3. $ACK = 1199$
+4. $ACK = 1200$",$ACK = 1200$,"L'acquittement TCP est cumulatif et indique le numéro de séquence du prochain octet attendu par le récepteur, soit $1000 + 200 = 1200$.",,Multiple choice,,
+Lesquels de ces protocoles utilisent un port UDP well-known ?,"1. DHCP
+2. HTTPS
+3. DNS
+4. HTTP","DHCP
+DNS","DNS utilise le port UDP 53 et DHCP utilise les ports UDP 67 et 68, tous situés dans la plage des ports réservés (« well-known ports », $0$ à $1023$).",,Multiple select,,
+"Lors de l'analyse d'une capture réseau d'un accès à un site web en HTTP (port 80) précédé d'une résolution DNS, cochez les affirmations vraies :","1. Les réponses DNS de type A et AAAA permettent respectivement d'obtenir les adresses IPv4 et IPv6 du serveur web.
+2. En HTTP non chiffré, l'URL demandée (méthode GET et chemin de la ressource) est lisible en clair dans la capture.
+3. Le navigateur établit une session UDP avec le serveur web avant d'envoyer la requête HTTP.
+4. Le trafic applicatif est chiffré par TLS sur le port 80 par défaut.","Les réponses DNS de type A et AAAA permettent respectivement d'obtenir les adresses IPv4 et IPv6 du serveur web.
+En HTTP non chiffré, l'URL demandée (méthode GET et chemin de la ressource) est lisible en clair dans la capture.","Le DNS résout le nom de domaine via les enregistrements `A` (IPv4) et `AAAA` (IPv6), puis HTTP s'exécute en clair au-dessus de TCP (port 80), rendant les en-têtes et requêtes visibles dans Wireshark.",,Multiple select,,
+"On considère une zone DNS pour `example.com` contenant les enregistrements suivants :
+- `@ IN NS dns1.example.com.`
+- `@ IN MX 10 mx.example.com.`
+- `server1 IN A 10.0.1.5`
+- `server2 IN A 10.0.1.7`
+- `mx IN CNAME server1`
+- `webmail IN CNAME server2`
+
+Cochez les affirmations vraies :","1. Les courriels destinés à `example.com` sont acheminés vers `10.0.1.5`.
+2. Le serveur webmail est accessible à l'adresse IP `10.0.1.7`.
+3. Le serveur `dns1.example.com` fait autorité pour la zone `example.com`.
+4. Les courriels destinés à `example.com` sont acheminés vers `10.0.1.7`.","Les courriels destinés à `example.com` sont acheminés vers `10.0.1.5`.
+Le serveur webmail est accessible à l'adresse IP `10.0.1.7`.
+Le serveur `dns1.example.com` fait autorité pour la zone `example.com`.","L'enregistrement `MX` pointe vers `mx` (alias `CNAME` de `server1`, soit `10.0.1.5`), `webmail` est un alias de `server2` (`10.0.1.7`), et `NS` désigne le serveur faisant autorité.",,Multiple select,,
+Quel type de requête HTTP permet de créer une ressource sur un serveur ?,"1. GET
+2. HEAD
+3. DELETE
+4. PUT
+5. POST","PUT
+POST","`POST` soumet des données pour créer une nouvelle ressource sur le serveur, et `PUT` permet également de créer ou remplacer une ressource à une URI cible spécifique.",,Multiple select,,
+Quelles sont les propriétés d'une requête HTTP GET ?,"1. Idempotence.
+2. Peut être mise en cache.
+3. Aucune de celles-ci.
+4. Safe.
+5. Sécuritaire.","Idempotence.
+Peut être mise en cache.
+Safe.","Une requête `GET` est sûre (safe, sans effet de bord sur le serveur), idempotente et cacheable (elle n'est en revanche pas « sécuritaire » au sens du chiffrement).",,Multiple select,,
+À quoi peuvent servir les cookies ?,"1. Tracer les utilisateurs.
+2. Chiffrer une requête.
+3. Aucune de ces réponses.
+4. Passer du HTTP au HTTPS.
+5. Lier plusieurs requêtes HTTP entre elles.","Tracer les utilisateurs.
+Lier plusieurs requêtes HTTP entre elles.","HTTP étant sans état, les cookies permettent d'associer plusieurs requêtes à une même session utilisateur (authentification, panier, suivi/traçage).",,Multiple select,,
+"On considère l'extrait de code Python suivant exécutant une requête sur une base de données :
+```python
+query = ""SELECT * FROM users WHERE username = '"" + user_input + ""'""
+cursor.execute(query)
+```
+Quelle vulnérabilité de sécurité ce code présente-t-il et comment la corriger ?","1. Il est vulnérable aux injections SQL ; il faut utiliser des requêtes paramétrées (préparées).
+2. Il est vulnérable aux attaques XSS ; il faut encoder la sortie en HTML.
+3. Il est vulnérable aux débordements de tampon ; il faut limiter la taille de `user_input`.
+4. Il est vulnérable à l'attaque CSRF ; il faut ajouter un jeton aléatoire à la requête.",Il est vulnérable aux injections SQL ; il faut utiliser des requêtes paramétrées (préparées).,La concaténation directe d'une entrée utilisateur dans une chaîne SQL permet à un attaquant de modifier la structure de la requête (injection SQL) ; l'utilisation de requêtes paramétrées élimine ce risque.,,Multiple choice,,
+Lesquels sont des propriétés fondamentales de la sécurité ?,"1. Authentification
+2. Disponibilité
+3. Confidentialité
+4. Chiffrement
+5. Accessibilité","Authentification
+Disponibilité
+Confidentialité","La disponibilité, la confidentialité, l'intégrité et l'authentification sont des propriétés fondamentales de la sécurité (le chiffrement est un moyen technique de garantir la confidentialité).",,Multiple select,,
+Qu'est-ce qu'une attaque « path traversal » ?,"1. Une attaque utilisée par un malware pour parcourir tout le système de fichiers.
+2. Une attaque exploitant les vulnérabilités d'un site web pour accéder à des ressources non autorisées.
+3. Une attaque qui exploite une faille pour modifier les permissions d'un fichier.",Une attaque exploitant les vulnérabilités d'un site web pour accéder à des ressources non autorisées.,La traversée de répertoire (path traversal) consiste à manipuler les chemins de fichiers (ex. `../`) dans une application web afin de lire ou d'écrire des fichiers situés en dehors du répertoire autorisé.,,Multiple choice,,
+Quelle est la meilleure protection contre les injections SQL ?,"1. Filtrer les balises <script>
+2. Utiliser des requêtes pré-faites.
+3. Filtrer les ; et les ""
+4. Utiliser le HTTPS",Utiliser des requêtes pré-faites.,"Les requêtes préparées (paramétrées) séparent strictement le code SQL des paramètres fournis par l'utilisateur, empêchant toute exécution de code SQL injecté.",,Multiple choice,,
+Cochez les affirmations vraies concernant les pare-feu.,"1. Un pare-feu peut filtrer les connexions en fonction des adresses IP de source et de destination.
+2. Pour être efficace, un pare-feu doit filtrer le trafic par états.
+3. Il est impossible de filtrer le trafic par états lorsqu'on utilise un protocole non connecté.
+4. Une bonne politique de sécurité est de filtrer le trafic illégitime, les flux légitimes peuvent passer par défaut.",Un pare-feu peut filtrer les connexions en fonction des adresses IP de source et de destination.,"Le filtrage par adresses IP est une fonction fondamentale d'un pare-feu ; le filtrage avec états fonctionne aussi sur des flux UDP via un suivi temporel, et une politique sûre consiste à tout bloquer par défaut (liste blanche).",,Multiple select,,
+Cochez les affirmations vraies concernant les proxies et les VPN :,"1. Un VPN assure la sécurité d'une connexion entre deux ordinateurs distants.
+2. Un proxy permet de choisir les pages web autorisées pour les utilisateurs.
+3. Un VPN permet de bloquer les injections SQL sur un serveur web.
+4. Un pare-feu de couche 3 permet de filtrer le contenu applicatif d'une page HTTPS.","Un VPN assure la sécurité d'une connexion entre deux ordinateurs distants.
+Un proxy permet de choisir les pages web autorisées pour les utilisateurs.","Un VPN établit un tunnel chiffré sécurisant les échanges distants, tandis qu'un proxy HTTP/HTTPS contrôle et filtre l'accès aux ressources Web pour les utilisateurs.",,Multiple select,,
+Par quelle méthode un ver se propage-t-il généralement ?,"1. En utilisant une backdoor mise en place par l'attaquant.
+2. En utilisant des failles d'un réseau.
+3. Par action de l'utilisateur (ouvrir un mail, brancher une clé USB...).
+4. En utilisant un serveur Command & Control.",En utilisant des failles d'un réseau.,Un ver informatique est un logiciel malveillant autonome qui se réplique d'une machine à l'autre à travers le réseau en exploitant des vulnérabilités de services exposés.,,Multiple choice,,
+Un algorithme de chiffrement doit garantir la diffusion : de quoi s'agit-il ?,"1. Une petite modification de la clé doit se traduire par une modification complète du message chiffré.
+2. Une petite modification du message clair doit se traduire par une modification complète du message chiffré.
+3. Une petite modification du message chiffré doit se traduire par une modification complète du message clair.
+4. Deux messages clairs différents doivent toujours donner un message chiffré différent.",Une petite modification du message clair doit se traduire par une modification complète du message chiffré.,La diffusion (effet avalanche) consiste à répartir l'influence de chaque bit du texte clair sur l'ensemble des bits du message chiffré.,,Multiple choice,,
+Laquelle de ces affirmations sur la cryptographie symétrique est vraie ?,"1. Le message est chiffré et déchiffré avec une clé et un algorithme différent.
+2. Le message est chiffré et déchiffré avec le même algorithme et une clé différente.
+3. Le message est chiffré et déchiffré avec la même clé et un algorithme différent.
+4. Le message est chiffré et déchiffré avec une même clé et un même algorithme.",Le message est chiffré et déchiffré avec une même clé et un même algorithme.,"En cryptographie symétrique, l'émetteur et le récepteur partagent la même clé secrète et utilisent le même algorithme (en sens direct et inverse) pour chiffrer et déchiffrer.",,Multiple choice,,
+Laquelle de ces propriétés correspond au chiffrement par bloc CBC ?,"1. Le chiffrement d'un bloc dépend de celui de tous les blocs précédents.
+2. Le chiffrement d'un bloc dépend de son numéro.
+3. Le chiffrement d'un bloc dépend uniquement de celui du bloc précédent.
+4. Le chiffrement de tous les blocs est indépendant.",Le chiffrement d'un bloc dépend de celui de tous les blocs précédents.,"En mode CBC (Cipher Block Chaining), chaque bloc clair est combiné par XOR avec le bloc chiffré précédent, lequel dépend récursivement de l'ensemble des blocs antérieurs.",,Multiple choice,,
+Laquelle de ces affirmations sur la cryptographie asymétrique est vraie ?,"1. On chiffre avec la clé publique du destinataire et on déchiffre avec sa clé privée.
+2. On chiffre avec la clé privée du destinataire et on déchiffre avec sa clé publique.
+3. La même clé secrète est partagée entre l'émetteur et le récepteur.
+4. La clé privée doit être diffusée publiquement pour permettre la vérification des signatures.",On chiffre avec la clé publique du destinataire et on déchiffre avec sa clé privée.,"La cryptographie asymétrique repose sur une paire de clés mathématiquement liées : la clé publique du destinataire sert à chiffrer le message, et seule sa clé privée correspondante permet de le déchiffrer.",,Multiple choice,,
+Laquelle de ces informations sur les certificats est vraie ?,"1. Le certificat concerne la clé publique et garantit l'identité de celui qui la possède.
+2. Le certificat concerne la clé privée et garantit l'identité de celui qui la possède.
+3. Le certificat concerne la clé publique et garantit l'identité de celui qui possède la clé privée correspondante.
+4. Le certificat concerne la clé privée et garantit l'identité de celui qui possède la clé publique correspondante.",Le certificat concerne la clé publique et garantit l'identité de celui qui possède la clé privée correspondante.,Un certificat numérique (X.509) signe l'association entre une clé publique et l'identité de l'entité qui détient la clé privée associée.,,Multiple choice,,
+De quelle manière est chiffré le message $m$ dans l'algorithme RSA ?,"1. $c = m^{n} \bmod e$
+2. $c = m \cdot n \bmod e$
+3. $c = m^{e} \bmod n$
+4. $c = n^{e} \bmod m$
+5. $c = n \bmod e$
+6. $c = e^{m} \bmod n$",$c = m^{e} \bmod n$,"Avec la clé publique RSA $(n, e)$, le chiffré $c$ d'un message $m$ s'obtient par exponentiation modulaire : $c = m^{e} \bmod n$.",,Multiple choice,,
+"Lorsqu'on utilise à la fois la cryptographie symétrique et asymétrique, que fait-on ?","1. On génère une clé de session qui sera utilisée pour chiffrer la clé privée.
+2. On génère une clé de session qui sera chiffrée par la clé privée.
+3. On génère une clé de session qui sera chiffrée par la clé publique.
+4. On utilise la clé privée pour générer une clé de session.",On génère une clé de session qui sera chiffrée par la clé publique.,"Dans le chiffrement hybride, une clé symétrique aléatoire (clé de session) chiffre les données, puis cette clé de session est chiffrée avec la clé publique du destinataire.",,Multiple choice,,
+Cochez les affirmations vraies concernant les protocoles et la sécurité réseau :,"1. HTTPS encapsule le protocole HTTP dans une session chiffrée TLS.
+2. Le protocole SSH permet d'administrer une machine distante via un canal chiffré.
+3. Le protocole Telnet chiffre par défaut les identifiants et les commandes échangés.
+4. Le protocole ARP permet de résoudre une adresse IPv4 en adresse MAC sur un réseau local.","HTTPS encapsule le protocole HTTP dans une session chiffrée TLS.
+Le protocole SSH permet d'administrer une machine distante via un canal chiffré.
+Le protocole ARP permet de résoudre une adresse IPv4 en adresse MAC sur un réseau local.","HTTPS sécurise HTTP avec TLS, SSH remplace Telnet (qui transmet tout en clair) par un canal chiffré, et ARP assure la correspondance IPv4 vers MAC au niveau local.",,Multiple select,,

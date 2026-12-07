@@ -1,0 +1,302 @@
+﻿Question,Options,Correct answer,Rationale,Hint,Type,Also accepted,Key points
+"On effectue des mesures de latence avec la commande ping depuis un ordinateur personnel situé à Rennes et on mesure les délais suivants :
+- Entre l'ordinateur et la box d'accès à Internet : $2\text{ ms}$
+- Entre l'ordinateur et un serveur situé sur la côte est des USA : $100\text{ ms}$
+L'ordinateur est relié en Wifi 802.11n ($450\text{ Mbit/s}$) à la box. Il est situé à $5\text{ mètres}$ de la box. La box est reliée à Internet via une liaison fibre optique à $200\text{ Mbit/s}$. La trame Ethernet contenant le message ICMP echo contient $98\text{ octets}$. Le câble transatlantique reliant la France aux USA mesure $13\,000\text{ km}$.
+
+Cocher les phrases vraies.","1. Entre l'ordinateur et la box, le délai de transmission est prépondérant.
+2. Entre l'ordinateur et la box, le délai de propagation est prépondérant.
+3. Entre l'ordinateur et le serveur aux USA, le délai de propagation est prépondérant.
+4. Entre l'ordinateur et le serveur aux USA, le délai de traitement par les routeurs est prépondérant.
+5. Entre l'ordinateur et la box, le délai de traitement par le routeur est prépondérant.
+6. Entre l'ordinateur et le serveur aux USA, le délai de transmission est prépondérant.","Entre l'ordinateur et le serveur aux USA, le délai de propagation est prépondérant.
+Entre l'ordinateur et la box, le délai de traitement par le routeur est prépondérant.","Sur $5\text{ m}$ à $450\text{ Mbit/s}$ pour $98\text{ octets}$, propagation ($\approx 17\text{ ns}$) et transmission ($\approx 1,7\,\mu\text{s}$) sont négligeables devant le traitement/accès Wi-Fi ($\approx 2\text{ ms}$). Sur $13\,000\text{ km}$ de fibre, le délai de propagation ($\approx 65\text{ ms}$) domine largement.",,Multiple select,,
+"Selon le modèle OSI, cochez les affirmations qui sont vérifiées :","1. La couche application gère le multiplexage applicatif.
+2. La couche réseau détermine le chemin emprunté par les données.
+3. La couche transport gère les adresses IP.
+4. La couche liaison de données délivre les trames sur un réseau local.","La couche réseau détermine le chemin emprunté par les données.
+La couche liaison de données délivre les trames sur un réseau local.","La couche réseau gère l'adressage logique (IP) et le routage (choix du chemin), tandis que la couche liaison achemine les trames sur le lien local (le multiplexage applicatif relève de la couche transport).",,Multiple select,,
+"Un ordinateur appartient à un réseau local résidentiel utilisant le réseau IPv4 `192.168.1.0/24`. Il est relié à Internet via un modem ADSL faisant office de routeur IP. Un utilisateur effectue un ping depuis l'ordinateur à destination de la machine `www.google.fr`. Une capture de trafic réseau, illustrée par la figure suivante, a été réalisée sur l'ordinateur :
+[description de l'image : Détail Wireshark de la trame 27 (98 octets) contenant :
+- En-tête Ethernet II : Source `Apple_b7:68:08 (c8:69:cd:b7:68:08)`, Destination `AnovFran_59:88:cc (b8:26:6c:59:88:cc)`, Type `IPv4 (0x0800)`.
+- En-tête IPv4 : Version 4, longueur en-tête 20 octets, longueur totale 84, TTL 64, Protocole `ICMP (1)`, Source `192.168.1.3`, Destination `108.177.15.94`.
+- En-tête ICMP : Type `8 (Echo (ping) request)`, Code `0`, Checksum `0x1880 [correct]`, Identifier `15388`, Sequence number `2`, Data `48 bytes`.]
+
+Cocher les phrases vraies.","1. Le protocole ICMP permet notamment de véhiculer des messages d'erreurs.
+2. L'adresse MAC de l'ordinateur est c8:69:cd:b7:68:08.
+3. Le protocole ICMP permet notamment de configurer les tables de routage des routeurs.
+4. L'adresse IP du serveur de Google est 108.177.15.94.
+5. L'adresse MAC du serveur de Google est b8:26:6c:59:88:cc.
+6. L'adresse IP du modem ADSL est 108.177.15.94.","Le protocole ICMP permet notamment de véhiculer des messages d'erreurs.
+L'adresse MAC de l'ordinateur est c8:69:cd:b7:68:08.
+L'adresse IP du serveur de Google est 108.177.15.94.","ICMP transporte les messages de contrôle et d'erreur IP. Sur la trame émise, l'adresse MAC source (`c8:69:cd:b7:68:08`) est celle de l'ordinateur, l'adresse MAC destination (`b8:26:6c:59:88:cc`) est celle de la passerelle locale (modem ADSL), et l'adresse IP destination (`108.177.15.94`) est celle du serveur Google.",,Multiple select,,
+"En vous connectant à un poste Linux et en utilisant la commande `ip addr`, vous obtenez le résultat suivant :
+```
+$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN [...]
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP [...]
+    link/ether 9c:eb:e8:15:eb:da brd ff:ff:ff:ff:ff:ff
+    inet 10.11.70.10/17 [...]
+```
+Quel est, d'après le résultat de la commande, le masque de sous-réseau correspondant au réseau auquel l'interface Ethernet eth0 est reliée ?","1. 255.255.1.0
+2. 255.255.128.0
+3. 255.255.252.0
+4. 255.255.255.0
+5. 255.252.0.0
+6. 255.255.0.0
+7. 255.255.251.0
+8. 255.0.0.0",255.255.128.0,"Un préfixe `/17` correspond à 17 bits à `1` suivis de 15 bits à `0` : les deux premiers octets valent `255`, et le troisième octet vaut $2^7 = 128$, soit `255.255.128.0`.",,Multiple choice,,
+"En vous connectant à un poste Linux et en utilisant la commande `ip addr`, vous obtenez le résultat suivant :
+```
+$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN [...]
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP [...]
+    link/ether 9c:eb:e8:15:eb:da brd ff:ff:ff:ff:ff:ff
+    inet 10.11.70.10/17 [...]
+```
+Quelle est l'adresse IPv4 de diffusion (broadcast address) du réseau auquel l'interface Ethernet eth0 est reliée ?","1. 10.11.127.255
+2. 10.11.70.255
+3. 10.255.255.255
+4. 127.255.255.255
+5. 10.11.17.255
+6. 10.17.255.255
+7. 10.11.128.255
+8. 10.11.255.255",10.11.127.255,"Avec `10.11.70.10/17` (masque `255.255.128.0`), le bit de poids fort du 3e octet ($70 = 01000110_2$) vaut `0`. L'adresse réseau est `10.11.0.0` et l'adresse de broadcast (tous les bits hôtes à `1`) est `10.11.127.255`.",,Multiple choice,,
+"En vous connectant à un poste Linux et en utilisant la commande `ip addr`, vous obtenez le résultat suivant :
+```
+$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN [...]
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP [...]
+    link/ether 9c:eb:e8:15:eb:da brd ff:ff:ff:ff:ff:ff
+    inet 10.11.70.10/17 [...]
+```
+Quelles adresses IPv4 peuvent-elles être jointes directement depuis l'interface eth0, sans passer par une passerelle ?","1. 10.10.0.1
+2. 10.255.255.255
+3. 10.9.10.30
+4. 10.12.30.40
+5. 10.11.140.20
+6. 10.11.10.10
+7. 10.7.15.30",10.11.10.10,La plage d'adresses du sous-réseau `10.11.0.0/17` s'étend de `10.11.0.0` à `10.11.127.255`. Seule `10.11.10.10` appartient à ce réseau (`10.11.140.20` a un 3e octet $\ge 128$).,,Multiple select,,
+Quel mécanisme peut être mis en œuvre lorsque le MTU est plus faible sur l'un des réseaux traversés qu'aux extrémités du chemin suivi par les paquets ?,"1. La translation d'adresses.
+2. Le routage dynamique.
+3. Le contrôle de congestion.
+4. La fragmentation.
+5. La réémission en Fast retransmit.
+6. Le contrôle de flux.
+7. Le multiplexage.",La fragmentation.,"Lorsque la taille d'un datagramme dépasse le MTU du lien sortant, il est découpé en plusieurs fragments plus petits (fragmentation IPv4 ou découverte du Path MTU).",,Multiple choice,,
+Quelles sont les caractéristiques d'un message DHCP DISCOVER dans le protocole DHCPv4 ?,"1. C'est un message envoyé en multidiffusion (multicast).
+2. L'adresse IP source est 0.0.0.0.
+3. L'adresse IP de destination est 0.0.0.0.
+4. L'adresse IP de destination est 255.255.255.255.
+5. Il est toujours précédé d'une requête ARP.
+6. L'adresse IP source est 255.255.255.255.","L'adresse IP source est 0.0.0.0.
+L'adresse IP de destination est 255.255.255.255.","N'ayant pas encore d'adresse IP attribuée, le client émet son DHCP DISCOVER depuis `0.0.0.0` en diffusion générale (`255.255.255.255`) afin d'atteindre tout serveur DHCP présent sur le réseau local.",,Multiple select,,
+Quelles sont les caractéristiques d'un protocole de routage de type link-state ?,"1. Les tables de routage sont issues d'un raisonnement plutôt global que local.
+2. Les routes sont calculées à l'aide d'un algorithme de type Bellman-Ford.
+3. Les routes sont calculées à l'aide de l'algorithme de type Dijkstra.
+4. Les tables de routage sont issues d'un raisonnement plutôt local que global.","Les tables de routage sont issues d'un raisonnement plutôt global que local.
+Les routes sont calculées à l'aide de l'algorithme de type Dijkstra.","Dans un routage à état de liens (comme OSPF), chaque routeur diffuse l'état de ses liens à tout le réseau pour construire une carte topologique globale, puis applique l'algorithme de Dijkstra (plus court chemin).",,Multiple select,,
+Quelles sont les propriétés et garanties assurées par TCP ?,"1. Garantie de débit minimum.
+2. Contrôle de flux.
+3. Garantie de latence maximum.
+4. Détection des erreurs de transmission.
+5. Ordonnancement.
+6. Mode non connecté.
+7. Fiabilité / garantie de remise.
+8. Mode connecté.
+9. Contrôle de congestion.
+10. Remise en best effort (pas de garantie de fiabilité).","Contrôle de flux.
+Détection des erreurs de transmission.
+Ordonnancement.
+Fiabilité / garantie de remise.
+Mode connecté.
+Contrôle de congestion.","TCP est un protocole orienté connexion qui garantit une remise fiable et ordonnée des données, détecte les erreurs et régule le débit via le contrôle de flux et le contrôle de congestion, sans garantie de débit minimal ni de latence maximale.",,Multiple select,,
+"[description de l'image : Diagramme temps-séquence d'un échange TCP entre A (à gauche) et B (à droite), capturé sur B :
+1. Segment de A vers B : $SEQ=1000$, $ACK=1000$, $\text{window}=1200$ $[\text{length}=200]$
+2. Segment de B vers A : $SEQ=1000$, $ACK=1200$, $\text{window}=2000$ $[\text{length}=200]$
+3. Segment de A vers B : $SEQ=1200$, $ACK=1000$, $\text{window}=1000$ $[\text{length}=100]$
+4. Segment de A vers B : $SEQ=1400$, $ACK=1200$, $\text{window}=1200$ $[\text{length}=200]$]
+
+L'illustration précédente représente la capture d'une communication TCP entre deux machines A et B, capture réalisée sur la machine B (ce qui signifie que les paquets envoyés à B mais perdus / supprimés en route n'y figurent pas, alors que les paquets envoyés par B y figurent tous). SEQ y représente le champ sequence number, ACK le champ acknowledgement number, window le champ window size et length la taille des données.
+Le message qui suit est un segment TCP envoyé par B, dont la taille des données est de 100 octets. Il est envoyé après que B a traité tous les paquets reçus de A. Quelles seront les valeurs des champs sequence number et acknowledgement number dans les en-têtes de ce segment ?","1. $SEQ=1000$
+2. $SEQ=1100$
+3. $SEQ=1200$
+4. $SEQ=1300$
+5. $SEQ=1400$
+6. $SEQ=1500$
+7. $SEQ=1600$
+8. $ACK=1000$
+9. $ACK=1100$
+10. $ACK=1200$
+11. $ACK=1300$
+12. $ACK=1400$
+13. $ACK=1500$
+14. $ACK=1600$","$SEQ=1200$
+$ACK=1300$","B avait précédemment envoyé $200\text{ octets}$ à partir de $SEQ=1000$, son prochain octet a donc $SEQ=1200$. Côté réception, B a reçu les octets $1000..1199$ puis $1200..1299$, mais le segment $1300..1399$ a été perdu (le segment $SEQ=1400$ est hors séquence) ; B acquitte donc le prochain octet attendu en continu : $ACK=1300$.",,Multiple select,,
+"Un ordinateur est relié à Internet via un modem ADSL faisant office de routeur IP. Un utilisateur navigue sur la page web par défaut du serveur `www.google.fr`. Une capture de trafic réseau, illustrée par la figure suivante, a été réalisée sur l'ordinateur :
+[description de l'image : Capture Wireshark (paquets 19 à 46) montrant :
+- Paquets 19-20 : Requêtes DNS `Standard query A www.google.fr` et `Standard query AAAA www.google.fr`.
+- Paquets 21-22 : Réponses DNS `Standard query response A www.google.fr A 216.58.204.68` (avec enregistrements NS `ns1..ns4.google.com`) et `Standard query response AAAA www.google.fr AAAA 2a00:1450:4007:813::2003`.
+- Échanges TCP/HTTP en IPv4 entre l'hôte local et `216.58.204.68` (ports éphémère → `80`) : poignée de main TCP (`SYN`, `SYN, ACK`, `ACK`), suivie de la requête `GET / HTTP/1.1` (paquet 26), d'un acquittement TCP `[ACK] Seq=1 Ack=434` (paquet 27), puis de la réponse `HTTP/1.1 200 OK (text/html)`.]
+
+Cocher les phrases vraies :","1. Le paquet 27 sert uniquement au serveur de Google à indiquer qu'il possède bien la page Web demandée.
+2. Les paquets 19 à 46, tels que présentés, nous permettent de connaître quelle page Web est demandée par le client.
+3. Les paquets 19 à 46, tels que présentés, nous permettent de déterminer l'adresse MAC du routeur.
+4. L'émetteur et le destinataire utilisent des adresses IPv6.
+5. Les paquets 19 à 46, tels que présentés, nous permettent de déterminer l'adresse IP du routeur.
+6. Les paquets 21 et 22 permettent à l'ordinateur source d'apprendre les adresses IPv4 et IPv6 du serveur de Google.","Les paquets 19 à 46, tels que présentés, nous permettent de connaître quelle page Web est demandée par le client.
+Les paquets 21 et 22 permettent à l'ordinateur source d'apprendre les adresses IPv4 et IPv6 du serveur de Google.","La requête HTTP étant en clair (port 80), la colonne Info affiche la ressource demandée (`GET /`), et les réponses DNS 21 et 22 fournissent respectivement l'enregistrement `A` (IPv4) et `AAAA` (IPv6) de `www.google.fr`. La vue liste des paquets n'affiche pas les adresses MAC ni l'IP de la passerelle.",,Multiple select,,
+"On considère la configuration DNS suivante :
+[description de l'image : Fichier de zone DNS contenant :
+- Ligne 1-2 : `$ORIGIN 1.0.10.in-addr.arpa.` et `$TTL 86400`
+- Ligne 3-8 : `@ IN SOA dns1.example.com. hostmaster.example.com. (2001062501 21600 3600 604800 86400)`
+- Ligne 10 : `IN NS dns1.example.com.`
+- Ligne 11 : `IN NS dns2.example.com.`
+- Ligne 13 : `IN MX 10 mx.example.com.`
+- Ligne 14 : `IN MX 20 mx.aws.com.`
+- Ligne 16 : `server1 IN A 10.0.1.5`
+- Ligne 17 : `server2 IN A 10.0.1.7`
+- Ligne 18 : `server3 IN A 10.0.1.9`
+- Ligne 19 : `dns1 IN A 10.0.1.2`
+- Ligne 20 : `dns2 IN A 10.0.1.3`
+- Ligne 22 : `ftp IN CNAME server2`
+- Ligne 23 : `mx IN CNAME server1`
+- Ligne 24 : `mail IN CNAME server2`
+- Ligne 25 : `webmail IN CNAME server3`
+- Ligne 26 : `www IN CNAME server2`]
+
+Cocher les phrases vraies (on suppose le fonctionnement nominal).","1. Le webmail se situe à 10.0.1.5.
+2. Les emails peuvent être délivrés à 10.0.1.5.
+3. Les emails peuvent être délivrés à 10.0.1.9.
+4. L'autorité pour example.com est dns2.
+5. Le webmail se situe à 10.0.1.9.
+6. Les emails peuvent être délivrés à 10.0.1.7.
+7. Le webmail se situe à 10.0.1.7.
+8. L'autorité pour example.com est dns1.","Les emails peuvent être délivrés à 10.0.1.5.
+L'autorité pour example.com est dns2.
+Le webmail se situe à 10.0.1.9.
+L'autorité pour example.com est dns1.","L'enregistrement `MX` principal pointe vers `mx`, qui est un alias (`CNAME`) de `server1` (`10.0.1.5`). `webmail` pointe vers `server3` (`10.0.1.9`). Enfin, `dns1` et `dns2` sont déclarés serveurs de noms faisant autorité (`NS`).",,Multiple select,,
+Quelle est la propriété d'une requête HTTP de type PUT ?,"1. Sécurisé.
+2. Peut-être mise en cache.
+3. Idempotent.
+4. Sûr.
+5. Aucune de ces propriétés.",Idempotent.,Une requête HTTP `PUT` est idempotente : l'exécuter plusieurs fois de suite avec les mêmes paramètres produit exactement le même état sur le serveur qu'une seule exécution (elle n'est ni sûre ni mise en cache).,,Multiple choice,,
+Un cookie :,"1. a un temps limite d'existence.
+2. est chiffré lors de sa transmission.
+3. est associé à un domaine.
+4. est authentifié par le navigateur grâce à un serveur DNS.
+5. est déposé par un client sur un serveur HTTP.","a un temps limite d'existence.
+est associé à un domaine.","Un cookie est déposé par le serveur sur le client, rattaché à un domaine précis et doté d'une durée de validité limitée (fin de session ou date d'expiration).",,Multiple select,,
+"[description de l'image : Deux automates communicants représentant un serveur et un client au-dessus de TCP.
+- Automate Serveur : démarre en `S1` ; sur réception de `CONN`, envoie `ACK` et passe en `S2` (`CONN / ACK`) ; depuis `S2`, sur réception de `Y`, si `res=false` envoie `NOK` et reste en `S2` (`Y / NOK [res=false]`), ou si `res=true` envoie `OK` et passe en `S3` (`Y / OK [res=true]`) ; depuis `S3`, sur réception de `FIN`, envoie `FIN` et retourne en `S1` (`FIN / FIN`).
+- Automate Client : démarre en `C1` ; envoie spontanément `CONN` et passe en `C2` (`ε / CONN`) ; depuis `C2`, sur réception de `ACK`, passe en `C3` ; depuis `C3`, envoie spontanément `Y` et passe en `C4` (`ε / Y`) ; depuis `C4`, sur réception de `NOK` retourne en `C3`, sur réception de `OK` renvoie `Y` et reste en `C4` (`OK / Y`), et sur réception de `Z` envoie `FIN` et passe en `C5` (`Z / FIN`) ; depuis `C5`, sur réception de `FIN` retourne en `C1`.]
+
+Ces deux automates sont la fidèle représentation de la mise en œuvre d'un protocole applicatif sous la forme de deux programmes, un client et un serveur, exécutés sur deux machines différentes et communiquant entre eux. Ce protocole est utilisé au-dessus de TCP.
+Dans ce protocole : S1-S3 sont les états du serveur ; C1-C5 sont les états du client ; CONN, ACK, Y, Z, OK, NOK, FIN sont des messages échangés ; res est une variable booléenne interne au serveur, prenant une nouvelle valeur aléatoire à chaque fois qu'elle est évaluée ; les événements internes surviennent tous régulièrement, lorsqu'ils sont attendus, sur le client et le serveur.
+Lors de l'exécution, il s'avère que les programmes ne se comportent pas correctement, à cause d'un problème dans la spécification du protocole.
+
+Quel est le problème survenu ?","1. Le client se bloque en attente d'un message Z qui n'arrive jamais.
+2. Le serveur reçoit un message Y qu'il n'attend pas.
+3. Le client reçoit un message FIN qu'il n'attend pas.
+4. Le serveur reçoit un message Z qu'il n'attend pas.
+5. Le serveur se bloque en attente d'un message ACK qui n'arrive jamais.",Le serveur reçoit un message Y qu'il n'attend pas.,"Lorsque `res=true` en `S2`, le serveur envoie `OK` et passe en `S3` (où il n'attend que `FIN`). Or, à la réception de `OK` en `C4`, le client déclenche la transition `OK / Y` et renvoie un message `Y` inattendu au serveur.",,Multiple choice,,
+"[description de l'image : Deux automates communicants représentant un serveur et un client au-dessus de TCP.
+- Automate Serveur : démarre en `S1` ; sur réception de `CONN`, envoie `ACK` et passe en `S2` (`CONN / ACK`) ; depuis `S2`, sur réception de `Y`, si `res=false` envoie `NOK` et reste en `S2` (`Y / NOK [res=false]`), ou si `res=true` envoie `OK` et passe en `S3` (`Y / OK [res=true]`) ; depuis `S3`, sur réception de `FIN`, envoie `FIN` et retourne en `S1` (`FIN / FIN`).
+- Automate Client : démarre en `C1` ; envoie spontanément `CONN` et passe en `C2` (`ε / CONN`) ; depuis `C2`, sur réception de `ACK`, passe en `C3` ; depuis `C3`, envoie spontanément `Y` et passe en `C4` (`ε / Y`) ; depuis `C4`, sur réception de `NOK` retourne en `C3`, sur réception de `OK` renvoie `Y` et reste en `C4` (`OK / Y`), et sur réception de `Z` envoie `FIN` et passe en `C5` (`Z / FIN`) ; depuis `C5`, sur réception de `FIN` retourne en `C1`.]
+
+Ces deux automates sont la fidèle représentation de la mise en œuvre d'un protocole applicatif sous la forme de deux programmes, un client et un serveur, exécutés sur deux machines différentes et communiquant entre eux. Ce protocole est utilisé au-dessus de TCP.
+Dans ce protocole : S1-S3 sont les états du serveur ; C1-C5 sont les états du client ; CONN, ACK, Y, Z, OK, NOK, FIN sont des messages échangés ; res est une variable booléenne interne au serveur, prenant une nouvelle valeur aléatoire à chaque fois qu'elle est évaluée ; les événements internes surviennent tous régulièrement, lorsqu'ils sont attendus, sur le client et le serveur.
+Lors de l'exécution, il s'avère que les programmes ne se comportent pas correctement, à cause d'un problème dans la spécification du protocole.
+
+Dans quel état se trouve le client lorsque le problème survient ?","1. C1
+2. C2
+3. C3
+4. C4
+5. C5",C4,"Après avoir envoyé `Y` depuis `C3`, le client entre dans l'état `C4`, où la réception de `OK` active la boucle `OK / Y` et le maintient en `C4`.",,Multiple choice,,
+"Parmi les réponses suivantes, cochez celles qui correspondent à une propriété de sécurité :","1. Vivacité.
+2. Décidabilité.
+3. Authentification.
+4. Cryptographie.
+5. Disponibilité.
+6. Confidentialité.
+7. Intégrité.
+8. Complétude.
+9. Contrôle d'accès.","Authentification.
+Disponibilité.
+Confidentialité.
+Intégrité.
+Contrôle d'accès.","Les propriétés fondamentales de sécurité de l'information incluent la confidentialité, l'intégrité, la disponibilité (triade CIA/DIC), l'authentification et le contrôle d'accès (la cryptographie est un mécanisme, et vivacité/décidabilité/complétude relèvent des systèmes formels).",,Multiple select,,
+"Si injectées à la place d'une chaîne de caractères, les chaînes suivantes pourraient éventuellement permettre de faire une injection SQL :","1. `'or '='`
+2. `'or ""='`
+3. `$1='1$`
+4. `1' OR`
+5. `1' OR $1=1'`
+6. `'or='`
+7. `'1 OR`
+8. `'1 OR $1=1'`","`'or '='`
+`1' OR $1=1'`
+`'1 OR $1=1'`","Pour réussir une injection dans une chaîne délimitée par des apostrophes `'...'`, la charge utile doit fermer l'apostrophe ouvrante, introduire une condition toujours vraie (`OR '1'='1` ou `OR 1=1`) et équilibrer l'apostrophe fermante finale de la requête.",,Multiple select,,
+Cocher les phrases vraies :,"1. Il est nécessaire de choisir un mot de passe suffisamment long (par exemple, plus de 12 caractères) pour se prémunir contre le cassage de mot de passe par force brute.
+2. L'utilisation du salage permet de se prémunir contre les attaques pré-calculées utilisant des tables arc-en-ciel.
+3. Une longueur suffisante de mot de passe (par exemple, plus de 12 caractères) suffit à se prémunir contre les attaques par dictionnaire.
+4. Le stockage de mots de passe sous forme de résumés cryptographiques permet de se prémunir des attaques par force brute en ligne.","Il est nécessaire de choisir un mot de passe suffisamment long (par exemple, plus de 12 caractères) pour se prémunir contre le cassage de mot de passe par force brute.
+L'utilisation du salage permet de se prémunir contre les attaques pré-calculées utilisant des tables arc-en-ciel.","La longueur augmente exponentiellement l'espace de recherche face à la force brute (mais pas face aux dictionnaires si ce sont des mots courants), et le sel rend chaque empreinte unique, invalidant les tables arc-en-ciel.",,Multiple select,,
+Cocher les phrases vraies :,"1. Un proxy permet de filtrer les pages Web qu'un utilisateur peut consulter.
+2. Un VPN permet de bloquer les injections SQL.
+3. Un pare-feu permet de bloquer la majorité des attaques Web.
+4. Un VPN permet de protéger les communications des utilisateurs travaillant à distance.
+5. Un VPN peut permettre de contourner un pare-feu.","Un proxy permet de filtrer les pages Web qu'un utilisateur peut consulter.
+Un VPN permet de protéger les communications des utilisateurs travaillant à distance.
+Un VPN peut permettre de contourner un pare-feu.","Un proxy applicatif filtre les URL/contenus Web, tandis qu'un VPN chiffre les communications distantes dans un tunnel (qui peut aussi traverser des pare-feu filtrant uniquement en clair, mais ne bloque ni les injections SQL ni les attaques Web).",,Multiple select,,
+"Le résultat de la commande `ls -l` inclut la ligne suivante :
+```
+-rwxr--r-- 1 toto greatgroup 150 juin 14 11:22 hello
+```
+Cochez les phrases vraies.","1. L'utilisateur christophe, membre du groupe greatgroup, est capable d'écrire le fichier hello.
+2. L'utilisateur pierre, membre du groupe badgroup, est capable de lire le fichier hello.
+3. L'utilisateur guillaume, qui n'est pas membre du groupe greatgroup, n'a pas le droit de lire le fichier hello.
+4. L'utilisateur toto a le droit d'exécuter le fichier hello.
+5. L'utilisateur root, qui n'est pas membre du groupe greatgroup, est capable d'exécuter le fichier hello.","L'utilisateur pierre, membre du groupe badgroup, est capable de lire le fichier hello.
+L'utilisateur toto a le droit d'exécuter le fichier hello.
+L'utilisateur root, qui n'est pas membre du groupe greatgroup, est capable d'exécuter le fichier hello.","Les permissions `-rwxr--r--` accordent lecture, écriture et exécution au propriétaire `toto` (`rwx`), et la lecture seule (`r--`) au groupe `greatgroup` ainsi qu'à tous les autres utilisateurs (`pierre`, `guillaume`). De plus, `root` contourne les restrictions standard et peut exécuter tout fichier ayant au moins un bit `x`.",,Multiple select,,
+La propagation d'un ver s'effectue en général :,"1. grâce à une action de l'utilisateur (ouverture de pièce jointe, disque USB).
+2. grâce à un serveur Command & Control.
+3. en exploitant une vulnérabilité d'un service réseau.
+4. grâce à une backdoor placée par l'attaquant.",en exploitant une vulnérabilité d'un service réseau.,"Contrairement à un virus ou un cheval de Troie, un ver informatique se propage de manière autonome à travers le réseau en exploitant des failles sur des services exposés.",,Multiple choice,,
+"Exploiter une vulnérabilité d'un programme distant, c'est :","1. Trouver le moyen de contourner le contrôle d'accès pour s'introduire dans un système.
+2. Tirer parti d'une erreur de programmation pour modifier le comportement d'un programme distant.
+3. Trouver une faiblesse cryptographique dans un protocole.
+4. Déposer une porte dérobée dans un système vulnérable.",Tirer parti d'une erreur de programmation pour modifier le comportement d'un programme distant.,"L'exploitation d'une vulnérabilité logicielle consiste à tirer parti d'un bogue d'implémentation (débordement de tampon, injection, etc.) pour détourner l'exécution du programme cible.",,Multiple choice,,
+"Un algorithme cryptographique doit assurer la diffusion, c'est-à-dire :","1. Toute modification du chiffré doit se traduire par une modification complète du clair.
+2. Toute modification du clair doit se traduire par une modification complète du chiffré.
+3. Toute modification de la clé doit se traduire par une modification complète du chiffré.
+4. Deux messages en clair ne peuvent avoir le même chiffré.",Toute modification du clair doit se traduire par une modification complète du chiffré.,La diffusion (effet avalanche) garantit que la modification d'un seul bit du texte clair modifie environ la moitié des bits du texte chiffré (la relation clé/chiffré correspond à la confusion).,,Multiple choice,,
+La cryptographie symétrique utilise :,"1. Un algorithme différent et une clé différente pour chiffrer et déchiffrer.
+2. Le même algorithme et la même clé pour chiffrer et déchiffrer.
+3. La même clé pour chiffrer et déchiffrer.
+4. Le même algorithme pour chiffrer et déchiffrer.",La même clé pour chiffrer et déchiffrer.,La définition fondamentale de la cryptographie symétrique (à clé secrète) repose sur l'utilisation d'une clé secrète partagée identique pour le chiffrement et le déchiffrement (les algorithmes inverses peuvent différer légèrement).,,Multiple choice,,
+Le chiffrement en mode CBC assure que :,"1. Chaque bloc est chiffré indépendamment des autres.
+2. Le chiffrement d'un bloc dépend uniquement du bloc précédent.
+3. Le chiffrement d'un bloc dépend de son contenu et de son index.
+4. Le chiffrement d'un bloc dépend de l'ensemble des blocs précédents.",Le chiffrement d'un bloc dépend de l'ensemble des blocs précédents.,"En mode CBC (Cipher Block Chaining), chaque bloc clair est combiné par XOR avec le bloc chiffré précédent (lui-même issu de tous les blocs antérieurs depuis le vecteur d'initialisation IV).",,Multiple choice,,
+La cryptographie asymétrique utilise :,"1. Une clé publique pour signer.
+2. Une clé publique pour chiffrer.
+3. Une clé privée pour signer.
+4. Une clé privée pour chiffrer.","Une clé publique pour chiffrer.
+Une clé privée pour signer.","En cryptographie asymétrique, on chiffre un message avec la clé publique du destinataire (seul détenteur de la clé privée correspondante pour déchiffrer) et on signe un document avec sa propre clé privée (vérifiable par tous avec la clé publique).",,Multiple select,,
+"Pour que $n$ utilisateurs puissent échanger des contenus chiffrés de manière sûre, la cryptographie symétrique a besoin de :","1. $n$ clés.
+2. $n!$ clés.
+3. $n^{2}$ clés.
+4. $\frac{n(n-1)}{2}$ clés.",$\frac{n(n-1)}{2}$ clés.,"Chaque paire d'utilisateurs distincts devant partager une clé secrète unique, il faut autant de clés que de paires possibles parmi $n$ personnes, soit $\binom{n}{2} = \frac{n(n-1)}{2}$.",,Multiple choice,,
+La combinaison de la cryptographie symétrique et asymétrique se fait de la manière suivante :,"1. Une clé de session secrète est générée pour chiffrer l'information, la clé publique servant à chiffrer la clé de session.
+2. Une clé de session asymétrique est générée pour chiffrer l'information, la clé symétrique servant à chiffrer la clé privée.
+3. Une clé de session secrète est générée pour chiffrer l'information, la clé privée servant à chiffrer la clé de session.","Une clé de session secrète est générée pour chiffrer l'information, la clé publique servant à chiffrer la clé de session.","Dans le chiffrement hybride (utilisé notamment par TLS ou PGP), les données volumineuses sont chiffrées rapidement avec une clé symétrique éphémère (clé de session), laquelle est ensuite chiffrée avec la clé publique du destinataire.",,Multiple choice,,

@@ -130,6 +130,10 @@
     tex: {
       inlineMath: [['\\(', '\\)'], ['$', '$']],
       displayMath: [['\\[', '\\]'], ['$$', '$$']]
+    },
+    options: {
+      // Le code (blocs et en ligne) n'est jamais lu comme une formule : un « $ » shell reste un « $ »
+      skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
     }
   };
 </script>
